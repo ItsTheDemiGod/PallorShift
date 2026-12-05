@@ -24,7 +24,10 @@ publication from this project. There are three reasons:
    for device, capture time, white balance or exposure.
 
 An independent third party has already published a data-integrity duplicate audit of this dataset that reaches the same
-conclusions (reported by the author; this project has not reviewed that audit). The integrity finding is therefore not a
+conclusions. **Verified by the author (2026-12-05):** the audit exists, it analysed version 1 obtained on or before
+28 May 2026, it publishes per-file SHA-256 digests, and it withholds per-child clinical metadata because the withdrawal
+reason is unknown. (This project's own SHA-256 manifest could be compared against those published digests. That
+comparison has not been run.) The integrity finding is therefore not a
 novel contribution available to this project.
 
 **Status of the local copy:** the raw files stay on disk, untracked, at `data/raw/CP-AnemiC dataset/` as the evidence
@@ -37,7 +40,9 @@ base for this decision. They must not be redistributed or used for modelling.
 | Source | Mendeley Data, DOI 10.17632/m53vz6b7fx; v1 published 2023-03-02, v2 published 2026-09-10 |
 | Current status | Both versions withdrawn ("Requested by author"); API returns 451 "in moderation" (checked 2026-12-05) |
 | Version on disk | **Not determinable with certainty.** No version string, README or manifest. All file dates are 2022 (images 2022-04-07 to 2022-07-14; xlsx 2022-11-08). That is consistent with v1, but v2 could have repackaged the same files. |
-| Download date | **Not recorded.** The original archive was not found in Downloads. The extracted folder was created in the project on 2026-12-05 at 17:37 local time, which is the extraction date and the upper bound on the download date. The author should confirm the actual download date. |
+| Obtained | During the author's earlier HemoSight project, from Mendeley Data while the record was live, under the licence shown at that time. **The exact download date is not recorded.** (Confirmed by the author, Phase 4.) |
+| Copied into this project | `data/raw/` on 2026-12-05 at 17:37 local time (folder creation time) |
+| Withdrawal | Both versions were later withdrawn by the depositors; the only reason given is "Requested by author". The dataset remains dropped and uncitable. |
 | Local path | `data/raw/CP-AnemiC dataset/` (`config.CP_ANEMIC_RAW`): 711 files, 8,209,308 bytes |
 | Contents | `Anemia_Data_Collection_Sheet.xlsx` (1 sheet, 710 rows x 11 columns), `Anemic/` 424 PNG, `Non-anemic/` 286 PNG |
 | xlsx SHA-256 | `5c5e22714fe1c1cf85843dbe779fe3ff9fe7db524c8feecca8b98b85cd40eea9` |

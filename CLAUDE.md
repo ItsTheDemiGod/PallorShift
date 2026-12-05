@@ -131,6 +131,12 @@ Known data quality issues to handle:
    outline is the source authors' segmentation artefact. They carry no EXIF and no ICC profile, so there is no device,
    capture or exposure proxy and the structural features are not measurable.
 
+Provenance: obtained during the author's earlier HemoSight project from Mendeley Data while the record was live
+(under the licence shown at that time; exact download date not recorded); copied into `data/raw/` on 2026-12-05 at
+17:37; both versions later withdrawn by the depositors ("Requested by author"). An independent third-party duplicate
+audit (of v1, obtained on or before 2026-05-28; it publishes per-file SHA-256 digests and withholds per-child metadata) has
+been **verified by the author** to exist and to agree, so the integrity finding is not novel to this project.
+
 The raw files stay on disk, **untracked**, at `data/raw/CP-AnemiC dataset/` (`config.CP_ANEMIC_RAW`) only as the
 evidence base for this decision. They **must not be redistributed, must not be used for modelling, and must not be cited
 as a data source in any publication from this project.** Full record: `docs/phase_reports/phase1_cp_anemic_closeout.md`
@@ -247,7 +253,11 @@ scripts/phase1_cp_anemic_audit.py, scripts/phase1b_cp_anemic_hb_audit.py   CP-An
 src/pallorshift/features/chromatic.py   Phase 2 (stub)
 src/pallorshift/features/structural.py  Phase 3 (stub)
 src/pallorshift/models/                 Phase 2+ (stub)
-src/pallorshift/evaluation/calibration.py  Phase 4 (stub)
+src/pallorshift/evaluation/synthetic.py      Phase 4: generators with known calibration ground truth
+src/pallorshift/evaluation/calibration.py    Phase 4: calibration + discrimination metrics (MetricResult)
+src/pallorshift/evaluation/bootstrap.py      Phase 4: bootstrap_ci, paired_bootstrap_difference (stratified option)
+src/pallorshift/evaluation/recalibration.py  Phase 4: PlattScaling, TemperatureScaling, IsotonicCalibration
+scripts/phase4_calibration_demo.py           Phase 4 figures + results/tables/phase4_*.csv (synthetic only)
 src/pallorshift/evaluation/shift.py        Phase 5 (stub)
 scripts/verify_environment.py           hardware + package + CUDA matmul check
 scripts/check_no_private_data.py        pre-commit privacy guard (staged files only)
@@ -263,7 +273,59 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 
 | # | Risk | Status | Mitigation |
 |---|---|---|---|
+| R2 (2026-12-05, Phase 4) | **Label-instrument error masquerades as model degradation.** On synthetic data, label measurement noise alone (sd 0.8, bias +0.5 on the label threshold) lowered AUROC from 0.801 to 0.776 and moved the calibration slope to 0.89 and the intercept to +0.45 with the model unchanged. In SEWA, strata measured with different Hb instruments (capillary vs venous HemoCue vs lab) would show apparent "shift" that is really label noise. | Open | Phase 5 evaluates against the lab-analyser label (`cbc_hgb_g_dl`) wherever it exists and never mixes instruments across the domains being compared. The Phase 6 label-instrument decomposition must be run before any degradation is attributed to covariate shift. `make_shift_pair(label_noise_sd, label_bias)` lets Phase 5 calibrate the expected size of this artefact. |
 | R1 (2026-12-05) | The project depends on a single gated dataset (SEWA) whose access request is pending. There is no external arm since CP-AnemiC was dropped. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. The IEEE DataPort set is the tier-2 external arm if its access resolves. If SEWA is refused, stop and re-plan with the author. |
+
+## Calibration framework (Phase 4; `src/pallorshift/evaluation/`)
+
+**The basis of Claim 1 (proven in `tests/test_calibration.py::test_monotone_distortion_invisible_to_auroc_but_not_to_calibration`).**
+AUROC depends only on the ORDER of the scores, so it is exactly invariant under any strictly increasing transformation.
+Calibration depends on score VALUES. A shift acting monotonically on scores (lighting or white balance on a colour
+score) therefore leaves AUROC exactly unchanged while degrading calibration arbitrarily. On synthetic data: AUROC change
+0.0 (bit-identical) across 3 distortion kinds x 3 strengths, while ECE rose from 0.004 to as much as 0.205 and the
+slope fell from 1.0 to as low as 0.51.
+
+**API.** Every metric is `f(y_true, y_pred_proba, ...)` and returns a `MetricResult(name, value, n, reason, note,
+details)`.
+- Invalid input raises `ValueError`.
+- n < `config.MIN_CELL` (10) gives NaN with reason "suppressed".
+- A single class gives NaN where the metric is undefined, otherwise the value plus a `note`.
+- Exact 0 or 1 probabilities give NaN for logit-based metrics unless `clip_eps` is passed.
+
+Functions:
+- Family A: `brier_score`, `brier_skill_score`, `expected_calibration_error(n_bins, binning="equal_mass"|"equal_width")`,
+  `maximum_calibration_error`, `adaptive_calibration_error`, `signed_calibration_error` (+ = over-prediction; details
+  hold the over/under decomposition).
+- Family B: `calibration_intercept_and_slope` returns `(intercept, slope)`. The intercept is CITL with the slope fixed
+  at 1, and a > 0 means under-prediction. The slope's details hold `slope_model_intercept`, the JOINT intercept. Also
+  `integrated_calibration_index` (spline by default; E50/E90/Emax), `observed_expected_ratio` and `reliability_curve`
+  (binned with thin bins suppressed, plus smoothed).
+- `discrimination_metrics` returns auroc, auprc (with `auprc_minus_base_rate`), sensitivity and specificity.
+- `bootstrap.bootstrap_ci` and `bootstrap.paired_bootstrap_difference` (2000 resamples, seeded, `strata=` keeps
+  per-domain sizes fixed).
+- `recalibration.PlattScaling`, `TemperatureScaling` (cannot fix CITL) and `IsotonicCalibration` (creates ties),
+  each with fit, apply and params.
+- `synthetic.make_calibrated`, `inject_intercept_shift` (+delta gives a = -delta), `inject_slope_distortion` (the
+  parameter IS the calibration slope), `inject_monotone_distortion` (order preservation verified, raises on
+  floating-point ties), `make_shift_pair(ShiftSpec(...))` with exact ground truth for label shift, score distortion and
+  label noise or bias.
+
+**Metric selection for cross-domain comparison** (evidence: `results/tables/phase4_metric_behaviour.csv`,
+`docs/phase_reports/phase4_calibration_framework.md`):
+- **Primary:** the JOINT logistic recalibration pair (intercept a, slope b) with CIs. It was the only measure that was
+  base-rate invariant (under logit-linear miscalibration), binning-free and direction-preserving. Prior shift appears in
+  a; monotone score distortion appears mainly in b. Report AUROC alongside as the instrument blind to the failure.
+  Claim 1 test: the paired-bootstrap CI of the AUROC change includes 0 or is small, while the (a, b) CI excludes (0, 1).
+- **Secondary (within domain, or at matched n, binning and prevalence, against that domain's bootstrap null floor):**
+  ICI (E50/E90), equal-mass ECE (10 bins), the signed-error over/under decomposition, and O/E.
+- **Never compared raw across domains:** Brier, Brier skill score, AUPRC (unadjusted), sensitivity or specificity at a
+  fixed threshold, equal-width ECE, MCE. Do not report ACE alongside ECE: for binary outcomes it is identical to
+  equal-mass ECE.
+- **Caveats:**
+  - ECE and ICI have positive noise floors that depend on n, bin count and prevalence.
+  - The slope-fixed CITL and O/E absorb slope error by a prevalence-dependent amount.
+  - Equal-mass ECE is not uniformly better than equal-width: it has the higher null floor at low prevalence.
+  - The (a, b) invariance is proven only for logit-linear miscalibration, so also show per-domain spline curves.
 
 ## Phase roadmap
 
@@ -283,10 +345,10 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Phase 3 (after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
   vessel density and tortuosity, nail curvature as a koilonychia proxy, tongue papillary texture as an atrophic-glossitis
   proxy, and scleral structure. To be specified in that phase.
-- **Phase 4 (NEXT; synthetic data first):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
+- **Phase 4 (DONE 2026-12-05, synthetic; see "Calibration framework" above):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
   calibration error, and calibration transfer measured as the degradation when a model calibrated on one stratum is
   applied to another without recalibration.
-- **Phase 5 (synthetic data first, then SEWA):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
+- **Phase 5 (NEXT; synthetic data first, then SEWA):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
   skin-tone band, capture context, haemoglobin instrument, age band, sex and pregnancy status.
 - **Phase 6:** label-instrument decomposition on SEWA, using the three paired haemoglobin measurements to separate
   measurement error from model error.
@@ -375,3 +437,25 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   added the risk register (R1); reordered the roadmap so Phases 4 and 5 come next on synthetic data. Hard constraint 3
   now says cite SEWA only.
 - No model, feature extraction, augmentation or split protocol.
+
+### 2026-12-05: Phase 4 (calibration framework on synthetic data)
+
+- Task 0 record fixes:
+  - CP-AnemiC provenance updated: obtained during the HemoSight project while the record was live, exact download date
+    not recorded, copied into the project on 2026-12-05 at 17:37, later withdrawn.
+  - The third-party duplicate audit is now marked verified by the author.
+  - The Hb audit module's real path is `src/pallorshift/data/hb_audit.py` (tracked, not under the top-level `data/`);
+    nothing moved.
+- Added `config.MIN_CELL = 10` and `evaluation/{synthetic,calibration,bootstrap,recalibration}.py`. Tests:
+  `tests/test_synthetic.py` and `tests/test_calibration.py`; all 81 project tests pass. No new packages.
+- Proved the Claim 1 basis (AUROC exactly invariant, calibration degraded) and recovered the injected intercept and slope
+  within 0.62 SE (n = 50,000). The Wald CIs reach nominal coverage.
+- **Findings that refine the brief:**
+  - Equal-mass ECE is not uniformly better than equal-width.
+  - ACE is redundant with equal-mass ECE for binary outcomes.
+  - Binned signed error telescopes to mean(p) - mean(y).
+  - The slope-fixed intercept and O/E are prevalence-dependent under slope error, whereas the joint (a, b) pair is
+    invariant. This makes (a, b) the primary cross-domain metric.
+  - Label measurement noise alone lowers AUROC and miscalibrates (new risk R2).
+- Figures (`results/figures/phase4_*.svg|pdf`, all synthetic) and tables (`results/tables/phase4_*.csv`). Figure 2 is
+  drawn as small multiples instead of a dual axis.

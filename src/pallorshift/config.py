@@ -15,6 +15,7 @@ METRICS = RESULTS / "metrics"
 LOGS = PROJECT_ROOT / "logs"
 
 RANDOM_SEED = 42
+MIN_CELL = 10  # hard constraint 5: statistics on fewer than this many observations are suppressed (NaN + reason)
 
 
 def ensure_dirs() -> None:
