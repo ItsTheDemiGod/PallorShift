@@ -152,6 +152,18 @@ a problem, so this is tier 2 only.
 - `.gitignore` excludes all of `data/` (except `.gitkeep`), all image/media, array/parquet/pickle formats and model weights.
   `results/figures`, `results/tables`, `results/metrics` are explicitly allowed (aggregate outputs only; never save patient
   images or crops there). Do not weaken `.gitignore`. Before every commit, check that no image or data file is staged.
+- **Figures:** every figure is saved through `pallorshift.utils.figures.save_figure(fig, name, contains_imagery, dpi=300,
+  formats=("png",))`; direct `savefig` calls are not permitted. `contains_imagery` is required (no default). True routes to
+  `results/figures_private/` (`config.FIGURES_PRIVATE`, git-ignored, only `.gitkeep` tracked): use it for anything with
+  patient image content (crops, segmentation overlays, vessel maps, heatmaps/attention maps over images, montages).
+  False routes to `results/figures/`. Every save is logged to `logs/figure_saves.log` (timestamp, path, flag).
+- **Pre-commit guard:** `scripts/check_no_private_data.py` inspects the STAGED files and blocks the commit if any is under
+  `data/` or `results/figures_private/` (except `.gitkeep`), has an image/video/DICOM extension (jpg jpeg png tif tiff bmp
+  webp gif mp4 avi mov dcm), an array/table/weight extension (parquet arrow h5 hdf5 npz npy pkl pt pth ckpt safetensors),
+  case-insensitive, or is named `.env`. Installed as `.git/hooks/pre-commit` (calls the venv Python explicitly); a
+  versioned copy is `scripts/pre-commit-hook.sh`. The hook does not travel with a clone: reinstall on every machine.
+  **Consequence:** the guard blocks PNG everywhere, including `results/figures/`. Aggregate figures meant for git must be
+  saved as `formats=("svg",)` or `("pdf",)`; PNGs stay local. Do not bypass with `--no-verify`.
 - `RANDOM_SEED = 42` everywhere.
 
 ## Environment and hardware (LIVING SECTION)
@@ -168,8 +180,8 @@ returns True even then, so always verify with a real matmul (the verification sc
 
 | Item | Detected |
 |---|---|
-| OS | Windows 11 (Windows-11-10.0.26300-SP0) |
-| Python | 3.12.4 (venv at `.venv`) |
+| OS | Windows 11 (10.0.26300) |
+| Python | 3.12.4 via the `py` launcher (venv at `.venv`; plain `python` on this machine is the Microsoft Store placeholder) |
 | CPU | AMD Ryzen 9 8940HX with Radeon Graphics, 32 logical cores |
 | RAM | 15.22 GB |
 | GPU | NVIDIA GeForce RTX 5070 Laptop GPU, 7.96 GB VRAM, compute capability 12.0 (sm_120, Blackwell) |
@@ -179,7 +191,24 @@ returns True even then, so always verify with a real matmul (the verification sc
 | CUDA matmul verification | **PASSED** (512x512 on GPU, matches CPU result) |
 
 Implications: about 8 GB VRAM and about 15 GB RAM on this machine, so batch sizes and shard processing must stay modest
-here. Never hardcode these values; read them at runtime.
+here. Never hardcode these values; read them at runtime. (Phase 0.1 re-checked every value in this table against
+`logs/phase0_environment.txt`, i.e. against detection, not assumption.)
+
+### Planned second machine
+
+A second machine with an **NVIDIA RTX 4060 Laptop GPU (Ada Lovelace, compute capability 8.9 / sm_89)** will be used later.
+sm_89 is already covered by the installed cu128 wheels (arch list includes sm_80/sm_86/sm_90; sm_89 runs the sm_86 kernels
+natively by binary compatibility within major version 8, and verification on that machine will confirm it). Add a new
+dated entry for it when work moves there.
+
+### Machine-switch checklist
+
+1. Recreate the venv from scratch; **never copy `.venv` between machines.** `py -3.12 -m venv .venv`.
+2. `pip install -r requirements-torch.txt` FIRST (it uses `--index-url` for cu128 only, so pip cannot fall back to a
+   CPU-only torch), then `pip install -r requirements.txt` (no torch, no index directives).
+3. `python scripts/verify_environment.py`; the CUDA matmul check must PASS. Add a dated entry above.
+4. Reinstall the privacy pre-commit hook: `cp scripts/pre-commit-hook.sh .git/hooks/pre-commit`. Git hooks live in
+   `.git/hooks`, which is **not** versioned and does **not** travel with a clone. Confirm it runs on a test commit.
 
 Key library versions (full pins in `requirements.txt`): numpy 2.5.4, pandas 3.1.2, pyarrow 26.0.1, scipy 1.18.1,
 scikit-learn 1.9.1, scikit-image 0.26.0, opencv-python 5.1.0.95, pillow 13.0.0, matplotlib 3.11.2, seaborn 0.13.2,
@@ -189,10 +218,11 @@ pytest 9.2.0.
 ## Repository layout
 
 ```
-CLAUDE.md  README.md  requirements.txt  .gitignore  .env.example
+CLAUDE.md  README.md  requirements-torch.txt  requirements.txt  .gitignore  .env.example
 data/raw/{cp_anemic,sewa}  data/interim  data/processed      (git-ignored; never commit)
 src/pallorshift/config.py               paths, RANDOM_SEED, ensure_dirs(), get_device()
 src/pallorshift/utils/hardware.py       describe_hardware()
+src/pallorshift/utils/figures.py        save_figure(): the only way to save a figure
 src/pallorshift/data/                   ingestion, audit, splits (Phase 1+)
 src/pallorshift/features/chromatic.py   Phase 2 (stub)
 src/pallorshift/features/structural.py  Phase 3 (stub)
@@ -200,7 +230,10 @@ src/pallorshift/models/                 Phase 2+ (stub)
 src/pallorshift/evaluation/calibration.py  Phase 4 (stub)
 src/pallorshift/evaluation/shift.py        Phase 5 (stub)
 scripts/verify_environment.py           hardware + package + CUDA matmul check
+scripts/check_no_private_data.py        pre-commit privacy guard (staged files only)
+scripts/pre-commit-hook.sh              versioned copy of .git/hooks/pre-commit
 results/{figures,tables,metrics}        aggregate outputs (committed)
+results/figures_private                 patient-imagery figures (git-ignored; only .gitkeep tracked)
 logs/  notebooks/  tests/  docs/phase_reports/
 ```
 
@@ -238,7 +271,8 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
   invalidates an earlier assumption. Phase reports go in `docs/phase_reports/`.
 - Keep a dated changelog section at the bottom of CLAUDE.md.
 - Random seed 42 everywhere. Record library versions for anything that affects numerical results.
-- Git: local repository only. **No remote, no push** unless the author explicitly decides otherwise.
+- Git: remote `origin` = `https://github.com/ItsTheDemiGod/PallorShift.git` (added Phase 0.1 at the author's request).
+  Everything pushed there is effectively public and permanent: the pre-commit guard must be installed before committing.
 
 ## Changelog
 
@@ -256,3 +290,22 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 - Added `scripts/verify_environment.py`; output saved to `logs/phase0_environment.txt`.
 - Initialised local git repository with one initial commit. No remote.
 - No dataset downloaded or processed.
+
+### 2026-12-05: Phase 0.1 (hardening patch and GitHub remote)
+
+- Hardware record: checked every value against detection (`logs/phase0_environment.txt`); they already matched. Recorded
+  Python as run through the `py` launcher, made the OS string simpler, and added notes on the planned RTX 4060 (sm_89)
+  machine and a machine-switch checklist (rebuild the venv each time, never copy it).
+- Private figures: added `results/figures_private/` (git-ignored, only `.gitkeep` tracked) and `config.FIGURES_PRIVATE`,
+  which is also in `ensure_dirs()`. Added `utils/figures.py` with `save_figure(..., contains_imagery)`, now the only allowed
+  way to save a figure. It routes imagery to the private directory and logs each save to `logs/figure_saves.log`.
+- Pre-commit guard: added `scripts/check_no_private_data.py` and installed it as `.git/hooks/pre-commit`, which runs the
+  venv Python explicitly; a versioned copy lives at `scripts/pre-commit-hook.sh`. Tested both ways: a staged text file
+  passed, and a force-staged `results/figures_private/test_dummy.png` was blocked. **Reinstall the hook on every machine;
+  it does not travel with a clone.** The guard blocks PNG everywhere, so any aggregate figure that is committed has to be
+  SVG or PDF.
+- Requirements split: `requirements-torch.txt` holds torch/torchvision +cu128 behind `--index-url`, and
+  `requirements.txt` holds everything else with no index directives. Install order: torch file, then requirements, then
+  `verify_environment.py`.
+- Git remote `origin` added (https://github.com/ItsTheDemiGod/PallorShift.git) and `main` pushed with upstream tracking.
+  This replaces the earlier "no remote" rule.

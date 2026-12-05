@@ -61,3 +61,7 @@ __pycache__/
 
 # Logs (the phase0 environment record .txt is kept)
 logs/*.log
+
+# Private figures (patient crops, overlays, vessel/attention maps): directory tracked, contents never.
+results/figures_private/*
+!results/figures_private/.gitkeep

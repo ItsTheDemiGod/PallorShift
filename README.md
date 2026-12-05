@@ -21,14 +21,20 @@ git clone <repo> PallorShift && cd PallorShift
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
 python -m pip install --upgrade pip
-# 1) PyTorch first. NVIDIA RTX 50-series (Blackwell, sm_120) needs cu128 or newer:
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-#    (no NVIDIA GPU: pip install torch torchvision)
-# 2) Everything else (requirements.txt pins torch too; already satisfied by step 1)
+# 1) PyTorch FIRST, from the cu128 index only (covers sm_89 Ada and sm_120 Blackwell):
+pip install -r requirements-torch.txt
+# 2) Everything else (no torch, no index directives):
 pip install -r requirements.txt
-# 3) Verify hardware and a real CUDA matmul; writes logs/phase0_environment.txt
+# 3) Verify hardware and a real CUDA matmul (must PASS); writes logs/phase0_environment.txt
 python scripts/verify_environment.py
+# 4) Install the privacy pre-commit guard (git hooks do not travel with a clone):
+cp scripts/pre-commit-hook.sh .git/hooks/pre-commit
 ```
+
+Recreate the venv from these files on every machine; never copy a `.venv` between machines.
+
+Every figure is saved through `pallorshift.utils.figures.save_figure(fig, name, contains_imagery=...)`. Figures with any
+patient image content go to the git-ignored `results/figures_private/`.
 
 Copy `.env.example` to `.env` and add a Hugging Face read token for the gated SEWA dataset.
 

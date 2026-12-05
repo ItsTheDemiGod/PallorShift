@@ -8,6 +8,7 @@ DATA_INTERIM = PROJECT_ROOT / "data" / "interim"
 DATA_PROCESSED = PROJECT_ROOT / "data" / "processed"
 RESULTS = PROJECT_ROOT / "results"
 FIGURES = RESULTS / "figures"
+FIGURES_PRIVATE = RESULTS / "figures_private"  # git-ignored: anything containing patient imagery
 TABLES = RESULTS / "tables"
 METRICS = RESULTS / "metrics"
 LOGS = PROJECT_ROOT / "logs"
@@ -17,7 +18,7 @@ RANDOM_SEED = 42
 
 def ensure_dirs() -> None:
     """Create any missing project directories."""
-    for d in (DATA_RAW, DATA_INTERIM, DATA_PROCESSED, RESULTS, FIGURES, TABLES, METRICS, LOGS):
+    for d in (DATA_RAW, DATA_INTERIM, DATA_PROCESSED, RESULTS, FIGURES, FIGURES_PRIVATE, TABLES, METRICS, LOGS):
         d.mkdir(parents=True, exist_ok=True)
 
 

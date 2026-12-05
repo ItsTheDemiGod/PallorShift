@@ -1,0 +1,4 @@
+# Install FIRST on a fresh machine. --index-url (not --extra-index-url) so pip can only resolve the CUDA 12.8 builds.
+--index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
