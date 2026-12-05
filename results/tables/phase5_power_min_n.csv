@@ -1,0 +1,33 @@
+analysis,prevalence,effect_slope,min_n_80pct_power,min_cases_80pct_power,note
+block_difference,0.05,0.6,200.0,10.0,
+block_difference,0.05,0.7,200.0,10.0,
+block_difference,0.05,0.8,270.06998923363784,13.503499461681892,
+block_difference,0.05,0.9,639.2900271910613,31.96450135955307,
+block_difference,0.1,0.6,100.0,10.0,
+block_difference,0.1,0.7,132.27209855221818,13.227209855221819,
+block_difference,0.1,0.8,223.89009400046913,22.389009400046916,
+block_difference,0.1,0.9,654.3873807572319,65.4387380757232,
+block_difference,0.3,0.6,90.9809474497167,27.294284234915008,
+block_difference,0.3,0.7,150.7444893038342,45.223346791150256,
+block_difference,0.3,0.8,327.58388937849736,98.2751668135492,
+block_difference,0.3,0.9,,,> 800 (not reached on the grid)
+block_difference,0.5,0.6,132.27209855221818,66.13604927610909,
+block_difference,0.5,0.7,232.52588129617243,116.26294064808621,
+block_difference,0.5,0.8,569.8721534988761,284.93607674943803,
+block_difference,0.5,0.9,,,> 800 (not reached on the grid)
+slope_departure,0.05,0.6,415.2712670667156,20.763563353335783,
+slope_departure,0.05,0.7,,,> 800 (not reached on the grid)
+slope_departure,0.05,0.8,,,> 800 (not reached on the grid)
+slope_departure,0.05,0.9,,,> 800 (not reached on the grid)
+slope_departure,0.1,0.6,250.72171555013395,25.072171555013398,
+slope_departure,0.1,0.7,565.6854249492379,56.5685424949238,
+slope_departure,0.1,0.8,,,> 800 (not reached on the grid)
+slope_departure,0.1,0.9,,,> 800 (not reached on the grid)
+slope_departure,0.3,0.6,154.53214555989047,46.35964366796714,
+slope_departure,0.3,0.7,302.33622448297746,90.70086734489324,
+slope_departure,0.3,0.8,768.0373494838344,230.4112048451503,
+slope_departure,0.3,0.9,,,> 800 (not reached on the grid)
+slope_departure,0.5,0.6,131.15786728335823,65.57893364167911,
+slope_departure,0.5,0.7,260.80630070096635,130.40315035048317,
+slope_departure,0.5,0.8,662.9102496126987,331.4551248063494,
+slope_departure,0.5,0.9,,,> 800 (not reached on the grid)

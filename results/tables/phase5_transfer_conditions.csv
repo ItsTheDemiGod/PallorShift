@@ -1,0 +1,181 @@
+condition,metric,value,ci_low,ci_high,n,reason,role,scenario
+A,auroc,0.8407058201058201,,,3000.0,,primary,none
+A,calibration_intercept,0.10114716932722637,-0.008529955931168634,0.21082429458562135,3000.0,,primary,none
+A,calibration_slope,1.0651446896542534,0.9803309047649448,1.149958474543562,3000.0,,primary,none
+A,ici,0.015793649868318067,,,3000.0,,secondary,none
+A,ici_E50,0.011553960550691134,,,3000.0,,secondary,none
+A,ici_E90,0.03654913044255523,,,3000.0,,secondary,none
+A,ece_equal_mass,0.01667136867958161,,,3000.0,,secondary,none
+A,prevalence,0.3,,,3000.0,,descriptive,none
+A,cox_lr_p_value,0.1484401528924912,,,3000.0,,test,none
+B,auroc,0.8407058201058201,,,3000.0,,primary,none
+B,calibration_intercept,-0.041182867555872735,-0.14555895424267418,0.06319321913092871,3000.0,,primary,none
+B,calibration_slope,1.0510471621104156,0.9673559145441464,1.1347384096766848,3000.0,,primary,none
+B,ici,0.011427095539838353,,,3000.0,,secondary,none
+B,ici_E50,0.010654745238277644,,,3000.0,,secondary,none
+B,ici_E90,0.022832910942604364,,,3000.0,,secondary,none
+B,ece_equal_mass,0.015613443912855006,,,3000.0,,secondary,none
+B,prevalence,0.3,,,3000.0,,descriptive,none
+B,cox_lr_p_value,0.1694329360921139,,,3000.0,,test,none
+C,auroc,0.8398000000000001,,,3000.0,,primary,none
+C,calibration_intercept,-0.02491725251566348,-0.1298032627946572,0.07996875776333023,3000.0,,primary,none
+C,calibration_slope,1.077160337428958,0.9913604881766643,1.1629601866812516,3000.0,,primary,none
+C,ici,0.013812574816008116,,,3000.0,,secondary,none
+C,ici_E50,0.011145113790024253,,,3000.0,,secondary,none
+C,ici_E90,0.02668568638323293,,,3000.0,,secondary,none
+C,ece_equal_mass,0.024889644273860322,,,3000.0,,secondary,none
+C,prevalence,0.3,,,3000.0,,descriptive,none
+C,cox_lr_p_value,0.07340441377156827,,,3000.0,,test,none
+gap,auroc_gap_A_minus_C,0.0009058201058199655,,,,,,none
+gap,auroc_gap_ci,-0.0009957936507937776,-0.0009957936507937776,0.0027866005291005864,,,,none
+gap,auroc_gap_indistinguishable_from_zero,True,,,,,,none
+gap,ici_gap_A_minus_B,0.004366554328479714,,,,,,none
+gap,ici_gap_ci,-0.007074828073657751,-0.007074828073657751,0.010008734274925614,,,,none
+gap,cox_lr_A,3.815146825590091,,,,,,none
+gap,cox_p_A,0.1484401528924912,,,,,,none
+gap,calibration_A_excludes_ideal,False,,,,,,none
+gap,claim1_supported,False,,,,,,none
+A,auroc,0.8267925925925925,,,3000.0,,primary,prior
+A,calibration_intercept,-1.3262336461638735,-1.464305732176719,-1.188161560151028,3000.0,,primary,prior
+A,calibration_slope,0.9817864162758895,0.8712573127798606,1.0923155197719183,3000.0,,primary,prior
+A,ici,0.13660470471495634,,,3000.0,,secondary,prior
+A,ici_E50,0.12165273200954273,,,3000.0,,secondary,prior
+A,ici_E90,0.28138219145699356,,,3000.0,,secondary,prior
+A,ece_equal_mass,0.13660470471495628,,,3000.0,,secondary,prior
+A,prevalence,0.1,,,3000.0,,descriptive,prior
+A,cox_lr_p_value,2.5230164743655162e-106,,,3000.0,,test,prior
+B,auroc,0.8267925925925925,,,3000.0,,primary,prior
+B,calibration_intercept,0.15148171712295572,-0.09381502887322046,0.3967784631191319,3000.0,,primary,prior
+B,calibration_slope,1.0861396672736068,0.9638625184914913,1.2084168160557223,3000.0,,primary,prior
+B,ici,0.011537203630455394,,,3000.0,,secondary,prior
+B,ici_E50,0.006905178413370535,,,3000.0,,secondary,prior
+B,ici_E90,0.028206266640849624,,,3000.0,,secondary,prior
+B,ece_equal_mass,0.011549931622090538,,,3000.0,,secondary,prior
+B,prevalence,0.1,,,3000.0,,descriptive,prior
+B,cox_lr_p_value,0.3735669160205478,,,3000.0,,test,prior
+C,auroc,0.8253962962962963,,,3000.0,,primary,prior
+C,calibration_intercept,0.18712403387994217,-0.061679187221150567,0.4359272549810349,3000.0,,primary,prior
+C,calibration_slope,1.1127556515845498,0.9875581978758698,1.2379531052932298,3000.0,,primary,prior
+C,ici,0.009473125213708487,,,3000.0,,secondary,prior
+C,ici_E50,0.007068333102929352,,,3000.0,,secondary,prior
+C,ici_E90,0.022685862480241396,,,3000.0,,secondary,prior
+C,ece_equal_mass,0.0089052719980459,,,3000.0,,secondary,prior
+C,prevalence,0.1,,,3000.0,,descriptive,prior
+C,cox_lr_p_value,0.19708466263831168,,,3000.0,,test,prior
+gap,auroc_gap_A_minus_C,0.0013962962962962289,,,,,,prior
+gap,auroc_gap_ci,-0.0037415123456790893,-0.0037415123456790893,0.006597592592592732,,,,prior
+gap,auroc_gap_indistinguishable_from_zero,True,,,,,,prior
+gap,ici_gap_A_minus_B,0.12506750108450093,,,,,,prior
+gap,ici_gap_ci,0.11285766965900633,0.11285766965900633,0.13445774745695918,,,,prior
+gap,cox_lr_A,486.29712931611607,,,,,,prior
+gap,cox_p_A,2.5230164743655162e-106,,,,,,prior
+gap,calibration_A_excludes_ideal,True,,,,,,prior
+gap,claim1_supported,True,,,,,,prior
+A,auroc,0.8407058201058201,,,3000.0,,primary,covariate
+A,calibration_intercept,-0.39545414791230665,-0.4912949965270976,-0.2996132992975157,3000.0,,primary,covariate
+A,calibration_slope,0.665715431033908,0.6127068154780901,0.7187240465897258,3000.0,,primary,covariate
+A,ici,0.059382602740216235,,,3000.0,,secondary,covariate
+A,ici_E50,0.02810394213631011,,,3000.0,,secondary,covariate
+A,ici_E90,0.15800269152812993,,,3000.0,,secondary,covariate
+A,ece_equal_mass,0.061382145126191015,,,3000.0,,secondary,covariate
+A,prevalence,0.3,,,3000.0,,descriptive,covariate
+A,cox_lr_p_value,9.008725398876098e-35,,,3000.0,,test,covariate
+B,auroc,0.8407058201058201,,,3000.0,,primary,covariate
+B,calibration_intercept,-0.041182867555872534,-0.14555895424267395,0.06319321913092887,3000.0,,primary,covariate
+B,calibration_slope,1.0510471621104152,0.967355914544146,1.1347384096766842,3000.0,,primary,covariate
+B,ici,0.011427095539838339,,,3000.0,,secondary,covariate
+B,ici_E50,0.0106547452382777,,,3000.0,,secondary,covariate
+B,ici_E90,0.022832910942604336,,,3000.0,,secondary,covariate
+B,ece_equal_mass,0.015613443912854979,,,3000.0,,secondary,covariate
+B,prevalence,0.3,,,3000.0,,descriptive,covariate
+B,cox_lr_p_value,0.16943293609207535,,,3000.0,,test,covariate
+C,auroc,0.8398000000000001,,,3000.0,,primary,covariate
+C,calibration_intercept,-0.024917252515663735,-0.12980326279465743,0.07996875776332994,3000.0,,primary,covariate
+C,calibration_slope,1.0771603374289582,0.9913604881766646,1.1629601866812518,3000.0,,primary,covariate
+C,ici,0.013812574816007934,,,3000.0,,secondary,covariate
+C,ici_E50,0.011145113790023642,,,3000.0,,secondary,covariate
+C,ici_E90,0.02668568638323265,,,3000.0,,secondary,covariate
+C,ece_equal_mass,0.02488964427386029,,,3000.0,,secondary,covariate
+C,prevalence,0.3,,,3000.0,,descriptive,covariate
+C,cox_lr_p_value,0.07340441377158494,,,3000.0,,test,covariate
+gap,auroc_gap_A_minus_C,0.0009058201058199655,,,,,,covariate
+gap,auroc_gap_ci,-0.0009957936507937776,-0.0009957936507937776,0.0027866005291005864,,,,covariate
+gap,auroc_gap_indistinguishable_from_zero,True,,,,,,covariate
+gap,ici_gap_A_minus_B,0.047955507200377896,,,,,,covariate
+gap,ici_gap_ci,0.02715380267112674,0.02715380267112674,0.05944853012581019,,,,covariate
+gap,cox_lr_A,156.78456931668416,,,,,,covariate
+gap,cox_p_A,9.008725398876098e-35,,,,,,covariate
+gap,calibration_A_excludes_ideal,True,,,,,,covariate
+gap,claim1_supported,True,,,,,,covariate
+A,auroc,0.8267925925925925,,,3000.0,,primary,prior + covariate
+A,calibration_intercept,-1.7839709210206336,-1.9164817645253764,-1.6514600775158907,3000.0,,primary,prior + covariate
+A,calibration_slope,0.6136165101724315,0.5445358204874133,0.6826971998574496,3000.0,,primary,prior + covariate
+A,ici,0.16488880196199102,,,3000.0,,secondary,prior + covariate
+A,ici_E50,0.09290325025696294,,,3000.0,,secondary,prior + covariate
+A,ici_E90,0.4572128194395263,,,3000.0,,secondary,prior + covariate
+A,ece_equal_mass,0.16488880196199124,,,3000.0,,secondary,prior + covariate
+A,prevalence,0.1,,,3000.0,,descriptive,prior + covariate
+A,cox_lr_p_value,1.8368604016431802e-207,,,3000.0,,test,prior + covariate
+B,auroc,0.8267925925925925,,,3000.0,,primary,prior + covariate
+B,calibration_intercept,0.15148171712295277,-0.09381502887322335,0.3967784631191289,3000.0,,primary,prior + covariate
+B,calibration_slope,1.0861396672736061,0.9638625184914906,1.2084168160557216,3000.0,,primary,prior + covariate
+B,ici,0.011537203630455494,,,3000.0,,secondary,prior + covariate
+B,ici_E50,0.006905178413370558,,,3000.0,,secondary,prior + covariate
+B,ici_E90,0.028206266640850283,,,3000.0,,secondary,prior + covariate
+B,ece_equal_mass,0.011549931622090476,,,3000.0,,secondary,prior + covariate
+B,prevalence,0.1,,,3000.0,,descriptive,prior + covariate
+B,cox_lr_p_value,0.37356691602050535,,,3000.0,,test,prior + covariate
+C,auroc,0.8253962962962963,,,3000.0,,primary,prior + covariate
+C,calibration_intercept,0.1871240338799413,-0.06167918722115137,0.435927254981034,3000.0,,primary,prior + covariate
+C,calibration_slope,1.112755651584548,0.9875581978758683,1.2379531052932278,3000.0,,primary,prior + covariate
+C,ici,0.009473125213708404,,,3000.0,,secondary,prior + covariate
+C,ici_E50,0.0070683331029293235,,,3000.0,,secondary,prior + covariate
+C,ici_E90,0.022685862480240772,,,3000.0,,secondary,prior + covariate
+C,ece_equal_mass,0.008905271998045878,,,3000.0,,secondary,prior + covariate
+C,prevalence,0.1,,,3000.0,,descriptive,prior + covariate
+C,cox_lr_p_value,0.19708466263831168,,,3000.0,,test,prior + covariate
+gap,auroc_gap_A_minus_C,0.0013962962962962289,,,,,,prior + covariate
+gap,auroc_gap_ci,-0.0037415123456790893,-0.0037415123456790893,0.006597592592592732,,,,prior + covariate
+gap,auroc_gap_indistinguishable_from_zero,True,,,,,,prior + covariate
+gap,ici_gap_A_minus_B,0.15335159833153553,,,,,,prior + covariate
+gap,ici_gap_ci,0.14008254041422838,0.14008254041422838,0.16454594179858165,,,,prior + covariate
+gap,cox_lr_A,952.0541128779903,,,,,,prior + covariate
+gap,cox_p_A,1.8368604016431802e-207,,,,,,prior + covariate
+gap,calibration_A_excludes_ideal,True,,,,,,prior + covariate
+gap,claim1_supported,True,,,,,,prior + covariate
+A,auroc,0.8387687830687831,,,3000.0,,primary,non-linear
+A,calibration_intercept,0.16874445060284354,0.04075560093945149,0.29673330026623557,3000.0,,primary,non-linear
+A,calibration_slope,1.0448971161087823,0.9459436540815083,1.1438505781360564,3000.0,,primary,non-linear
+A,ici,0.037776497707023356,,,3000.0,,secondary,non-linear
+A,ici_E50,0.0350766982023521,,,3000.0,,secondary,non-linear
+A,ici_E90,0.06995425482923841,,,3000.0,,secondary,non-linear
+A,ece_equal_mass,0.05610795874137877,,,3000.0,,secondary,non-linear
+A,prevalence,0.3,,,3000.0,,descriptive,non-linear
+A,cox_lr_p_value,0.01568864911870387,,,3000.0,,test,non-linear
+B,auroc,0.8387687830687831,,,3000.0,,primary,non-linear
+B,calibration_intercept,-0.04835335192124644,-0.16296655876780958,0.06625985492531669,3000.0,,primary,non-linear
+B,calibration_slope,1.0284875797926532,0.9310881276326424,1.125887031952664,3000.0,,primary,non-linear
+B,ici,0.025010633160710616,,,3000.0,,secondary,non-linear
+B,ici_E50,0.02360507484412447,,,3000.0,,secondary,non-linear
+B,ici_E90,0.049290376422255935,,,3000.0,,secondary,non-linear
+B,ece_equal_mass,0.053953670012074365,,,3000.0,,secondary,non-linear
+B,prevalence,0.3,,,3000.0,,descriptive,non-linear
+B,cox_lr_p_value,0.2856383584743247,,,3000.0,,test,non-linear
+C,auroc,0.8359328042328042,,,3000.0,,primary,non-linear
+C,calibration_intercept,0.017209014930350697,-0.1010375471702255,0.1354555770309269,3000.0,,primary,non-linear
+C,calibration_slope,1.101647639102478,0.9972595788129511,1.206035699392005,3000.0,,primary,non-linear
+C,ici,0.025068871045177278,,,3000.0,,secondary,non-linear
+C,ici_E50,0.02384598231438753,,,3000.0,,secondary,non-linear
+C,ici_E90,0.05162906547512624,,,3000.0,,secondary,non-linear
+C,ece_equal_mass,0.05474086714900561,,,3000.0,,secondary,non-linear
+C,prevalence,0.3,,,3000.0,,descriptive,non-linear
+C,cox_lr_p_value,0.0709424612376399,,,3000.0,,test,non-linear
+gap,auroc_gap_A_minus_C,0.0028359788359788585,,,,,,non-linear
+gap,auroc_gap_ci,0.0003980820105819855,0.0003980820105819855,0.005176746031746065,,,,non-linear
+gap,auroc_gap_indistinguishable_from_zero,False,,,,,,non-linear
+gap,ici_gap_A_minus_B,0.01276586454631274,,,,,,non-linear
+gap,ici_gap_ci,-0.09476639634907504,-0.09476639634907504,0.04391895654487555,,,,non-linear
+gap,cox_lr_A,8.309635628356318,,,,,,non-linear
+gap,cox_p_A,0.01568864911870387,,,,,,non-linear
+gap,calibration_A_excludes_ideal,True,,,,,,non-linear
+gap,claim1_supported,False,,,,,,non-linear

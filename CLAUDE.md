@@ -258,7 +258,8 @@ src/pallorshift/evaluation/calibration.py    Phase 4: calibration + discriminati
 src/pallorshift/evaluation/bootstrap.py      Phase 4: bootstrap_ci, paired_bootstrap_difference (stratified option)
 src/pallorshift/evaluation/recalibration.py  Phase 4: PlattScaling, TemperatureScaling, IsotonicCalibration
 scripts/phase4_calibration_demo.py           Phase 4 figures + results/tables/phase4_*.csv (synthetic only)
-src/pallorshift/evaluation/shift.py        Phase 5 (stub)
+src/pallorshift/evaluation/shift.py          Phase 5: regimes, transfer, attribution, net benefit, label noise, confounding, power
+scripts/phase5_shift_demo.py                 Phase 5 figures + results/tables/phase5_*.csv incl. phase5_power.csv (synthetic only)
 scripts/verify_environment.py           hardware + package + CUDA matmul check
 scripts/check_no_private_data.py        pre-commit privacy guard (staged files only)
 scripts/pre-commit-hook.sh              versioned copy of .git/hooks/pre-commit
@@ -273,7 +274,8 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 
 | # | Risk | Status | Mitigation |
 |---|---|---|---|
-| R2 (2026-12-05, Phase 4) | **Label-instrument error masquerades as model degradation.** On synthetic data, label measurement noise alone (sd 0.8, bias +0.5 on the label threshold) lowered AUROC from 0.801 to 0.776 and moved the calibration slope to 0.89 and the intercept to +0.45 with the model unchanged. In SEWA, strata measured with different Hb instruments (capillary vs venous HemoCue vs lab) would show apparent "shift" that is really label noise. | Open | Phase 5 evaluates against the lab-analyser label (`cbc_hgb_g_dl`) wherever it exists and never mixes instruments across the domains being compared. The Phase 6 label-instrument decomposition must be run before any degradation is attributed to covariate shift. `make_shift_pair(label_noise_sd, label_bias)` lets Phase 5 calibrate the expected size of this artefact. |
+| R3 (2026-12-05, Phase 5) | **Hb instrument confounded with stratum.** If capillary/venous HemoCue availability or type differs by device, collection place, field group, pregnancy or age, then capture-context shift and label-instrument shift are confounded and the Claim 3 comparison is contaminated at source. | Open | **Day one of SEWA access, before any modelling,** run `shift.confounding_check(df, stratum_cols, instrument_cols)` with stratum_cols = `survey_device_modal`, `survey_data_collection_place` (missing = field group), `survey_light_intensity` (quartile-banded), `survey_skin_tone_l` and `survey_skin_tone_b` (banded), `survey_gender`, `survey_pregnancy_status`, an age band from `survey_age`, and the indoor/outdoor repeat-capture flag; and instrument_cols = availability of `survey_hemocue_capillary_blood`, `survey_hemocue_venus_blood` and `cbc_hgb_g_dl` (missing = not measured), plus the paired differences capillary − lab and venous − lab (numeric: Kruskal-Wallis across strata). Publish only the aggregate summary (cells < 10 suppressed). Any pair flagged CONFOUNDED (p < 0.05 and Cramer's V >= 0.1) blocks attribution on that axis until the R2 bound is computed. |
+| R2 (2026-12-05, Phase 4) | **Label-instrument error masquerades as model degradation.** On synthetic data, label measurement noise alone (sd 0.8, bias +0.5 on the label threshold) lowered AUROC from 0.801 to 0.776 and moved the calibration slope to 0.89 and the intercept to +0.45 with the model unchanged. In SEWA, strata measured with different Hb instruments (capillary vs venous HemoCue vs lab) would show apparent "shift" that is really label noise. | Open | Phase 5 evaluates against the lab-analyser label (`cbc_hgb_g_dl`) wherever it exists and never mixes instruments across the domains being compared. The Phase 6 label-instrument decomposition must be run before any degradation is attributed to covariate shift. `make_shift_pair(label_noise_sd, label_bias)` lets Phase 5 calibrate the expected size of this artefact. **Phase 5:** `shift.label_noise_attribution` (gold mode, lab Hb as gold) bounds it; synthetic capillary-like noise (bias +0.4, sd 0.8) alone cost 0.026 AUROC, +0.27 intercept and −0.13 slope. |
 | R1 (2026-12-05) | The project depends on a single gated dataset (SEWA) whose access request is pending. There is no external arm since CP-AnemiC was dropped. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. The IEEE DataPort set is the tier-2 external arm if its access resolves. If SEWA is refused, stop and re-plan with the author. |
 
 ## Calibration framework (Phase 4; `src/pallorshift/evaluation/`)
@@ -327,6 +329,76 @@ Functions:
   - Equal-mass ECE is not uniformly better than equal-width: it has the higher null floor at low prevalence.
   - The (a, b) invariance is proven only for logit-linear miscalibration, so also show per-domain spline curves.
 
+## Shift framework (Phase 5; `src/pallorshift/evaluation/shift.py`, cohorts in `synthetic.py`)
+
+Full record: `docs/phase_reports/phase5_shift_framework.md`. All validated against injected truth in `tests/test_shift.py`.
+
+**API.**
+- **Cohort generator.** `synthetic.make_stratified_cohort([StratumSpec(n, prevalence, shift, scale, curvature,
+  label_bias, label_sd, instrument_mix, name)], instrument_noise={name: (bias, sd)})` returns `(df, params)`.
+  - Columns: stratum, instrument, y_gold, y_noisy, latent_z, measured_z, latent_logit, fragile_*, robust_*.
+  - The fragile block is distorted per stratum; the robust block never is.
+  - The gold prevalence is exact by class resampling, so it is pure prior shift.
+  - `make_confounded_cohort(strength)`: instrument mix correlated with stratum; strength 0 is the known negative.
+- **Regimes.** `evaluate_regimes(df, features, block, stratum_col, label_col, model_factory=default_model)` runs
+  pooled K-fold, LOSO and within-stratum K-fold on IDENTICAL rows (paired) and asserts no leakage.
+  - Output `ShiftEvaluation(results, predictions, splits)`, where `results` is tidy: regime, stratum (+ "ALL"), block,
+    metric, value, ci_low, ci_high, n, role, reason.
+  - `transfer_loss(results)` gives per-stratum losses against the within-stratum ceiling.
+- **Transfer.** `calibration_transfer(df, features, target, ...)` evaluates conditions A (deployed), B (target Platt)
+  and C (target-trained) on the same held-out target rows.
+  - Gaps: `discrimination_gap` = AUROC(A) − AUROC(C) and `calibration_gap` = ICI(A) − ICI(B), both paired bootstrap.
+  - Also: `cox_test_A` (2-df LR test of (a, b) = (0, 1)), `claim1`, `eval_index`.
+- **Attribution.** `attribute_shift(y_t, p_t, y_s, p_s)` returns the components below, plus flags, an ICI waterfall
+  and the target calibration curve:
+  - prior: predicted delta = logit(prev_t) − logit(prev_s), against the observed intercept shift MEASURED AT THE
+    SOURCE MEAN LOGIT (so slope changes do not leak into it), and the remainder;
+  - covariate: the slope b with CI;
+  - residual: ICI, E50 and E90 after Platt on the target, against a parametric-bootstrap null floor.
+- **Net benefit.** `net_benefit`, `decision_curve`, `benefit_forgone(y, p_deployed, p_recalibrated, threshold)`.
+- **Label noise.** `estimate_label_noise(gold, measured)`;
+  `label_noise_attribution(p, y_noisy, bias, sd, gold_continuous=...)`. Gold mode is exact and is the method of record;
+  model-latent mode is approximate.
+- **Confounding.** `confounding_check(df, stratum_cols, instrument_cols)` returns (summary, crosstabs with cells
+  < 10 masked).
+- **Tests and power.** `cox_recalibration_test`, `paired_calibration_difference_test`, `power_slope_departure`,
+  `power_block_difference`, `minimum_n`.
+- **Suppression.** `Suppressed` is raised for a stratum with n < 10. The harness turns it into NaN rows with the
+  reason.
+
+**Validated (exact injected flags in every scenario):**
+- prior 0.3 → 0.1: observed shift −1.30 [−1.49, −1.12] against the injected −1.35, slope 0.98;
+- feature scale 1.6: slope 0.666 [0.613, 0.719] against the expected 0.625, prior about 0;
+- both together: both recovered;
+- curvature: residual ICI 2.2 times the null floor, slope CI contains 1.
+
+**Claim 3 dry run.** Under LOSO the fragile block lost calibration in all 5 strata (mean |b − 1| + |a| = 2.31 against
+0.15 for robust) with AUROC unchanged (at most 0.007). The pooled split reported on ALL rows showed it perfectly
+calibrated (slope 0.996), because aggregation averages opposite per-stratum errors.
+
+**Net-benefit finding.**
+- Prior shift with AUROC unchanged lost 30 net true positives per 1000 at a 20% threshold.
+- A pure slope error lost about 0 near the source mean risk (it pivots there).
+- So the intercept component (prevalence, label definition) matters more for screening decisions than the slope.
+
+**Power** (80%, alpha 0.05, at least 10 cases AND 10 non-cases required per stratum). Minimum n to detect calibration
+slope 0.7 is 261 / 302 / 566 / > 800 at prevalence 0.5 / 0.3 / 0.1 / 0.05. Slope 0.6 needs 131 to 415. A 0.9 slope is
+undetectable below 800. Consequences for SEWA:
+- analyse one shift axis at a time (devices about 1,900 each, pregnancy 1,681, place);
+- the field group (429) supports only large effects;
+- crossed cells are underpowered: pool them or report them as such.
+
+**Caveat.** `paired_calibration_difference_test` conditions on the fitted models. With a 4,000-row source its size
+reached 0.19 at target n = 800, so on real data refit both blocks on source bootstrap resamples (or use the
+within-stratum reference) before reading Claim 3 evidence from it.
+
+**Required order on real data:**
+1. R3 confounding check (day one).
+2. R2 label-noise bound in gold mode, with all metrics evaluated against lab Hb.
+3. `attribute_shift` with per-stratum curves.
+4. Claim 3 block comparison with source uncertainty propagated.
+5. Net benefit alongside AUROC, restricted to adequately powered strata.
+
 ## Phase roadmap
 
 **Reordered 2026-12-05 (Phase 1b).** Phases 4 and 5 (the calibration framework and the shift-evaluation protocols) are
@@ -341,6 +413,7 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   protocol was built for it. The general rule still stands for every dataset: split by participant first, and only ever
   augment within the training fold. (The CP-AnemiC authors augmented before splitting, which leaked copies of the same
   child across the split.)
+- **NEXT: blocked on SEWA access.** On access: run the R3 confounding check first, then Phases 2 and 3. If access stays pending, the only remaining synthetic work is the Claim 3 test with source-model uncertainty propagated (refit both blocks on bootstrap resamples of the source), which Phase 5 identified as required.
 - **Phase 2 (after SEWA access):** chromatic feature extraction module and baseline chromatic models.
 - **Phase 3 (after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
   vessel density and tortuosity, nail curvature as a koilonychia proxy, tongue papillary texture as an atrophic-glossitis
@@ -348,7 +421,7 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Phase 4 (DONE 2026-12-05, synthetic; see "Calibration framework" above):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
   calibration error, and calibration transfer measured as the degradation when a model calibrated on one stratum is
   applied to another without recalibration.
-- **Phase 5 (NEXT; synthetic data first, then SEWA):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
+- **Phase 5 (DONE 2026-12-05 on synthetic data; see "Shift framework" above; applied to SEWA once access is granted, starting with the R3 day-one check):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
   skin-tone band, capture context, haemoglobin instrument, age band, sex and pregnancy status.
 - **Phase 6:** label-instrument decomposition on SEWA, using the three paired haemoglobin measurements to separate
   measurement error from model error.
@@ -459,3 +532,26 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   - Label measurement noise alone lowers AUROC and miscalibrates (new risk R2).
 - Figures (`results/figures/phase4_*.svg|pdf`, all synthetic) and tables (`results/tables/phase4_*.csv`). Figure 2 is
   drawn as small multiples instead of a dual axis.
+
+### 2026-12-05: Phase 5 (shift evaluation framework on synthetic data)
+
+- `synthetic.py`:
+  - Added `StratumSpec`, `fragile_transform`, `make_stratified_cohort` and `make_confounded_cohort`.
+  - Class resampling moved into `_resample_by_class`; `make_shift_pair` output is byte-identical (hash checked).
+- `evaluation/shift.py` (replaced the stub): the regimes, transfer (A/B/C), attribution, net benefit, label-noise,
+  confounding and power API recorded in the "Shift framework" section above.
+- Tests: `tests/test_shift.py` (19); the full suite of 100 passes. No new packages; joblib (a scikit-learn dependency)
+  parallelises the power grid.
+- Figures: `results/figures/phase5_{regimes,calibration_curves,decision_curves,attribution,power}.svg|pdf`.
+  Tables: `results/tables/phase5_*.csv`, including `phase5_power.csv` and `phase5_power_min_n.csv`. All synthetic.
+- **Findings that change the plan:**
+  - The pooled split hides calibration failure through aggregation of opposite per-stratum errors, not through the
+    split itself.
+  - A pure slope error costs about zero net benefit near the source mean risk, so the intercept (prevalence or label)
+    component dominates screening harm.
+  - The fixed-model paired block test is anti-conservative with a realistic source size: Claim 3 needs source-refit
+    uncertainty.
+  - High-frequency non-linear distortion is averaged away by feature noise.
+  - At least 10 events per class are needed for valid calibration tests.
+  - SEWA must be analysed one axis at a time; crossed cells are underpowered.
+- New risk R3 (instrument-by-stratum confounding) with the exact day-one cross-tabulations; R2 updated.

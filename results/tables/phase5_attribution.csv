@@ -1,0 +1,66 @@
+component,quantity,value,ci_low,ci_high,present,n_target,n_source,scenario,injected_prevalence_target,injected_intercept_shift,injected_fragile_scale,injected_curvature
+prior,predicted_intercept_shift,0.0,-0.10329917205076027,0.10329917205076027,False,3000.0,4000.0,none,0.3,0.0,1.0,0.0
+prior,observed_intercept_shift,0.021772235395235207,-0.11760846652806395,0.16115293731853436,False,3000.0,4000.0,none,0.3,0.0,1.0,0.0
+prior,unexplained_intercept_remainder,0.021772235395235207,-0.15171464887848773,0.19525911966895815,False,3000.0,4000.0,none,0.3,0.0,1.0,0.0
+covariate,calibration_slope,1.0651446896542534,0.9803309047649448,1.149958474543562,False,3000.0,4000.0,none,0.3,0.0,1.0,0.0
+residual,ici_after_linear_recalibration,0.00788872884697971,,0.013813614266450551,False,3000.0,4000.0,none,0.3,0.0,1.0,0.0
+residual,E50_after_linear_recalibration,0.007383095494360038,,,,3000.0,4000.0,none,0.3,0.0,1.0,0.0
+residual,E90_after_linear_recalibration,0.014810397337246527,,,,3000.0,4000.0,none,0.3,0.0,1.0,0.0
+waterfall,ici_as_deployed,0.015793649868318067,,,,,,none,0.3,0.0,1.0,0.0
+waterfall,ici_after_prior_correction,0.015793649868317924,,,,,,none,0.3,0.0,1.0,0.0
+waterfall,ici_after_linear_recalibration,0.00788872884697971,,,,,,none,0.3,0.0,1.0,0.0
+waterfall,residual_null_floor,0.013813614266450551,,,,,,none,0.3,0.0,1.0,0.0
+waterfall,prior_part,1.4224732503009818e-16,,,,,,none,0.3,0.0,1.0,0.0
+waterfall,linear_part,0.007904921021338215,,,,,,none,0.3,0.0,1.0,0.0
+prior,predicted_intercept_shift,-1.3499267169490154,-1.4870426916731927,-1.2128107422248382,True,3000.0,4000.0,prior,0.1,-1.3499267169490154,1.0,0.0
+prior,observed_intercept_shift,-1.3040414765113821,-1.4899572542655366,-1.1181256987572277,True,3000.0,4000.0,prior,0.1,-1.3499267169490154,1.0,0.0
+prior,unexplained_intercept_remainder,0.04588524043763331,-0.18512442806672463,0.27689490894199126,False,3000.0,4000.0,prior,0.1,-1.3499267169490154,1.0,0.0
+covariate,calibration_slope,0.98178641627589,0.8712573127798611,1.092315519771919,False,3000.0,4000.0,prior,0.1,-1.3499267169490154,1.0,0.0
+residual,ici_after_linear_recalibration,0.00916764002232537,,0.009450877143026174,False,3000.0,4000.0,prior,0.1,-1.3499267169490154,1.0,0.0
+residual,E50_after_linear_recalibration,0.007647172908229121,,,,3000.0,4000.0,prior,0.1,-1.3499267169490154,1.0,0.0
+residual,E90_after_linear_recalibration,0.017835438587427734,,,,3000.0,4000.0,prior,0.1,-1.3499267169490154,1.0,0.0
+waterfall,ici_as_deployed,0.13660470471495634,,,,,,prior,0.1,-1.3499267169490154,1.0,0.0
+waterfall,ici_after_prior_correction,0.009330615402693147,,,,,,prior,0.1,-1.3499267169490154,1.0,0.0
+waterfall,ici_after_linear_recalibration,0.00916764002232537,,,,,,prior,0.1,-1.3499267169490154,1.0,0.0
+waterfall,residual_null_floor,0.009450877143026174,,,,,,prior,0.1,-1.3499267169490154,1.0,0.0
+waterfall,prior_part,0.1272740893122632,,,,,,prior,0.1,-1.3499267169490154,1.0,0.0
+waterfall,linear_part,0.00016297538036777644,,,,,,prior,0.1,-1.3499267169490154,1.0,0.0
+prior,predicted_intercept_shift,0.0,-0.10329917205076027,0.10329917205076027,False,3000.0,4000.0,covariate,0.3,0.0,1.6,0.0
+prior,observed_intercept_shift,0.011851738676325052,-0.1278007819343425,0.1515042592869926,False,3000.0,4000.0,covariate,0.3,0.0,1.6,0.0
+prior,unexplained_intercept_remainder,0.011851738676325052,-0.16185360222972048,0.18555707958237058,False,3000.0,4000.0,covariate,0.3,0.0,1.6,0.0
+covariate,calibration_slope,0.6657154310339084,0.6127068154780906,0.7187240465897262,True,3000.0,4000.0,covariate,0.3,0.0,1.6,0.0
+residual,ici_after_linear_recalibration,0.007888728846979887,,0.013813614266450572,False,3000.0,4000.0,covariate,0.3,0.0,1.6,0.0
+residual,E50_after_linear_recalibration,0.0073830954943602325,,,,3000.0,4000.0,covariate,0.3,0.0,1.6,0.0
+residual,E90_after_linear_recalibration,0.014810397337247183,,,,3000.0,4000.0,covariate,0.3,0.0,1.6,0.0
+waterfall,ici_as_deployed,0.059382602740216235,,,,,,covariate,0.3,0.0,1.6,0.0
+waterfall,ici_after_prior_correction,0.059382602740216346,,,,,,covariate,0.3,0.0,1.6,0.0
+waterfall,ici_after_linear_recalibration,0.007888728846979887,,,,,,covariate,0.3,0.0,1.6,0.0
+waterfall,residual_null_floor,0.013813614266450572,,,,,,covariate,0.3,0.0,1.6,0.0
+waterfall,prior_part,-1.1102230246251565e-16,,,,,,covariate,0.3,0.0,1.6,0.0
+waterfall,linear_part,0.05149387389323646,,,,,,covariate,0.3,0.0,1.6,0.0
+prior,predicted_intercept_shift,-1.3499267169490154,-1.4870426916731927,-1.2128107422248382,True,3000.0,4000.0,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+prior,observed_intercept_shift,-1.3131855946917033,-1.4996256726028128,-1.1267455167805938,True,3000.0,4000.0,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+prior,unexplained_intercept_remainder,0.036741122257312187,-0.1946907104193138,0.26817295493393817,False,3000.0,4000.0,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+covariate,calibration_slope,0.6136165101724316,0.5445358204874134,0.6826971998574497,True,3000.0,4000.0,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+residual,ici_after_linear_recalibration,0.009167640022325289,,0.0094508771430261,False,3000.0,4000.0,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+residual,E50_after_linear_recalibration,0.007647172908229027,,,,3000.0,4000.0,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+residual,E90_after_linear_recalibration,0.017835438587427026,,,,3000.0,4000.0,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+waterfall,ici_as_deployed,0.16488880196199102,,,,,,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+waterfall,ici_after_prior_correction,0.0508673442434296,,,,,,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+waterfall,ici_after_linear_recalibration,0.009167640022325289,,,,,,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+waterfall,residual_null_floor,0.0094508771430261,,,,,,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+waterfall,prior_part,0.11402145771856143,,,,,,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+waterfall,linear_part,0.041699704221104306,,,,,,prior + covariate,0.1,-1.3499267169490154,1.6,0.0
+prior,predicted_intercept_shift,0.0,-0.10329917205076027,0.10329917205076027,False,3000.0,4000.0,non-linear,0.3,0.0,0.4,1.2
+prior,observed_intercept_shift,0.1140399820761484,-0.018798044723261492,0.2468780088755583,False,3000.0,4000.0,non-linear,0.3,0.0,0.4,1.2
+prior,unexplained_intercept_remainder,0.1140399820761484,-0.05423556668341831,0.28231553083571514,False,3000.0,4000.0,non-linear,0.3,0.0,0.4,1.2
+covariate,calibration_slope,1.044897116108831,0.945943654081534,1.143850578136128,False,3000.0,4000.0,non-linear,0.3,0.0,0.4,1.2
+residual,ici_after_linear_recalibration,0.02689776060968472,,0.012306186775897853,True,3000.0,4000.0,non-linear,0.3,0.0,0.4,1.2
+residual,E50_after_linear_recalibration,0.03033651867058086,,,,3000.0,4000.0,non-linear,0.3,0.0,0.4,1.2
+residual,E90_after_linear_recalibration,0.041658597805718754,,,,3000.0,4000.0,non-linear,0.3,0.0,0.4,1.2
+waterfall,ici_as_deployed,0.037776497707023356,,,,,,non-linear,0.3,0.0,0.4,1.2
+waterfall,ici_after_prior_correction,0.03777649725491899,,,,,,non-linear,0.3,0.0,0.4,1.2
+waterfall,ici_after_linear_recalibration,0.02689776060968472,,,,,,non-linear,0.3,0.0,0.4,1.2
+waterfall,residual_null_floor,0.012306186775897853,,,,,,non-linear,0.3,0.0,0.4,1.2
+waterfall,prior_part,4.521043678318293e-10,,,,,,non-linear,0.3,0.0,0.4,1.2
+waterfall,linear_part,0.010878736645234269,,,,,,non-linear,0.3,0.0,0.4,1.2
