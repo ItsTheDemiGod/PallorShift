@@ -1,0 +1,63 @@
+# ===== PRIVACY: datasets contain identifiable patient photographs. Never commit. =====
+# Entire data/ tree is ignored; only the .gitkeep placeholders are tracked.
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Environment and secrets
+.venv/
+.env
+
+# Images and media, anywhere in the repo
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.bmp
+*.webp
+*.mp4
+*.avi
+*.mov
+*.dcm
+# Case-insensitive variants (Windows cameras often write upper-case extensions)
+*.JPG
+*.JPEG
+*.PNG
+*.TIF
+*.TIFF
+*.BMP
+*.WEBP
+*.MP4
+*.AVI
+*.MOV
+*.DCM
+
+# Aggregate outputs are allowed (figures/tables/metrics only — never put patient images here)
+!results/figures/**
+!results/tables/**
+!results/metrics/**
+
+# Bulk data / array formats (applies everywhere, including results/)
+*.parquet
+*.arrow
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.pkl
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python / tooling
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Logs (the phase0 environment record .txt is kept)
+logs/*.log

@@ -1,0 +1,49 @@
+PallorShift environment check  2026-12-05T17:29:23
+
+== describe_hardware() ==
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "os": "Windows",
+  "os_version": "10.0.26300",
+  "python": "3.12.4",
+  "cpu_model": "AMD Ryzen 9 8940HX with Radeon Graphics",
+  "cpu_logical_cores": 32,
+  "ram_total_gb": 15.22,
+  "torch_version": "2.11.0+cu128",
+  "cuda_available": true,
+  "cuda_runtime_version": "12.8",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "vram_total_gb": 7.96,
+      "compute_capability": "12.0"
+    }
+  ]
+}
+
+== packages ==
+torch              2.11.0+cu128
+torchvision        0.26.0+cu128
+numpy              2.5.4
+pandas             3.1.2
+pyarrow            26.0.1
+scipy              1.18.1
+scikit-learn       1.9.1
+scikit-image       0.26.0
+opencv-python      5.1.0.95
+pillow             13.0.0
+matplotlib         3.11.2
+seaborn            0.13.2
+statsmodels        0.15.0
+timm               1.0.31
+tqdm               4.70.1
+pyyaml             6.0.4
+huggingface_hub    2.6.0
+datasets           5.2.0
+psutil             7.2.2
+pytest             9.2.0
+
+== CUDA ==
+torch arch list: ['sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+matmul verification: PASSED: 512x512 matmul on NVIDIA GeForce RTX 5070 Laptop GPU, matches CPU result: True
