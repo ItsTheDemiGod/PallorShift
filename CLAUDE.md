@@ -30,6 +30,21 @@ cross-population failure is therefore not more data or a new body site, but chan
     population.
 - **Claim 3: chromatic features carry the shift; structural features carry the physiology.** Testable by building matched
   chromatic-only, structural-only and combined models and comparing their degradation across shift axes.
+  *Revised framing (Phase 5b):* Hong et al. argued from principle that structural features are more robust than
+  chromatic ones to lighting, device and format, and never measured it. This project measures it, using data with
+  recorded skin tone, three device models, logged light intensity, and within-person indoor and outdoor repeat
+  captures. Additionally, the component structural features protect (the calibration slope) is the less clinically
+  costly one at screening thresholds, while the intercept component driven by local prevalence and label definition
+  dominates the harm. Note that Hong et al. excluded shape features, so geometric and morphological features remain
+  entirely unexamined in this literature.
+  *Test of record (settled Phase 5b):* the difference in |slope − 1| between the blocks, `d_slope_departure` =
+  |b_chrom − 1| − |b_struct − 1|, from `shift.block_robustness_test(..., group_col=participant, resample_target=True,
+  n_boot=1000)` (both blocks refitted on participant-level resamples of the training strata, target resampled too).
+  Benjamini-Hochberg q = 0.05 per shift axis, across that axis's tested strata. See "Claim 3 test of record" below and
+  `docs/analysis_plan_v1.md`. The Phase 5 fixed-model `paired_calibration_difference_test` must NOT be used as Claim 3
+  evidence. Phase 5b caveat: the within-
+  person indoor/outdoor repeats are few (5,869 rows for 5,782 people, i.e. about 87 extra captures), far too few for a
+  calibration test; they support a label-free within-person FEATURE-stability analysis instead (analysis plan v1).
 
 ## Why this is novel
 
@@ -43,7 +58,48 @@ The one large well-run study that does report calibration (Liao et al. 2026, *Bi
 detection in Taiwan, n=305,793) recalibrates post hoc and separately on each validation set, so it never tests whether
 calibration transfers.
 
-## The specific published claim this project re-examines
+Hong et al. (see "Related work") is an exception to "colour only": it uses grayscale texture radiomics. Whether it is
+among the review's 58 studies is not recorded here.
+
+## Related work (read in full)
+
+**Hong et al., "Radiomic identification of anemia features in monochromatic conjunctiva photographs in school-age
+children" (PMC12176424).** Recorded as read; change nothing here without re-reading the paper.
+- Single-centre cross-sectional study, Gakoma District Hospital, Gisagara District, Rwanda. 565 children aged 5-15,
+  mean age 10.48, 53.1% male. Anaemia prevalence about 56%, mean Hb 10.28 g/dL.
+- Ground truth: venous blood, Sysmex XS-500i certified analyser, WHO cutoffs.
+- Palpebral conjunctiva 12,441 photos and bulbar conjunctiva 12,375 photos, segmented with Mask R-CNN (Dice 0.92 and
+  0.91).
+- Features: first-order intensity statistics, texture (GLCM, GLRLM, GLSZM, GLDM), wavelet and Laplacian-of-Gaussian.
+  **Shape features were excluded.** 1,078 features extracted; 20 selected per region by random-forest importance on
+  the training set only.
+- Images converted to grayscale, brightness standardised, features z-scored. Estimated spatial resolution 110-172
+  microns across three phones; the authors state this may be insufficient to measure microvessels directly.
+- Model: fully connected neural network, 20 inputs, two hidden layers of 50, ReLU, ADAM, SMOTE for class imbalance.
+- Validation: ONE stratified random 70/30 split by participant (395 train, 170 test). No cross-validation of the
+  classifier, no external validation, no hold-out site.
+- Metrics: AUC only. Palpebral 0.77 (0.76-0.79), bulbar 0.79 (0.78-0.81), DeLong p = 0.40. No sensitivity,
+  specificity, accuracy, PPV/NPV or confusion matrix. **Calibration not assessed in any form.**
+- AUCs appear to be computed on photos rather than participants despite multiple photos per child, which would make
+  the confidence intervals too narrow; the paper does not discuss this.
+- Subgroups:
+  - sex: AUC higher in females (0.82 palpebral, 0.84 bulbar) than males (0.70, 0.75), p < 0.001 and p = 0.004;
+    subgroup sample sizes not reported;
+  - smartphone model: compared by Kruskal-Wallis with no significant difference (the same p-value, 0.368, reported for
+    both regions);
+  - left versus right eye: no difference;
+  - age: not stratified for performance;
+  - **skin tone, pigmentation, ethnicity, lighting and site: not analysed** (single site).
+- **They performed NO direct comparison of colour features against radiomic features in the same models.** The
+  advantage over colour is argued from principle, not shown experimentally. Their stated ongoing work plans to combine
+  colour with radiomic features, develop colour correction and white balancing, and expand the haemoglobin range.
+
+## The specific published claims this project re-examines
+
+There are now TWO published device/lighting robustness claims resting on discrimination-type tests with no calibration
+analysis. The project re-examines both:
+1. **Desai et al. 2026**: accuracy held across lighting, skin tones and smartphone types (details below).
+2. **Hong et al.**: Kruskal-Wallis across smartphone models, no significant difference (see "Related work").
 
 Desai et al. 2026, "Smartphone-based Non-Invasive Classification of Anemia Severity using Deep Learning: A Cross-Sectional
 Study in Rural India", report that accuracy held across lighting conditions, skin tones and smartphone types, on the basis
@@ -260,6 +316,10 @@ src/pallorshift/evaluation/recalibration.py  Phase 4: PlattScaling, TemperatureS
 scripts/phase4_calibration_demo.py           Phase 4 figures + results/tables/phase4_*.csv (synthetic only)
 src/pallorshift/evaluation/shift.py          Phase 5: regimes, transfer, attribution, net benefit, label noise, confounding, power
 scripts/phase5_shift_demo.py                 Phase 5 figures + results/tables/phase5_*.csv incl. phase5_power.csv (synthetic only)
+scripts/phase5b_block_test_validation.py     Phase 5b: old vs bootstrap-refit block test, demo re-run (synthetic)
+scripts/phase5b_statistic_comparison.py      Phase 5b: four Claim 3 statistics compared (synthetic; resumable)
+scripts/phase5b_sewa_size_power.py           Phase 5b: test of record at SEWA stratum sizes, MDE, required n (synthetic)
+docs/analysis_plan_v1.md                     pre-registered analysis plan (committed before any SEWA data)
 scripts/verify_environment.py           hardware + package + CUDA matmul check
 scripts/check_no_private_data.py        pre-commit privacy guard (staged files only)
 scripts/pre-commit-hook.sh              versioned copy of .git/hooks/pre-commit
@@ -274,6 +334,7 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 
 | # | Risk | Status | Mitigation |
 |---|---|---|---|
+| R4 (2026-12-06, Phase 5b) | **Claim 3 is likely to be underpowered in SEWA.** The test of record reaches 0.75-0.79 power at slope 0.7 at SEWA's largest strata (1,681-1,900) and at most 0.23 at slope 0.85. A null result is the most probable single outcome for moderate effects. | Open | Pre-registered in `docs/analysis_plan_v1.md`: power re-simulated per stratum (test only at ≥ 0.70 for slope 0.7); non-significance is reported as INCONCLUSIVE with achieved power and minimum detectable effect; the contingency contribution is the minimum detectable effect plus the required study size (about 8,100 per held-out stratum, about 24,000 per three-level axis, for slope 0.85). The label-free within-person feature-stability analysis (plan section 5.3) is the secondary, outcome-free route. |
 | R3 (2026-12-05, Phase 5) | **Hb instrument confounded with stratum.** If capillary/venous HemoCue availability or type differs by device, collection place, field group, pregnancy or age, then capture-context shift and label-instrument shift are confounded and the Claim 3 comparison is contaminated at source. | Open | **Day one of SEWA access, before any modelling,** run `shift.confounding_check(df, stratum_cols, instrument_cols)` with stratum_cols = `survey_device_modal`, `survey_data_collection_place` (missing = field group), `survey_light_intensity` (quartile-banded), `survey_skin_tone_l` and `survey_skin_tone_b` (banded), `survey_gender`, `survey_pregnancy_status`, an age band from `survey_age`, and the indoor/outdoor repeat-capture flag; and instrument_cols = availability of `survey_hemocue_capillary_blood`, `survey_hemocue_venus_blood` and `cbc_hgb_g_dl` (missing = not measured), plus the paired differences capillary − lab and venous − lab (numeric: Kruskal-Wallis across strata). Publish only the aggregate summary (cells < 10 suppressed). Any pair flagged CONFOUNDED (p < 0.05 and Cramer's V >= 0.1) blocks attribution on that axis until the R2 bound is computed. |
 | R2 (2026-12-05, Phase 4) | **Label-instrument error masquerades as model degradation.** On synthetic data, label measurement noise alone (sd 0.8, bias +0.5 on the label threshold) lowered AUROC from 0.801 to 0.776 and moved the calibration slope to 0.89 and the intercept to +0.45 with the model unchanged. In SEWA, strata measured with different Hb instruments (capillary vs venous HemoCue vs lab) would show apparent "shift" that is really label noise. | Open | Phase 5 evaluates against the lab-analyser label (`cbc_hgb_g_dl`) wherever it exists and never mixes instruments across the domains being compared. The Phase 6 label-instrument decomposition must be run before any degradation is attributed to covariate shift. `make_shift_pair(label_noise_sd, label_bias)` lets Phase 5 calibrate the expected size of this artefact. **Phase 5:** `shift.label_noise_attribution` (gold mode, lab Hb as gold) bounds it; synthetic capillary-like noise (bias +0.4, sd 0.8) alone cost 0.026 AUROC, +0.27 intercept and −0.13 slope. |
 | R1 (2026-12-05) | The project depends on a single gated dataset (SEWA) whose access request is pending. There is no external arm since CP-AnemiC was dropped. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. The IEEE DataPort set is the tier-2 external arm if its access resolves. If SEWA is refused, stop and re-plan with the author. |
@@ -388,15 +449,57 @@ undetectable below 800. Consequences for SEWA:
 - the field group (429) supports only large effects;
 - crossed cells are underpowered: pool them or report them as such.
 
-**Caveat.** `paired_calibration_difference_test` conditions on the fitted models. With a 4,000-row source its size
-reached 0.19 at target n = 800, so on real data refit both blocks on source bootstrap resamples (or use the
-within-stratum reference) before reading Claim 3 evidence from it.
+**Caveat (RESOLVED in Phase 5b).** `paired_calibration_difference_test` conditions on the fitted models. **Corrected
+magnitude:** with a 4,000-row source and an 800-row target its size is 0.092 at prevalence 0.3 and 0.074 at 0.5,
+averaged over source draws. That is about DOUBLE the nominal 5%, not the 0.19 first reported: 0.19 reproduces only for
+one source draw (seed 42, prevalence 0.5). It also depends on which source was drawn (0.06-0.18 across single
+sources), a second defect. Replaced for Claim 3 by the bootstrap-refit test (next section).
+
+## Claim 3 test of record (Phase 5b; `docs/phase_reports/phase5b_test_correction.md`)
+
+- **Test of record:** `d_slope_departure`, the |b − 1| difference (chromatic minus structural), from the bootstrap
+  refit with the target resampled. Plan of record: `docs/analysis_plan_v1.md` (committed 2026-12-06, before any SEWA
+  data was seen).
+- **Two nulls.**
+  - Null A: neither block shifted. The test rejects 0/500 there. It is conservative, and that is harmless because no
+    claim can be made wrongly.
+  - Null B: both blocks equally shifted. This is the null that could yield a false Claim 3, so size under Null B is
+    the criterion. The test gives 0.058 / 0.062 at 4,000 training and 800 target rows (about 0.060 pooled over 1,000
+    replicates, about 1.5 SE above 0.05: nominal to within sampling error, possibly marginally liberal), and 0.054-0.058
+    at 1,681-1,900 rows.
+- **Null A diagnosis (corrected).** Both blocks are near-perfectly calibrated, so across bootstrap replicates the sign
+  of the block difference is essentially a coin flip, the p-value sits near 1, and the test does not reject. (The
+  earlier "non-differentiable kink inflates bootstrap variance" explanation was wrong and is withdrawn.)
+- **Alternatives evaluated:**
+  - The squared deviation is identical by construction: x² − y² = (|x| − |y|)(|x| + |y|), so the signs agree.
+  - ICI difference: dropped. No power gain (0.520 vs 0.506, McNemar p = 0.57), weaker at slope 0.85, in the mirror and
+    at smaller targets, and tilted by direction. It is a descriptive secondary; comparing two blocks on the same rows
+    does not breach the Phase 4 cross-stratum ICI rule.
+  - Joint Wald difference: DISQUALIFIED. It blames whichever block has b < 1 (37/0 and 2/41 rejections by direction
+    under equal-magnitude nulls), and its power gain at chromatic slope 0.7 (0.796 vs 0.506) vanishes when mirrored
+    (0.510 vs 0.594). Direction-dependent sensitivity is bias.
+  - Plain slope difference: a descriptive quantity only. It tests direction, not magnitude (demo stratum E: p = 0.002
+    against 0.969).
+- **Power limitation** (4,000 training rows, prevalence 0.3):
+  - Power at slope 0.7: 0.788 at 1,900 rows (device, light and skin-tone tertiles), 0.746 at 1,681 (pregnancy),
+    0.272 at 429 (field).
+  - Power at slope 0.85: 0.228 / 0.210 / 0.026.
+  - Minimum detectable slope at 80% power (extrapolated): 0.70 / 0.68 / about 0.54.
+  - **No SEWA stratum, and with 4,000 training rows no stratum of any size, reaches 80% power at slope 0.85.**
+    Settling slope 0.85 needs about 8,100 per held-out stratum plus about 16,000 in training (about 24,000 per
+    three-level axis; model-based extrapolation).
+  - Plan rule: re-simulate power at each stratum's observed size and prevalence. Below 0.70 at slope 0.7 the stratum
+    is NOT tested. **A non-significant Claim 3 result is reported as INCONCLUSIVE with the achieved power and minimum
+    detectable effect, never as equal robustness.** If Claim 3 is inconclusive, the contribution becomes the minimum
+    detectable effect and the required sample size, framed against Hong et al.'s unmeasured claim.
+- **Multiplicity:** `shift.fdr_bh`, BH q = 0.05. One family = the tested held-out strata of one shift axis for one
+  claim's test. Suppressed or untested strata are not members. No correction across axes.
 
 **Required order on real data:**
 1. R3 confounding check (day one).
 2. R2 label-noise bound in gold mode, with all metrics evaluated against lab Hb.
 3. `attribute_shift` with per-stratum curves.
-4. Claim 3 block comparison with source uncertainty propagated.
+4. Claim 3 block comparison with the test of record (bootstrap refit, Phase 5b), on strata passing the power rule.
 5. Net benefit alongside AUROC, restricted to adequately powered strata.
 
 ## Phase roadmap
@@ -413,7 +516,11 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   protocol was built for it. The general rule still stands for every dataset: split by participant first, and only ever
   augment within the training fold. (The CP-AnemiC authors augmented before splitting, which leaked copies of the same
   child across the split.)
-- **NEXT: blocked on SEWA access.** On access: run the R3 confounding check first, then Phases 2 and 3. If access stays pending, the only remaining synthetic work is the Claim 3 test with source-model uncertainty propagated (refit both blocks on bootstrap resamples of the source), which Phase 5 identified as required.
+- **Phase 5b (DONE 2026-12-06, synthetic):** Claim 3 test corrected and its test of record selected; analysis plan v1
+  completed and committed before any SEWA data. See "Claim 3 test of record" above.
+- **NEXT: blocked on SEWA access.** No synthetic work remains. On access: the R3 confounding check first (day one),
+  then the R2 gold-mode label-noise bound, then Phases 2 and 3, following `docs/analysis_plan_v1.md`. Any change to
+  the plan after first access goes in its deviations log.
 - **Phase 2 (after SEWA access):** chromatic feature extraction module and baseline chromatic models.
 - **Phase 3 (after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
   vessel density and tortuosity, nail curvature as a koilonychia proxy, tongue papillary texture as an atrophic-glossitis
@@ -550,8 +657,41 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   - A pure slope error costs about zero net benefit near the source mean risk, so the intercept (prevalence or label)
     component dominates screening harm.
   - The fixed-model paired block test is anti-conservative with a realistic source size: Claim 3 needs source-refit
-    uncertainty.
+    uncertainty. **RESOLVED in Phase 5b** (bootstrap-refit test of record); the size first reported (0.19) was one
+    source draw, and the average is about 0.07-0.09.
   - High-frequency non-linear distortion is averaged away by feature noise.
   - At least 10 events per class are needed for valid calibration tests.
   - SEWA must be analysed one axis at a time; crossed cells are underpowered.
 - New risk R3 (instrument-by-stratum confounding) with the exact day-one cross-tabulations; R2 updated.
+
+### 2026-12-06: Phase 5b (Claim 3 test correction; analysis plan v1)
+
+- Synthetic only; no dataset read. Record: `docs/phase_reports/phase5b_test_correction.md`. Plan:
+  `docs/analysis_plan_v1.md`, completed and committed before any SEWA data was seen.
+- Code:
+  - `shift.py`: `GroupSampler` (stratified participant-level bootstrap), `block_robustness_test` (both blocks
+    refitted per resample; target resampled; held-out participants excluded from training), `block_test_replicate`,
+    and `fdr_bh`. `BLOCK_STATS` also carries the evaluated candidates `d_slope_sq_departure`, `d_ici` and `d_wald`.
+  - `synthetic.StratumSpec` gained `distort_robust` and `robust_scale`, for the Null B and Null C cohorts.
+- Scripts: `phase5b_block_test_validation.py`, `phase5b_statistic_comparison.py` (resumable) and
+  `phase5b_sewa_size_power.py` (8 workers, incremental writes).
+- Tables: `results/tables/phase5b_*.csv`. Figures: `results/figures/phase5b_statistic_size`,
+  `phase5b_statistic_power` and `phase5b_power_vs_target_size` (svg+pdf).
+- Tests: `tests/test_block_test.py`, with thresholds from binomial 0.1% tails of the study rates: Null A ≤ 0.03/100,
+  Null B ≤ 0.115/200, power ≥ 0.445/200. Plus the squared-identity test. Suite: 112 pass (100 earlier + 12 in `test_block_test.py`: the 8 functions
+  of the earlier draft became 10, the size test having been split into Null A and Null B and the squared-identity test
+  added, and the BH test has 3 parametrised cases).
+- **Findings and corrections:**
+  - The Phase 5 "size 0.19" was ONE source draw. The average is 0.092 (prevalence 0.3) and 0.074 (0.5): the old test
+    roughly doubles the nominal rate. Its error rate also depends on which source was drawn. Corrected in the Phase 5
+    report, the docstrings and this file.
+  - Test of record: the |b − 1| difference, unchanged after comparison with (b − 1)² (identical by construction), the
+    ICI difference (no gain) and the joint Wald difference (disqualified: direction-biased).
+  - Null A conservatism is a coin-flip sign, not a kink effect (corrected diagnosis).
+  - Power: slope 0.7 is detectable at about 0.75-0.79 in the largest SEWA strata. Slope 0.85 is not detectable in
+    SEWA, and with 4,000 training rows not at any target size. A non-significant Claim 3 is pre-declared INCONCLUSIVE
+    (new risk R4).
+- **Invalidated:** "the fixed-model test has size 0.19" (it is about 0.07-0.09 on average); "Null A conservatism comes
+  from the non-differentiable |·|"; "SEWA supports slope-departure tests down to 0.7" for Claim 3 block DIFFERENCES
+  (that Phase 5 statement concerned single-model slope departures; the block difference needs about 1,900 rows for
+  about 0.79 power).

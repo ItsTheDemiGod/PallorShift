@@ -191,7 +191,9 @@ Caveats on (b):
 - The effect label is nominal. The same feature scaling induces different calibration changes at different
   prevalences.
 - The models were trained on a 40,000-row source on purpose. **With a 4,000-row source, the paired test's size
-  reached 0.19 at a target n of 800**, because the two fitted models differ slightly in calibration by estimation error
+  at a target n of 800 is about 0.07-0.10** (roughly double the nominal 0.05; **corrected in Phase 5b**, see
+  `phase5b_test_correction.md`: this report originally said 0.19, which was the rate for ONE source draw, seed 42 at
+  prevalence 0.5; averaged over source draws it is 0.092 at prevalence 0.3 and 0.074 at 0.5), because the two fitted models differ slightly in calibration by estimation error
   alone, and a large target detects it. Power on real data, with source uncertainty propagated, will be lower than (b).
 
 **Implications for SEWA (about 5,782 people):**

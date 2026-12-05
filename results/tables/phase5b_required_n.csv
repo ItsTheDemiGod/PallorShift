@@ -1,0 +1,13 @@
+,value
+model_K_training_floor_var,0.0008670167518187113
+model_Bt_target_var_x_n,5.648743428228609
+model_c_mean_bias_per_sd,0.8502848463016185
+probit_map_alpha,-1.8854111983824695
+probit_map_beta,0.6606328619406888
+mu_over_sd_for_80pct,4.12790914448972
+max_abs_error_model_vs_observed_power,0.08057099860022915
+sd_needed_for_80pct_at_slope_0.85,0.03013140915710998
+training_floor_sd_at_4000,0.029445148188092234
+required_n_target_slope_0.85_train_4000,138161.5338900831
+required_n_target_slope_0.85_train_2x_target,8131.69088020033
+required_n_total_three_level_axis_slope_0.85,24395.07264060099

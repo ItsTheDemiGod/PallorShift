@@ -231,8 +231,10 @@ def paired_calibration_difference_test(y, p1, p2) -> dict:
     predictions, fits logit P(y) = a + b lp + g (da + db lp) with g = model-2 indicator, and Wald-tests (da, db) = 0
     with cluster-robust covariance (cluster = row), which accounts for each row appearing twice. 2 df.
     CAVEAT (Phase 5 finding): the test conditions on the two FITTED models. Their own estimation error makes their
-    calibration differ slightly even without any shift, and a large target detects it (size 0.19 at target n = 800
-    with 4000 source rows, 0.055-0.075 with 40000). On real data, use it only together with refitting both models on
+    calibration differ slightly even without any shift, and a large target detects it. With 4000 source rows and a
+    target of 800 its size is about 0.07-0.10 averaged over source draws (Phase 5b: 0.092 at prevalence 0.3, 0.074 at
+    0.5, 500 replicates each); the 0.19 reported in Phase 5 was ONE source draw (seed 42, prevalence 0.5), and single
+    draws ranged 0.06-0.18. 0.055-0.075 with 40000 source rows. On real data, use it only together with refitting both models on
     bootstrap resamples of the source, or against the within-stratum reference, before reading a difference as
     Claim 3 evidence."""
     import statsmodels.api as sm
@@ -662,8 +664,9 @@ def power_block_difference(n: int, prevalence: float, fragile_slope: float, n_re
     stratum of n rows, when that stratum's fragile features are scaled by 1 / fragile_slope (inducing a fragile
     calibration slope of about `fragile_slope`; the robust block is unaffected). Models are trained once on an
     undistorted source of n_source rows at the same prevalence. n_source is large BY DESIGN: the paired test treats
-    the fitted models as fixed, and with a 4000-row source its size reached 0.19 at a target n of 800 (the two
-    models' own estimation error is real and detectable). 40000 isolates the target-n question; power on real data,
+    the fitted models as fixed, and with a 4000-row source its size at a target n of 800 is about 0.07-0.10 averaged
+    over source draws (0.19 for the single source draw seed 42 reported in Phase 5; see Phase 5b). The two models' own
+    estimation error is real and detectable. 40000 isolates the target-n question; power on real data,
     where source uncertainty must be propagated (see paired_calibration_difference_test), is lower. Estimability rule as power_slope_departure (via the
     test's own >= MIN_CELL-per-class guard)."""
     from pallorshift.evaluation.synthetic import StratumSpec, make_stratified_cohort
@@ -704,3 +707,210 @@ def minimum_n(power_table: pd.DataFrame, target_power: float = 0.8) -> float:
         return float(n[0])
     x0, x1, y0, y1 = np.log(n[i - 1]), np.log(n[i]), pw[i - 1], pw[i]
     return float(np.exp(x0 + (target_power - y0) * (x1 - x0) / (y1 - y0)))
+
+
+# ================================================================================================ Phase 5b: corrected block test
+class GroupSampler:
+    """Stratified cluster bootstrap. Whole groups (participants; or any grouping whose rows are correlated) are drawn
+    with replacement within each stratum, so within-group correlation is preserved and stratum sizes (in groups) are
+    kept fixed. A group's stratum is the stratum of its first row."""
+
+    def __init__(self, groups, strata):
+        groups, strata = np.asarray(groups), np.asarray(strata).astype(str)
+        uniq, first, inv = np.unique(groups, return_index=True, return_inverse=True)
+        self.order = np.argsort(inv, kind="stable")  # rows sorted by group
+        self.sizes = np.bincount(inv)
+        self.starts = np.concatenate([[0], np.cumsum(self.sizes)[:-1]])
+        gstrat = strata[first]
+        self.by_stratum = [np.flatnonzero(gstrat == s) for s in np.unique(gstrat)]
+        self.groups = uniq
+
+    def draw(self, rng) -> np.ndarray:
+        """Row positions (into the arrays given at construction) of one resample."""
+        chosen = np.concatenate([rng.choice(g, len(g), replace=True) for g in self.by_stratum])
+        sz = self.sizes[chosen]
+        offs = np.repeat(self.starts[chosen] - np.cumsum(sz) + sz, sz) + np.arange(sz.sum())
+        return self.order[offs]
+
+
+BLOCK_STATS = ("d_slope_departure", "d_intercept_departure", "d_slope", "d_intercept", "d_slope_sq_departure",
+               "d_ici", "d_wald")
+# Phase 5b candidates evaluated against the test of record d_slope_departure (docs/phase_reports/
+# phase5b_test_correction.md); reported, never tested:
+# d_slope_sq_departure = (b_A - 1)^2 - (b_B - 1)^2: identical p-values to d_slope_departure (same sign in every draw).
+# d_ici = ICI_A - ICI_B: a DESCRIPTIVE secondary (no power gain, direction-tilted).
+# d_wald = W_A - W_B, W = 2-df Wald statistic of (a, b) = (0, 1): DISQUALIFIED, it blames whichever block has b < 1.
+# d_slope (signed) is DESCRIPTIVE only: it tests a different hypothesis (direction, not magnitude of departure).
+
+
+def _wald_perfect_calibration(y, p) -> float:
+    """2-df Wald statistic for H0 (a, b) = (0, 1) in logit P(y) = a + b logit(p), using the fitted covariance (Wald is
+    invariant to the affine reparametrisation, so the uncentred joint fit is used)."""
+    lp = special.logit(_clip(p))
+    fit, _ = C._glm_logit(y, np.column_stack([np.ones_like(lp), lp]))
+    d = np.asarray(fit.params) - np.array([0.0, 1.0])
+    return float(d @ np.linalg.solve(np.asarray(fit.cov_params()), d))
+
+
+def _block_calibration(model_a, model_b, Xa_tr, Xb_tr, Xa_t, Xb_t, y_t):
+    """Per block: centred intercept A (at that block's training mean logit) and joint slope b on the target, then the
+    block-A-minus-block-B differences. Departures: |b - 1| and |A|; positive d_* = block A degrades MORE.
+    ICI is NOT compared across strata (Phase 4 rule: it is prevalence-dependent). d_ici is a PAIRED within-stratum
+    difference: both blocks are scored on the same target rows, so n and prevalence are identical on both sides and
+    the prevalence dependence cancels within the comparison; the Phase 4 rule is not violated."""
+    out = {}
+    for k, m, Xtr, Xt in (("a", model_a, Xa_tr, Xa_t), ("b", model_b, Xb_tr, Xb_t)):
+        centre = float(np.mean(special.logit(_clip(m.predict_proba(Xtr)[:, 1]))))
+        p = m.predict_proba(Xt)[:, 1]
+        A, _, b, _ = _centred_intercept(y_t, p, centre)
+        out[k] = (A, b, C.integrated_calibration_index(y_t, _clip(p)).value, _wald_perfect_calibration(y_t, p))
+    (Aa, ba, ia, wa), (Ab, bb, ib, wb) = out["a"], out["b"]
+    return {"d_slope_departure": abs(ba - 1) - abs(bb - 1), "d_intercept_departure": abs(Aa) - abs(Ab),
+            "d_slope": ba - bb, "d_intercept": Aa - Ab, "d_slope_sq_departure": (ba - 1) ** 2 - (bb - 1) ** 2,
+            "d_ici": ia - ib, "d_wald": wa - wb, "slope_a": ba, "slope_b": bb, "intercept_a": Aa,
+            "intercept_b": Ab, "ici_a": ia, "ici_b": ib, "wald_a": wa, "wald_b": wb}
+
+
+@dataclass
+class BlockRobustnessResult:
+    table: pd.DataFrame  # statistic, point, ci_low, ci_high, p_value, n_boot_used
+    draws: pd.DataFrame  # one row per resample (NaN where the resample was not estimable)
+    params: dict
+    train_indices: list | None = None  # positional row indices of each training resample, if requested
+
+
+def _events_ok(y):
+    y = np.asarray(y)
+    return min(int(y.sum()), int(len(y) - y.sum())) >= MIN_CELL
+
+
+def block_robustness_test(df: pd.DataFrame, features_a: list[str], features_b: list[str], target: str,
+                          stratum_col: str = "stratum", label_col: str = "y_gold", group_col: str | None = None,
+                          sources: list[str] | None = None, model_factory=default_model, n_boot: int = 1000,
+                          resample_target: bool = True, ci: float = 0.95, seed: int = RANDOM_SEED,
+                          return_indices: bool = False) -> BlockRobustnessResult:
+    """Is feature block A less robust than block B on the held-out `target` stratum? (Claim 3; Phase 5b.)
+
+    Corrects the Phase 5 defect of paired_calibration_difference_test, which conditions on two FITTED models: here
+    BOTH blocks are refitted on each of `n_boot` stratified cluster-bootstrap resamples of the TRAINING data (groups =
+    `group_col`, e.g. the participant ID; rows if None), so training-set variability is propagated.
+    resample_target=True (METHOD OF RECORD) also resamples the target groups on each draw, with the same target
+    resample for both blocks, so test-set variability is propagated as well. resample_target=False conditions on the
+    observed target rows (it answers "on THESE target rows" and is anti-conservative for a population claim).
+
+    LOSO structure: training rows come only from `sources` (default: all strata except the target), and any group
+    that has rows in the target stratum is removed from training (a participant photographed under two lighting
+    conditions must not be on both sides).
+    Statistics (block A minus block B, measured on the target): d_slope_departure = |b_A - 1| - |b_B - 1| (PRIMARY),
+    d_intercept_departure = |A_A| - |A_B| (intercept centred at each block's training mean logit), and the signed
+    d_slope and d_intercept. Positive departure differences mean block A degrades MORE.
+    Inference: percentile CI, and the two-sided bootstrap p-value 2 * min(P*(d <= 0), P*(d >= 0)) with the +1
+    correction. Resamples in which either block's calibration is not estimable, or whose target resample has fewer
+    than MIN_CELL cases or non-cases, are dropped and counted in n_boot_used.
+    Runtime: two model fits and four small GLMs per resample, about 25-40 ms with the default model at 4000 training
+    rows on the Phase 0 machine, so B = 1000 takes roughly 30-40 s per held-out stratum (single core).
+    """
+    Xa, Xb = df[features_a].to_numpy(dtype=float), df[features_b].to_numpy(dtype=float)
+    y = df[label_col].to_numpy().astype(int)
+    s = df[stratum_col].astype("str").to_numpy()
+    g = df[group_col].to_numpy() if group_col is not None else np.arange(len(df))
+    sources = [x for x in dict.fromkeys(s) if x != target] if sources is None else list(sources)
+    tgt = np.flatnonzero(s == target)
+    if len(tgt) < MIN_CELL or not _events_ok(y[tgt]):
+        raise Suppressed(f"suppressed: target {target} needs >= {MIN_CELL} cases and non-cases")
+    shared = np.isin(g, g[tgt])
+    src = np.flatnonzero(np.isin(s, sources) & ~shared)
+    if not _events_ok(y[src]):
+        raise Suppressed("suppressed: training data needs >= 10 cases and non-cases")
+    n_dropped = int((np.isin(s, sources) & shared).sum())
+
+    def fit(idx):
+        return model_factory().fit(Xa[idx], y[idx]), model_factory().fit(Xb[idx], y[idx])
+
+    ma, mb = fit(src)
+    point = _block_calibration(ma, mb, Xa[src], Xb[src], Xa[tgt], Xb[tgt], y[tgt])
+    rng = np.random.default_rng(seed)
+    src_sampler = GroupSampler(g[src], s[src])
+    tgt_sampler = GroupSampler(g[tgt], s[tgt])
+    draws, kept = [], []
+    for _ in range(n_boot):
+        idx = src[src_sampler.draw(rng)]
+        tidx = tgt[tgt_sampler.draw(rng)] if resample_target else tgt
+        if return_indices:
+            kept.append(idx)
+        if not (_events_ok(y[idx]) and _events_ok(y[tidx])):
+            draws.append({k: np.nan for k in point})
+            continue
+        try:
+            draws.append(_block_calibration(*fit(idx), Xa[idx], Xb[idx], Xa[tidx], Xb[tidx], y[tidx]))
+        except (Suppressed, np.linalg.LinAlgError, ValueError):
+            draws.append({k: np.nan for k in point})
+    draws = pd.DataFrame(draws)
+    a = (1 - ci) / 2
+    rows = []
+    for k in BLOCK_STATS:
+        d = draws[k].dropna().to_numpy()
+        lo, hi = np.quantile(d, [a, 1 - a]) if len(d) else (np.nan, np.nan)
+        pv = min(1.0, 2 * min((np.sum(d <= 0) + 1) / (len(d) + 1), (np.sum(d >= 0) + 1) / (len(d) + 1)))
+        rows.append({"statistic": k, "point": point[k], "ci_low": lo, "ci_high": hi,
+                     "p_value": pv if len(d) else np.nan, "n_boot_used": len(d)})
+    params = {"target": target, "sources": sources, "n_train": len(src), "n_target": len(tgt),
+              "n_train_rows_dropped_shared_groups": n_dropped, "n_boot": n_boot, "resample_target": resample_target,
+              "ci": ci, "seed": seed, "group_col": group_col, **{f"point_{k}": v for k, v in point.items()}}
+    return BlockRobustnessResult(pd.DataFrame(rows), draws, params, kept if return_indices else None)
+
+
+def block_test_replicate(n_train: int, n_target: int, prevalence: float = 0.3, target_scale: float = 1.0,
+                         equal_distortion: bool = False, n_boot: int = 200, seed: int = RANDOM_SEED) -> dict:
+    """One synthetic replicate for validating block comparisons (Phase 5b). Training = one undistorted stratum of
+    n_train rows; target = a stratum of n_target rows whose FRAGILE block is scaled by `target_scale` (1.0 = the
+    'neither block shifts' null; with equal_distortion=True the robust block gets the same scale, the 'equally
+    fragile' null). Returns the p-values of the old fixed-model test and of both bootstrap-refit variants, computed
+    on the same data. The bootstrap-refit variants share one set of training resamples (seeded identically)."""
+    from pallorshift.evaluation.synthetic import StratumSpec, make_stratified_cohort
+
+    df, prm = make_stratified_cohort([StratumSpec(n_train, prevalence, name="train"),
+                                      StratumSpec(n_target, prevalence, scale=target_scale, name="target",
+                                                  distort_robust=equal_distortion)],
+                                     reference_prevalence=prevalence, seed=seed)
+    fa, fb = prm["blocks"]["fragile"], prm["blocks"]["robust"]
+    out = {"n_train": n_train, "n_target": n_target, "prevalence": prevalence, "target_scale": target_scale,
+           "equal_distortion": equal_distortion, "seed": seed}
+    tr, te = (df.stratum == "train").to_numpy(), (df.stratum == "target").to_numpy()
+    y = df.y_gold.to_numpy().astype(int)
+    if not (_events_ok(y[tr]) and _events_ok(y[te])):
+        return {**out, "p_old": np.nan, "p_refit_fixed_target": np.nan, "p_refit": np.nan}
+    ma = default_model().fit(df.loc[tr, fa].to_numpy(), y[tr])
+    mb = default_model().fit(df.loc[tr, fb].to_numpy(), y[tr])
+    old = paired_calibration_difference_test(y[te], ma.predict_proba(df.loc[te, fa].to_numpy())[:, 1],
+                                             mb.predict_proba(df.loc[te, fb].to_numpy())[:, 1])
+    out["p_old"] = old["p_value"]
+    for name, rt in (("p_refit_fixed_target", False), ("p_refit", True)):
+        r = block_robustness_test(df, fa, fb, "target", n_boot=n_boot, resample_target=rt, seed=seed + 1)
+        row = r.table.set_index("statistic")
+        out[name] = row.loc["d_slope_departure", "p_value"]
+        out[name + "_intercept"] = row.loc["d_intercept_departure", "p_value"]
+        out[name + "_signed_slope"] = row.loc["d_slope", "p_value"]
+        out[name + "_signed_intercept"] = row.loc["d_intercept", "p_value"]
+        out[name.replace("p_", "point_")] = row.loc["d_slope_departure", "point"]
+    return out
+
+
+# ================================================================================================ multiplicity
+def fdr_bh(p_values, alpha: float = 0.05, labels=None) -> pd.DataFrame:
+    """Benjamini-Hochberg FDR control over ONE test family (project rule: one family = the strata of one shift axis,
+    for one claim's test). NaN p-values (suppressed or not estimable strata) are reported but are NOT members of the
+    family: they neither count towards m nor can be rejected. Valid under independence and positive regression
+    dependence (PRDS), which covers LOSO tests whose models share training data. Uses statsmodels' implementation."""
+    from statsmodels.stats.multitest import multipletests
+
+    p = np.asarray(p_values, dtype=float)
+    labels = list(range(len(p))) if labels is None else list(labels)
+    ok = np.isfinite(p)
+    if ((p[ok] < 0) | (p[ok] > 1)).any():
+        raise ValueError("p-values must be in [0, 1]")
+    adj, rej = np.full(len(p), np.nan), np.zeros(len(p), dtype=bool)
+    if ok.any():
+        rej[ok], adj[ok] = multipletests(p[ok], alpha=alpha, method="fdr_bh")[:2]
+    return pd.DataFrame({"label": labels, "p_value": p, "p_adjusted": adj, "reject": rej, "in_family": ok,
+                         "family_size": int(ok.sum()), "alpha": alpha})

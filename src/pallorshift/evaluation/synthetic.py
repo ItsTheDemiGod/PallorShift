@@ -268,7 +268,9 @@ class StratumSpec:
           -> shift + scale * x               (scale > 0)
     shift/scale act linearly on the model's logit (intercept and slope error); curvature is NOT linear on the logit
     scale and is the stand-in for miscalibration that no linear recalibration removes.
-    The robust block is never distorted. Defaults are the identity.
+    The robust block is never distorted (unless distort_robust=True, which applies the SAME transform to it: used only
+    to build an 'equally fragile' null for testing block comparisons; robust_scale multiplies it by its own factor, for
+    the 'equal magnitude, opposite direction' null). Defaults are the identity.
     label_bias / label_sd: stratum-level measurement error on the latent severity, ADDED to the instrument's own error.
     instrument_mix: {instrument name: probability}; each row's instrument is drawn from it.
     """
@@ -281,6 +283,8 @@ class StratumSpec:
     label_sd: float = 0.0
     instrument_mix: dict = field(default_factory=lambda: {"lab": 1.0})
     name: str | None = None
+    distort_robust: bool = False
+    robust_scale: float | None = None
 
 
 def fragile_transform(x, spec: StratumSpec) -> np.ndarray:
@@ -335,6 +339,10 @@ def make_stratified_cohort(strata: list[StratumSpec], n_fragile: int = 4, n_robu
         L, z = _resample_by_class(rng, draw, n_pos, spec.n - n_pos, reference_prevalence)
         u = (L - mu) / sigma
         robust = u[:, None] + rng.normal(0.0, robust_noise, (spec.n, n_robust))
+        if spec.distort_robust:
+            robust = fragile_transform(robust, spec)
+        if spec.robust_scale is not None:  # independent robust-block scale: the 'equal magnitude, opposite sign' null
+            robust = spec.robust_scale * robust
         fragile = fragile_transform(u[:, None] + rng.normal(0.0, fragile_noise, (spec.n, n_fragile)), spec)
         names, probs = list(spec.instrument_mix), np.array(list(spec.instrument_mix.values()), dtype=float)
         if set(names) - set(instrument_noise):

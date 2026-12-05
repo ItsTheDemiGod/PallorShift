@@ -1,0 +1,7 @@
+n_target,power_slope_0.7,power_slope_0.85,mde_delta_80,mde_slope_80,mde_method,mde_slope_80_model
+200,0.124,0.012,0.5718250560623328,0.4281749439376672,extrapolation (probit-linear in delta beyond the measured effects),0.15062711355735048
+400,0.254,0.03,0.48504210958547045,0.5149578904145296,extrapolation (probit-linear in delta beyond the measured effects),0.39052437721641586
+429,0.272,0.026,0.46257576678570045,0.5374242332142996,extrapolation (probit-linear in delta beyond the measured effects),0.4102520584703623
+800,0.506,0.076,0.38565350363248924,0.6143464963675107,extrapolation (probit-linear in delta beyond the measured effects),0.5567465149159031
+1681,0.746,0.21,0.3183535513327793,0.6816464486672207,extrapolation (probit-linear in delta beyond the measured effects),0.6763268834552787
+1900,0.788,0.228,0.3040894796315803,0.6959105203684197,extrapolation (probit-linear in delta beyond the measured effects),0.6915110102848405
