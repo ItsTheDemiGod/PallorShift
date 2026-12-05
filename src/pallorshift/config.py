@@ -4,6 +4,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]  # src/pallorshift/config.py -> project root
 
 DATA_RAW = PROJECT_ROOT / "data" / "raw"
+CP_ANEMIC_RAW = DATA_RAW / "CP-AnemiC dataset"  # DROPPED dataset (Phase 1b); path kept only for the audit record, never for modelling
 DATA_INTERIM = PROJECT_ROOT / "data" / "interim"
 DATA_PROCESSED = PROJECT_ROOT / "data" / "processed"
 RESULTS = PROJECT_ROOT / "results"

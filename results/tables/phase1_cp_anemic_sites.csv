@@ -1,0 +1,11 @@
+region,district,city_town,hospital,n,n_anaemic,hb_mean,age_mean,n_female
+Ashanti,Kumasi Metropolitan,Kumasi,Komfo Anokye Teaching Hospital,134,64,10.84,30.85,54
+Bono-East,Techiman Municipality,Tachiman,Ahmadiyya Muslim Hospital,128,73,10.4,31.53,54
+Bono,Sunyani Municipality,Sunyani,Sunyani Municipal Hospital,100,58,10.41,32.44,32
+Upper East,Bolgatanga Municipality,Bolgatanga,Bolgatanga Regional Hospital,95,50,10.74,31.03,51
+Ashanti,Atwima Nwabiagya South,Nkawie-Toase,Nkawie-Toase Government Hospital,86,63,9.75,32.21,37
+Bono-East,Kintampo Municipality,Kintampo,Kintampo Municipal Hospital,60,39,10.22,30.98,30
+Ashanti,Kumasi Metropolitan,Kumasi,Manhyia District Hospital,43,29,10.18,31.84,18
+Ashanti,Ejusu Municipality,Ejusu,Ejusu Government Hospital,41,28,9.98,32.12,18
+Bono,Sunyani Municipality,Sunyani,SDA Hospital,15,13,9.21,34.27,9
+Bono,Berekum Municipality,Berekum,Holy Family Hospital,8,suppressed (n<10),suppressed (n<10),suppressed (n<10),suppressed (n<10)

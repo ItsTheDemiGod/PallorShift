@@ -1,0 +1,129 @@
+{
+ "full": {
+  "n": 710,
+  "n_anaemic": 424,
+  "n_non_anaemic": 286,
+  "prevalence": 0.5971830985915493,
+  "n_male": 404,
+  "n_female": 306,
+  "age_mean": 31.58732394366197,
+  "n_age_60": 90,
+  "label_agrees_remark": 710,
+  "label_agrees_folder": 710,
+  "n_hospitals": 10,
+  "hb": {
+   "n": 710,
+   "mean": 10.358521126760563,
+   "sd": 2.258662668087715,
+   "median": 10.3,
+   "q1": 8.9,
+   "q3": 12.1,
+   "iqr": 3.1999999999999993,
+   "min": 3.1,
+   "max": 15.0
+  },
+  "near_threshold": {
+   "below": 51,
+   "above": 43,
+   "total": 94,
+   "frac": 0.1323943661971831
+  },
+  "granularity": {
+   "n_one_decimal": 685,
+   "n_two_decimal": 25,
+   "tenths_digit_counts": {
+    "0": 87,
+    "1": 87,
+    "2": 73,
+    "3": 59,
+    "4": 42,
+    "5": 67,
+    "6": 73,
+    "7": 61,
+    "8": 48,
+    "9": 88
+   },
+   "frac_on_whole": 0.12700729927007298,
+   "frac_on_half": 0.09781021897810219,
+   "chi2_uniform_tenths": 34.693430656934304,
+   "p_uniform_tenths": 6.747582706440928e-05,
+   "n_distinct_values": 128
+  },
+  "severity": {
+   "Non-Anemic": 286,
+   "Moderate": 232,
+   "Mild": 144,
+   "Severe": 48
+  }
+ },
+ "dedup_unique_image": {
+  "n": 398,
+  "n_anaemic": 171,
+  "n_non_anaemic": 227,
+  "prevalence": 0.4296482412060301,
+  "n_male": 234,
+  "n_female": 164,
+  "age_mean": 31.94221105527638,
+  "n_age_60": 53,
+  "label_agrees_remark": 398,
+  "label_agrees_folder": 398,
+  "n_hospitals": 10,
+  "hb": {
+   "n": 398,
+   "mean": 10.955226130653267,
+   "sd": 2.087803450635197,
+   "median": 11.3,
+   "q1": 9.7,
+   "q3": 12.5,
+   "iqr": 2.8000000000000007,
+   "min": 3.1,
+   "max": 15.0
+  },
+  "near_threshold": {
+   "below": 20,
+   "above": 35,
+   "total": 55,
+   "frac": 0.13819095477386933
+  },
+  "granularity": {
+   "n_one_decimal": 387,
+   "n_two_decimal": 11,
+   "tenths_digit_counts": {
+    "0": 54,
+    "1": 46,
+    "2": 47,
+    "3": 35,
+    "4": 26,
+    "5": 42,
+    "6": 40,
+    "7": 29,
+    "8": 25,
+    "9": 43
+   },
+   "frac_on_whole": 0.13953488372093023,
+   "frac_on_half": 0.10852713178294573,
+   "chi2_uniform_tenths": 21.811369509043924,
+   "p_uniform_tenths": 0.009496414100925735,
+   "n_distinct_values": 95
+  },
+  "severity": {
+   "Non-Anemic": 227,
+   "Moderate": 97,
+   "Mild": 57,
+   "Severe": 17
+  }
+ },
+ "published": {
+  "anaemic": 424,
+  "non_anaemic": 286
+ },
+ "dedup_shift": {
+  "ids_removed": 312,
+  "anaemic_retained": "171/424",
+  "non_anaemic_retained": "227/286",
+  "prevalence_full": 0.5971830985915493,
+  "prevalence_dedup": 0.4296482412060301,
+  "prevalence_change_pp": -16.753485738551916
+ },
+ "shared_pixel_groups": 87
+}

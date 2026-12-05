@@ -67,7 +67,11 @@ chromatic channel carries the fragility, using the dataset those authors release
 
 ## Datasets
 
-### PRIMARY: SEWA Rural anaemia survey (access requested, under manual review as of 2026-12-05)
+**Current reality (2026-12-05): SEWA is the project's sole dataset, and its access request is still pending.** There
+is no external arm at present. CP-AnemiC was dropped (see below), and the tier-2 IEEE DataPort fallback depends on
+resolving access. See the risk register.
+
+### PRIMARY AND SOLE: SEWA Rural anaemia survey (access requested, under manual review as of 2026-12-05)
 
 - Hugging Face: `sewa-rural-care/anemia-survey-dataset`. SEWA Rural hospital, Jhagadia, Bharuch district, rural tribal
   Gujarat, India.
@@ -114,33 +118,45 @@ Known data quality issues to handle:
 - Reported capillary HemoCue MAE against lab Hb is about 0.52 g/dL.
 - The dataset is large and will be processed **shard by shard, never loaded whole**, because available RAM varies by machine.
 
-### EXTERNAL ARM: CP-AnemiC (open access, no gate)
+### DROPPED 2026-12-05: CP-AnemiC (Ghana; Mendeley DOI 10.17632/m53vz6b7fx)
 
-- Mendeley Data, DOI `10.17632/m53vz6b7fx` (version 2 published 2026-09-10; version 1 2023-03-02).
-- 710 children aged 6 to 59 months from 10 hospitals in Ghana (7 district, 2 regional, 1 tertiary), collected January to
-  June 2022.
-- 424 anaemic and 286 non-anaemic at the WHO threshold of Hb < 11 g/dL. 306 female, 404 male; mean age about 31.6 months.
-- Captured on Samsung Galaxy Tab A7 tablets at 12 MP in ambient natural light with flash disabled, via Kobo Collect.
-- Includes Hb, age and gender.
-- Related Mendeley datasets from the same group: palpable palm (DOI `10.17632/ccr8cm22vz`) and fingernails
-  (DOI `10.17632/2xx4j3kjg2`).
+**Not part of this project.** It was dropped after the Phase 1 audit, for three reasons:
+1. **Withdrawn by its depositors.** Both Mendeley versions are marked "removed, requested by author" (the API returns
+   451 "in moderation"). No reason is given, so consent or ethics grounds cannot be ruled out for photographs of
+   children.
+2. **The image-to-Hb link is broken.** There are only 485 distinct images for 710 IDs. 303 files are byte-identical in
+   91 groups and 13 more are pixel-identical, and the IDs sharing an image disagree on Hb, age, sex or hospital. That
+   makes 316 or more IDs unreliable. Deduplicating would drop prevalence from 59.7% to 43.0%, which is a biased remnant.
+3. **The format is unusable.** The images are background-removed conjunctival crops (median 228x88 px) whose mask
+   outline is the source authors' segmentation artefact. They carry no EXIF and no ICC profile, so there is no device,
+   capture or exposure proxy and the structural features are not measurable.
 
-### FALLBACK if SEWA access is refused (tier 2 only)
+The raw files stay on disk, **untracked**, at `data/raw/CP-AnemiC dataset/` (`config.CP_ANEMIC_RAW`) only as the
+evidence base for this decision. They **must not be redistributed, must not be used for modelling, and must not be cited
+as a data source in any publication from this project.** Full record: `docs/phase_reports/phase1_cp_anemic_closeout.md`
+(audit detail: `phase1_report.md`). Lesson carried forward: the dataset's HOSPITAL column made site grouping directly
+possible, so it failed on integrity and format, not on design. Audit before modelling, always.
+
+### TIER-2 FALLBACK for an external arm (contingent on IEEE DataPort access)
 
 An Indian multimodal set on IEEE DataPort: 1,485 participants with left and right conjunctiva, left and right palm, and up
-to 10 nail-bed images, lab Hb from 6.0 to 18.7 g/dL, 166 anaemic and 1,318 non-anaemic. IEEE DataPort access is currently
-a problem, so this is tier 2 only.
+to 10 nail-bed images; lab Hb from 6.0 to 18.7 g/dL; 166 anaemic and 1,318 non-anaemic. IEEE DataPort access is not yet
+resolved. If access comes through, it gets the same Phase 1-style integrity audit before any use.
 
 ## Hard constraints
 
 1. **Existing datasets only.** No real-world or field data collection of any kind.
 2. **SEWA images are identifiable patient photographs.** They must never be redistributed, re-uploaded, pasted into any
    chat, or committed to version control. All image processing stays local to the current machine. Only aggregate
-   statistics, metrics and figures leave the project. (Treat CP-AnemiC images the same way.) Never display or describe
+   statistics, metrics and figures leave the project. (Treat the CP-AnemiC files on disk the same way.) Never display or describe
    individual images in a Claude session; work with aggregates.
-3. Published outputs must cite both datasets and their associated publications.
+3. Published outputs must cite every dataset actually used and its associated publication: currently SEWA only.
+   CP-AnemiC is NOT cited as a data source (dropped, withdrawn).
 4. The project is developed across multiple machines. No code may assume a specific GPU, VRAM size, RAM size, or absolute
    path.
+5. Tracked outputs (`docs/`, `results/`, `logs/`) are aggregate-only: no participant identifiers, no per-participant
+   rows. Statistics for any stratum with fewer than 10 participants are suppressed. Participant-level tables live only in
+   `data/` (git-ignored).
 
 ### Code conventions that enforce the constraints
 
@@ -153,7 +169,7 @@ a problem, so this is tier 2 only.
   `results/figures`, `results/tables`, `results/metrics` are explicitly allowed (aggregate outputs only; never save patient
   images or crops there). Do not weaken `.gitignore`. Before every commit, check that no image or data file is staged.
 - **Figures:** every figure is saved through `pallorshift.utils.figures.save_figure(fig, name, contains_imagery, dpi=300,
-  formats=("png",))`; direct `savefig` calls are not permitted. `contains_imagery` is required (no default). True routes to
+  formats=None)`; direct `savefig` calls are not permitted. `contains_imagery` is required (no default). True routes to
   `results/figures_private/` (`config.FIGURES_PRIVATE`, git-ignored, only `.gitkeep` tracked): use it for anything with
   patient image content (crops, segmentation overlays, vessel maps, heatmaps/attention maps over images, montages).
   False routes to `results/figures/`. Every save is logged to `logs/figure_saves.log` (timestamp, path, flag).
@@ -162,8 +178,10 @@ a problem, so this is tier 2 only.
   webp gif mp4 avi mov dcm), an array/table/weight extension (parquet arrow h5 hdf5 npz npy pkl pt pth ckpt safetensors),
   case-insensitive, or is named `.env`. Installed as `.git/hooks/pre-commit` (calls the venv Python explicitly); a
   versioned copy is `scripts/pre-commit-hook.sh`. The hook does not travel with a clone: reinstall on every machine.
-  **Consequence:** the guard blocks PNG everywhere, including `results/figures/`. Aggregate figures meant for git must be
-  saved as `formats=("svg",)` or `("pdf",)`; PNGs stay local. Do not bypass with `--no-verify`.
+  The guard blocks PNG everywhere, including `results/figures/`, so `save_figure` writes non-imagery figures as **both
+  .svg and .pdf by default and raises an error if .png is requested for them**. Imagery figures default to .png in the
+  untracked private directory. Do not bypass the guard with `--no-verify`. `.gitignore` and the guard block the same
+  image set, gif included.
 - `RANDOM_SEED = 42` everywhere.
 
 ## Environment and hardware (LIVING SECTION)
@@ -220,10 +238,12 @@ pytest 9.2.0.
 ```
 CLAUDE.md  README.md  requirements-torch.txt  requirements.txt  .gitignore  .env.example
 data/raw/{cp_anemic,sewa}  data/interim  data/processed      (git-ignored; never commit)
+data/raw/CP-AnemiC dataset/             dropped dataset, kept untracked as audit evidence only
 src/pallorshift/config.py               paths, RANDOM_SEED, ensure_dirs(), get_device()
 src/pallorshift/utils/hardware.py       describe_hardware()
 src/pallorshift/utils/figures.py        save_figure(): the only way to save a figure
-src/pallorshift/data/                   ingestion, audit, splits (Phase 1+)
+src/pallorshift/data/hb_audit.py        describe_hb(), near_threshold(), granularity(): aggregate Hb audit (reuse for SEWA)
+scripts/phase1_cp_anemic_audit.py, scripts/phase1b_cp_anemic_hb_audit.py   CP-AnemiC audit record (dataset dropped)
 src/pallorshift/features/chromatic.py   Phase 2 (stub)
 src/pallorshift/features/structural.py  Phase 3 (stub)
 src/pallorshift/models/                 Phase 2+ (stub)
@@ -239,23 +259,35 @@ logs/  notebooks/  tests/  docs/phase_reports/
 
 Scripts import the package via `sys.path` insertion of `src/` (no package install step yet).
 
+## Project risk register
+
+| # | Risk | Status | Mitigation |
+|---|---|---|---|
+| R1 (2026-12-05) | The project depends on a single gated dataset (SEWA) whose access request is pending. There is no external arm since CP-AnemiC was dropped. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. The IEEE DataPort set is the tier-2 external arm if its access resolves. If SEWA is refused, stop and re-plan with the author. |
+
 ## Phase roadmap
 
+**Reordered 2026-12-05 (Phase 1b).** Phases 4 and 5 (the calibration framework and the shift-evaluation protocols) are
+built and unit-tested against **synthetic data with known ground truth** BEFORE any real dataset arrives. The reason is
+that a calibration metric's correctness cannot be verified on real data, where the true calibration is unknown.
+Phases 2 and 3 (chromatic and structural feature extraction) move to after SEWA access is granted. The order of work is
+now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as labels.
+
+
 - **Phase 0 (DONE 2026-12-05):** project scaffolding, environment, CLAUDE.md. No data.
-- **Phase 1: CP-AnemiC ingestion and audit.** Download, verify integrity, build a tidy participant-level table, document
-  what site/hospital identifiers are actually present, and establish a leakage-free split protocol. **Critical:** the
-  original CP-AnemiC authors augmented images BEFORE splitting train/test, which leaks augmented copies of the same child
-  across the split and is why they report 99.12% accuracy. This project must split by participant first and only ever
-  augment within the training fold.
-- **Phase 2:** chromatic feature extraction module and baseline chromatic models.
-- **Phase 3:** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
+- **Phase 1 + 1b (DONE 2026-12-05): CP-AnemiC ingestion, audit and close-out. Result: dataset DROPPED**, so no split
+  protocol was built for it. The general rule still stands for every dataset: split by participant first, and only ever
+  augment within the training fold. (The CP-AnemiC authors augmented before splitting, which leaked copies of the same
+  child across the split.)
+- **Phase 2 (after SEWA access):** chromatic feature extraction module and baseline chromatic models.
+- **Phase 3 (after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
   vessel density and tortuosity, nail curvature as a koilonychia proxy, tongue papillary texture as an atrophic-glossitis
   proxy, and scleral structure. To be specified in that phase.
-- **Phase 4:** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
+- **Phase 4 (NEXT; synthetic data first):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
   calibration error, and calibration transfer measured as the degradation when a model calibrated on one stratum is
   applied to another without recalibration.
-- **Phase 5:** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
-  skin-tone band, capture context, age band, sex, pregnancy status, and hospital for CP-AnemiC.
+- **Phase 5 (synthetic data first, then SEWA):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
+  skin-tone band, capture context, haemoglobin instrument, age band, sex and pregnancy status.
 - **Phase 6:** label-instrument decomposition on SEWA, using the three paired haemoglobin measurements to separate
   measurement error from model error.
 - **Phase 7:** synthesis, figures, tables, manuscript.
@@ -309,3 +341,37 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
   `verify_environment.py`.
 - Git remote `origin` added (https://github.com/ItsTheDemiGod/PallorShift.git) and `main` pushed with upstream tracking.
   This replaces the earlier "no remote" rule.
+
+### 2026-12-05: Phase 1 (CP-AnemiC ingestion and audit)
+
+- Task 0 fixes: `save_figure` now defaults to svg+pdf for non-imagery figures and refuses png for them; `*.gif` and `*.GIF`
+  added to `.gitignore`.
+- Added `config.CP_ANEMIC_RAW` (the data was extracted to `data/raw/CP-AnemiC dataset/`) and
+  `scripts/phase1_cp_anemic_audit.py`. Added `openpyxl==3.1.5` and `et_xmlfile==2.0.0` to `requirements.txt` (pandas
+  needs them to read the xlsx).
+- Raw was verified unmodified: the fingerprint was identical before and after the run.
+- Findings (see the CP-AnemiC section and `docs/phase_reports/phase1_report.md`): the dataset has been withdrawn by its
+  authors; the images are ROI crops; there are 485 distinct images for 710 IDs because images are duplicated across
+  children with different Hb, sex and hospital; an explicit hospital column exists; there is no EXIF or ICC data.
+- **Invalidated assumptions:** "CP-AnemiC is open access" (it is withdrawn); "full images allow structural features"
+  (crops only); "EXIF can proxy device or session" (no EXIF); "710 independent participant images" (485 distinct).
+- No model, no feature extraction, no augmentation. The split protocol is deferred until the author decides whether
+  CP-AnemiC stays in the project.
+
+### 2026-12-05: Phase 1b (CP-AnemiC close-out)
+
+- **Decision: CP-AnemiC DROPPED** (withdrawn by its depositors; image-to-Hb link broken by cross-participant duplicates;
+  background-removed crops with no EXIF). Record: `docs/phase_reports/phase1_cp_anemic_closeout.md`.
+- Sanitised tracked outputs before their first commit. The participant rows were removed from `phase1_raw_inventory.txt`
+  (structure only now). ID lists were removed from `logs/phase1_audit_summary.json`. Clinical statistics for strata
+  under 10 are suppressed in the site and mtime tables, and resolutions are binned. The audit script now produces only
+  aggregate tracked outputs. Added the small-cell rule as hard constraint 5.
+- Hb and label audit (`scripts/phase1b_cp_anemic_hb_audit.py`, reusable helpers in `src/pallorshift/data/hb_audit.py`,
+  tests in `tests/test_hb_audit.py`). Full cohort: n=710, prevalence 59.7%, 94 (13.2%) within 0.5 g/dL of 11. Hb is
+  recorded at 0.1 g/dL with no 0.5 heaping. Deduplicated (n=398): prevalence 43.0% (-16.8 pp); 40% of anaemic and 79%
+  of non-anaemic records retained.
+- The SHA-256 manifest of the raw copy is in `data/interim/` (untracked); its digest is in the close-out report.
+- CLAUDE.md: CP-AnemiC section rewritten as DROPPED; SEWA is the sole dataset; IEEE DataPort is the tier-2 external arm;
+  added the risk register (R1); reordered the roadmap so Phases 4 and 5 come next on synthetic data. Hard constraint 3
+  now says cite SEWA only.
+- No model, feature extraction, augmentation or split protocol.

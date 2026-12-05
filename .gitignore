@@ -16,6 +16,7 @@ data/**
 *.tiff
 *.bmp
 *.webp
+*.gif
 *.mp4
 *.avi
 *.mov
@@ -28,6 +29,7 @@ data/**
 *.TIFF
 *.BMP
 *.WEBP
+*.GIF
 *.MP4
 *.AVI
 *.MOV

@@ -4,16 +4,23 @@ RULE: every figure in this project is saved through save_figure(). Direct calls 
 permitted. Any figure containing patient image content (crops, segmentation overlays, vessel maps, heatmaps or attention
 maps drawn over images, montages) MUST be saved with contains_imagery=True, which routes it to FIGURES_PRIVATE
 (git-ignored, never committed). Only purely aggregate figures go to FIGURES (git-tracked).
+
+FORMATS: non-imagery figures are written as vector .svg AND .pdf by default and may never be .png (the pre-commit guard
+blocks .png everywhere and journals want vector plots). Imagery figures default to .png (their directory is untracked).
 """
 from datetime import datetime
 
 from pallorshift import config
 
 
-def save_figure(fig, name, contains_imagery, dpi=300, formats=("png",)):
+def save_figure(fig, name, contains_imagery, dpi=300, formats=None):
     """Save `fig` as `name.<fmt>` for each format; return the list of paths written."""
     if not isinstance(contains_imagery, bool):  # no truthy strings/None: the caller must decide explicitly
         raise TypeError("contains_imagery must be True or False")
+    if formats is None:
+        formats = ("png",) if contains_imagery else ("svg", "pdf")
+    if not contains_imagery and any(f.lower() == "png" for f in formats):
+        raise ValueError("non-imagery figures are vector-only (svg/pdf); .png is blocked by the pre-commit guard")
     target = config.FIGURES_PRIVATE if contains_imagery else config.FIGURES
     target.mkdir(parents=True, exist_ok=True)
     config.LOGS.mkdir(parents=True, exist_ok=True)

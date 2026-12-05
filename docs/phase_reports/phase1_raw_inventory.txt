@@ -1,0 +1,35 @@
+CP-AnemiC raw inventory  (generated 2026-12-05T19:01:50)
+Root: data/raw/CP-AnemiC dataset/  (read-only)
+
+== Directory tree (files directly in each directory) ==
+      1  CP-AnemiC dataset/
+    424  CP-AnemiC dataset/Anemic/
+    286  CP-AnemiC dataset/Non-anemic/
+
+Total files: 711   Total size: 8,209,308 bytes (7.83 MiB)
+
+== Files by extension (case-insensitive) ==
+  .png: 710
+  .xlsx: 1
+
+== File modification times as stored in the archive ==
+  range 2022-04-07 10:31:34 .. 2022-11-08 07:20:42
+
+== Non-image files ==
+-- Anemia_Data_Collection_Sheet.xlsx  (46,854 bytes, mtime 2022-11-08 07:20:42)
+   sheets=['Anemia_Data_Collection_Sheet'] creator='openpyxl' created=2022-11-08 01:24:07 modified=2022-11-08 01:50:40 lastModifiedBy=<personal name redacted> title=None version=None
+   sheet 'Anemia_Data_Collection_Sheet': 710 rows x 11 cols
+   columns and dtypes (as read by pandas 3.1.2):
+     'IMAGE_ID': str
+     'HB_LEVEL': float64
+     'Severity': str
+     'Age(Months)': int64
+     'GENDER': str
+     'REMARK': str
+     'HOSPITAL': str
+     'CITY/TOWN': str
+     'MUNICIPALITY/DISTRICT': str
+     'REGION': str
+     'COUNTRY': str
+   example row structure (values redacted; per-participant data is never written here):
+     IMAGE_ID=<str> | HB_LEVEL=<float64> | Severity=<str> | Age(Months)=<int64> | GENDER=<str> | REMARK=<str> | HOSPITAL=<str> | CITY/TOWN=<str> | MUNICIPALITY/DISTRICT=<str> | REGION=<str> | COUNTRY=<str>
