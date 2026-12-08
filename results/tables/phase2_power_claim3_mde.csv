@@ -1,0 +1,3 @@
+held_out,n_target,prev_target,n_train,mde_slope_power_0.8,mde_method_power_0.8,mde_slope_power_0.7,mde_method_power_0.7
+eyes_defy,217,0.35023041474654376,1428,0.32236303190290083,EXTRAPOLATION,0.3761741480463845,EXTRAPOLATION
+girija,1428,0.11554621848739496,217,0.4700238392514391,EXTRAPOLATION,0.5112673467178608,interpolation

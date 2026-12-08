@@ -1,0 +1,30 @@
+directory_pattern,role,ext,files,bytes,n_dirs
+Dataset,document,.csv,1,29726,1
+Dataset/Eye/Anemia/left_crop,photo,.jpg,217,5978400,1
+Dataset/Eye/Anemia/right_crop,photo,.jpg,217,5879693,1
+Dataset/Eye/Non_Anemia/left_conjunctiva,photo,.jpg,1215,29445000,1
+Dataset/Eye/Non_Anemia/right_conjunctiva,photo,.jpg,1215,28218786,1
+Dataset/Nail Beds/Anemia/1,photo,.jpg,174,522252,1
+Dataset/Nail Beds/Anemia/10,photo,.jpg,131,277948,1
+Dataset/Nail Beds/Anemia/2,photo,.jpg,159,441087,1
+Dataset/Nail Beds/Anemia/3,photo,.jpg,150,404822,1
+Dataset/Nail Beds/Anemia/4,photo,.jpg,159,434083,1
+Dataset/Nail Beds/Anemia/5,photo,.jpg,155,408215,1
+Dataset/Nail Beds/Anemia/6,photo,.jpg,152,373534,1
+Dataset/Nail Beds/Anemia/7,photo,.jpg,150,376387,1
+Dataset/Nail Beds/Anemia/8,photo,.jpg,150,370290,1
+Dataset/Nail Beds/Anemia/9,photo,.jpg,138,317882,1
+Dataset/Nail Beds/Non_Anemia/1,photo,.jpg,1156,3354781,1
+Dataset/Nail Beds/Non_Anemia/10,photo,.jpg,1049,2487137,1
+Dataset/Nail Beds/Non_Anemia/2,photo,.jpg,1147,3179182,1
+Dataset/Nail Beds/Non_Anemia/3,photo,.jpg,1149,3139258,1
+Dataset/Nail Beds/Non_Anemia/4,photo,.jpg,1138,3033898,1
+Dataset/Nail Beds/Non_Anemia/5,photo,.jpg,1136,3010350,1
+Dataset/Nail Beds/Non_Anemia/6,photo,.jpg,1141,2952075,1
+Dataset/Nail Beds/Non_Anemia/7,photo,.jpg,1134,2911396,1
+Dataset/Nail Beds/Non_Anemia/8,photo,.jpg,1120,2791442,1
+Dataset/Nail Beds/Non_Anemia/9,photo,.jpg,1111,2710095,1
+Dataset/Palm/Anemia/Left Palm,photo,.jpg,193,72014085,1
+Dataset/Palm/Anemia/Right Palm,photo,.jpg,187,66496971,1
+Dataset/Palm/Non_Anemia/Left Palm,photo,.jpg,1219,434572526,1
+Dataset/Palm/Non_Anemia/Right Palm,photo,.jpg,1219,428015085,1

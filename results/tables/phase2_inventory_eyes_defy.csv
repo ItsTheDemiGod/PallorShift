@@ -1,0 +1,35 @@
+directory_pattern,role,ext,files,bytes,n_dirs
+__MACOSX,os_metadata,(none),1,212,1
+__MACOSX/dataset anemia,os_metadata,(none),2,424,1
+__MACOSX/dataset anemia,os_metadata,.docx,1,343,1
+__MACOSX/dataset anemia,os_metadata,.ds_store,1,212,1
+__MACOSX/dataset anemia/India,os_metadata,(none),95,20140,1
+__MACOSX/dataset anemia/India,os_metadata,.ds_store,1,212,1
+__MACOSX/dataset anemia/India,os_metadata,.xlsx,1,212,1
+__MACOSX/dataset anemia/India/<n>,os_metadata,.ds_store,95,20140,95
+__MACOSX/dataset anemia/India/<n>,os_metadata,.jpg,95,21428,95
+__MACOSX/dataset anemia/India/<n>,os_metadata,.png,287,64876,95
+__MACOSX/dataset anemia/Italy,os_metadata,(none),123,26076,1
+__MACOSX/dataset anemia/Italy,os_metadata,.ds_store,1,212,1
+__MACOSX/dataset anemia/Italy,os_metadata,.xlsx,1,268,1
+__MACOSX/dataset anemia/Italy/<n>,os_metadata,.ds_store,96,20076,96
+__MACOSX/dataset anemia/Italy/<n>,os_metadata,.jpg,123,26692,123
+__MACOSX/dataset anemia/Italy/<n>,os_metadata,.png,338,75566,123
+dataset anemia,document,.docx,1,17476,1
+dataset anemia,os_metadata,(none),1,10244,1
+dataset anemia/India,document,.xlsx,1,54977,1
+dataset anemia/India,os_metadata,(none),1,59396,1
+dataset anemia/India/<n>,mask_forniceal,.png,95,23073885,95
+dataset anemia/India/<n>,mask_forniceal_palpebral,.png,95,30597107,95
+dataset anemia/India/<n>,mask_palpebral,.png,94,14416476,94
+dataset anemia/India/<n>,os_metadata,(none),95,584060,95
+dataset anemia/India/<n>,other_image,.png,3,907573,2
+dataset anemia/India/<n>,photo,.jpg,95,239291836,95
+dataset anemia/Italy,document,.xlsx,1,14178,1
+dataset anemia/Italy,os_metadata,(none),1,73732,1
+dataset anemia/Italy/<n>,mask_forniceal,.png,117,18526356,117
+dataset anemia/Italy/<n>,mask_forniceal_palpebral,.png,116,33575172,116
+dataset anemia/Italy/<n>,mask_palpebral,.png,122,21355030,122
+dataset anemia/Italy/<n>,os_metadata,(none),96,590208,96
+dataset anemia/Italy/<n>,other_image,.png,2,710913,1
+dataset anemia/Italy/<n>,photo,.jpg,123,301704123,123

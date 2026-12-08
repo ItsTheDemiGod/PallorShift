@@ -8,6 +8,14 @@ This is the only context carried between sessions. Read it fully before doing an
 - **Author:** Demian Sharwin Xaxa, B.Tech Artificial Intelligence and Machine Learning, Karunya Institute of Technology and
   Sciences, Coimbatore, India
 - **Goal:** a journal publication.
+- **Framing (since 2026-12-08, Phase 2):** a MULTI-DATASET TRANSPORTABILITY BENCHMARK FOR IMAGE-BASED ANAEMIA SCREENING,
+  WITH CALIBRATION AS THE PRIMARY ENDPOINT. Train on one dataset, test on another, across every dataset that passes
+  `docs/dataset_inclusion_protocol_v1.md`; measure whether discrimination and calibration survive and decompose the
+  failure. Leave-one-dataset-out = the Phase 5 leave-one-stratum-out harness with the dataset ID as the stratum column;
+  no new measurement machinery. Plan of record: `docs/analysis_plan_v2.md` (v1 kept as the SEWA-only record).
+  Claim 1 is the spine (strengthened: real transfer evidence). Claim 2 is in its weaker between-dataset form
+  (attribution intercept), upgradeable with SEWA. Claim 3 is measurable cross-dataset but its MECHANISM is not
+  isolable there (everything shifts at once); say so wherever it is reported.
 
 ## Research thesis
 
@@ -123,11 +131,22 @@ chromatic channel carries the fragility, using the dataset those authors release
 
 ## Datasets
 
-**Current reality (2026-12-05): SEWA is the project's sole dataset, and its access request is still pending.** There
-is no external arm at present. CP-AnemiC was dropped (see below), and the tier-2 IEEE DataPort fallback depends on
-resolving access. See the risk register.
+### Dataset registry (2026-12-08). Inclusion protocol: `docs/dataset_inclusion_protocol_v1.md`
 
-### PRIMARY AND SOLE: SEWA Rural anaemia survey (access requested, under manual review as of 2026-12-05)
+| Dataset | Status | Key facts |
+|---|---|---|
+| Eyes-Defy-Anemia (IEEE DataPort, doi:10.21227/t5s2-4j73, CC BY 4.0) | **INCLUDED WITH RESTRICTIONS** (R-ED1-5) | 218 participants (217 with lab Hb), one intact 12 MP eye photo each (Samsung S6 + magnifier + own LED), 3 hand masks; India 95 / Italy 123; WHO prevalence 41.9% (India 71.6%, Italy 18.9%); ages 19-88. Local `data/raw/eyes_defy/`. |
+| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **EXCLUDED** (criteria 1, 3; 4 unverified) | 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class); conjunctiva = pre-cropped regions, no EXIF; record page "Access denied". Local `data/raw/girija/` kept untracked as audit evidence only. |
+| CP-AnemiC (Mendeley) | **EXCLUDED / DROPPED** (2026-12-05) | see below |
+| SEWA Rural (Hugging Face, gated) | **PENDING** | requested 2026-12-05; maintainers emailed 2026-12-08 |
+| NiADA (NRS Medical College, Cureus 2025) | **PENDING** (release not established) | 2,476 participants reported |
+| Asare palm/nail; Peru multimodal; PPG-only sets; Kaggle aggregations; AnaDetect | EXCLUDED at record level | reasons in the protocol, Part A.2 |
+
+**Current reality (2026-12-08):** ONE dataset is included (Eyes-Defy), so leave-one-dataset-out cannot yet run; the
+interim transfer experiment is India ↔ Italy inside Eyes-Defy (tiny). Phase 2 record:
+`docs/phase_reports/phase2_dual_dataset_audit.md`.
+
+### PENDING: SEWA Rural anaemia survey (access requested 2026-12-05; maintainers emailed 2026-12-08)
 
 - Hugging Face: `sewa-rural-care/anemia-survey-dataset`. SEWA Rural hospital, Jhagadia, Bharuch district, rural tribal
   Gujarat, India.
@@ -199,21 +218,22 @@ as a data source in any publication from this project.** Full record: `docs/phas
 (audit detail: `phase1_report.md`). Lesson carried forward: the dataset's HOSPITAL column made site grouping directly
 possible, so it failed on integrity and format, not on design. Audit before modelling, always.
 
-### TIER-2 FALLBACK for an external arm (contingent on IEEE DataPort access)
+### The former "tier-2 fallback" (Girija et al., IEEE DataPort): audited and EXCLUDED 2026-12-08
 
-An Indian multimodal set on IEEE DataPort: 1,485 participants with left and right conjunctiva, left and right palm, and up
-to 10 nail-bed images; lab Hb from 6.0 to 18.7 g/dL; 166 anaemic and 1,318 non-anaemic. IEEE DataPort access is not yet
-resolved. If access comes through, it gets the same Phase 1-style integrity audit before any use.
+See the registry above and the protocol Part B. It must not be used for modelling and must not be cited as a data
+source unless re-screened (conditions in protocol B.2). Its splits, if ever used, must merge cross-participant duplicate
+groups into one split unit.
 
 ## Hard constraints
 
 1. **Existing datasets only.** No real-world or field data collection of any kind.
 2. **SEWA images are identifiable patient photographs.** They must never be redistributed, re-uploaded, pasted into any
    chat, or committed to version control. All image processing stays local to the current machine. Only aggregate
-   statistics, metrics and figures leave the project. (Treat the CP-AnemiC files on disk the same way.) Never display or describe
+   statistics, metrics and figures leave the project. (The same applies to every dataset's images: Eyes-Defy, Girija, CP-AnemiC and any later one.) Never display or describe
    individual images in a Claude session; work with aggregates.
-3. Published outputs must cite every dataset actually used and its associated publication: currently SEWA only.
-   CP-AnemiC is NOT cited as a data source (dropped, withdrawn).
+3. Published outputs must cite every dataset actually used and its associated publication: currently Eyes-Defy-Anemia
+   (Dimauro et al., IEEE DataPort doi:10.21227/t5s2-4j73, plus the papers the depositors ask to be cited), and SEWA if
+   it is used. CP-AnemiC and Girija et al. are NOT cited as data sources (excluded).
 4. The project is developed across multiple machines. No code may assume a specific GPU, VRAM size, RAM size, or absolute
    path.
 5. Tracked outputs (`docs/`, `results/`, `logs/`) are aggregate-only: no participant identifiers, no per-participant
@@ -319,7 +339,13 @@ scripts/phase5_shift_demo.py                 Phase 5 figures + results/tables/ph
 scripts/phase5b_block_test_validation.py     Phase 5b: old vs bootstrap-refit block test, demo re-run (synthetic)
 scripts/phase5b_statistic_comparison.py      Phase 5b: four Claim 3 statistics compared (synthetic; resumable)
 scripts/phase5b_sewa_size_power.py           Phase 5b: test of record at SEWA stratum sizes, MDE, required n (synthetic)
-docs/analysis_plan_v1.md                     pre-registered analysis plan (committed before any SEWA data)
+docs/analysis_plan_v1.md                     pre-registered analysis plan (committed before any SEWA data; superseded)
+docs/analysis_plan_v2.md                     plan of record from 2026-12-08 (multi-dataset; deviations log vs v1)
+docs/dataset_inclusion_protocol_v1.md        pre-registered criteria (Part A) + screening outcome (Part B)
+docs/phase_reports/phase2_dual_dataset_audit.md   Phase 2 record
+scripts/phase2_dual_dataset_audit.py         Phase 2 audit, harmonisation measurement, participant tables, splits
+scripts/phase2_power_real_sizes.py           Phase 2 power at real sizes (synthetic; --cohorts for India/Italy)
+data/processed/{eyes_defy,girija}_participants.csv, combined_participants.csv, splits/   (git-ignored)
 scripts/verify_environment.py           hardware + package + CUDA matmul check
 scripts/check_no_private_data.py        pre-commit privacy guard (staged files only)
 scripts/pre-commit-hook.sh              versioned copy of .git/hooks/pre-commit
@@ -334,10 +360,12 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 
 | # | Risk | Status | Mitigation |
 |---|---|---|---|
-| R4 (2026-12-06, Phase 5b) | **Claim 3 is likely to be underpowered in SEWA.** The test of record reaches 0.75-0.79 power at slope 0.7 at SEWA's largest strata (1,681-1,900) and at most 0.23 at slope 0.85. A null result is the most probable single outcome for moderate effects. | Open | Pre-registered in `docs/analysis_plan_v1.md`: power re-simulated per stratum (test only at ≥ 0.70 for slope 0.7); non-significance is reported as INCONCLUSIVE with achieved power and minimum detectable effect; the contingency contribution is the minimum detectable effect plus the required study size (about 8,100 per held-out stratum, about 24,000 per three-level axis, for slope 0.85). The label-free within-person feature-stability analysis (plan section 5.3) is the secondary, outcome-free route. |
+| R6 (2026-12-08, Phase 2) | **Public anaemia image datasets fail integrity audits.** Two of the three audited (CP-AnemiC, Girija) share photographs across participant IDs with conflicting labels; Girija's Hb is heaped (71% exactly 13.0) and its class is a donor cut. | Open | Every dataset gets the full Phase 2 audit (exact + dihedral near-duplicate check, cross-participant label conflicts, Hb granularity, label rule recovery) before use, per the inclusion protocol. |
+| R5 (2026-12-08, Phase 2) | **Harmonisation artefacts masquerading as chromatic fragility.** Datasets differ in framing (whole eye vs pre-cropped with 42% black fill), pixel scale (~60x), capture hardware (magnifier + LED vs unknown), EXIF (present vs stripped), mask rules. Unmasked colour statistics would measure crop fill (which differs by class in Girija), not biology. JPEG re-encoding/resampling is NOT a material driver (≤ 0.04 between-image SD). | Open | Fixed standardised preprocessing (plan v2 section 6) before features: masked tissue pixels only, common pixel scale, CIELAB + illumination-invariant ratios; sensitivity analyses (i)-(vi). Every cross-dataset Claim 3 result reported with them. |
+| R4 (2026-12-06, Phase 5b; updated 2026-12-08) | **Phase 2 update: at the REAL dataset sizes Claim 3 is untestable** (power at slope 0.7: 0.080 with Eyes-Defy held out, 0.268 with Girija held out, ≤ 0.014 for India/Italy; Null B size 0.002-0.016). Claim 1 is powered: slope 0.7 detected at 0.73 (Eyes-Defy, 217) and 0.99 (a 1,428 set). Original SEWA statement follows. **Claim 3 is likely to be underpowered in SEWA.** The test of record reaches 0.75-0.79 power at slope 0.7 at SEWA's largest strata (1,681-1,900) and at most 0.23 at slope 0.85. A null result is the most probable single outcome for moderate effects. | Open | Pre-registered in `docs/analysis_plan_v1.md`: power re-simulated per stratum (test only at ≥ 0.70 for slope 0.7); non-significance is reported as INCONCLUSIVE with achieved power and minimum detectable effect; the contingency contribution is the minimum detectable effect plus the required study size (about 8,100 per held-out stratum, about 24,000 per three-level axis, for slope 0.85). The label-free within-person feature-stability analysis (plan section 5.3) is the secondary, outcome-free route. |
 | R3 (2026-12-05, Phase 5) | **Hb instrument confounded with stratum.** If capillary/venous HemoCue availability or type differs by device, collection place, field group, pregnancy or age, then capture-context shift and label-instrument shift are confounded and the Claim 3 comparison is contaminated at source. | Open | **Day one of SEWA access, before any modelling,** run `shift.confounding_check(df, stratum_cols, instrument_cols)` with stratum_cols = `survey_device_modal`, `survey_data_collection_place` (missing = field group), `survey_light_intensity` (quartile-banded), `survey_skin_tone_l` and `survey_skin_tone_b` (banded), `survey_gender`, `survey_pregnancy_status`, an age band from `survey_age`, and the indoor/outdoor repeat-capture flag; and instrument_cols = availability of `survey_hemocue_capillary_blood`, `survey_hemocue_venus_blood` and `cbc_hgb_g_dl` (missing = not measured), plus the paired differences capillary − lab and venous − lab (numeric: Kruskal-Wallis across strata). Publish only the aggregate summary (cells < 10 suppressed). Any pair flagged CONFOUNDED (p < 0.05 and Cramer's V >= 0.1) blocks attribution on that axis until the R2 bound is computed. |
 | R2 (2026-12-05, Phase 4) | **Label-instrument error masquerades as model degradation.** On synthetic data, label measurement noise alone (sd 0.8, bias +0.5 on the label threshold) lowered AUROC from 0.801 to 0.776 and moved the calibration slope to 0.89 and the intercept to +0.45 with the model unchanged. In SEWA, strata measured with different Hb instruments (capillary vs venous HemoCue vs lab) would show apparent "shift" that is really label noise. | Open | Phase 5 evaluates against the lab-analyser label (`cbc_hgb_g_dl`) wherever it exists and never mixes instruments across the domains being compared. The Phase 6 label-instrument decomposition must be run before any degradation is attributed to covariate shift. `make_shift_pair(label_noise_sd, label_bias)` lets Phase 5 calibrate the expected size of this artefact. **Phase 5:** `shift.label_noise_attribution` (gold mode, lab Hb as gold) bounds it; synthetic capillary-like noise (bias +0.4, sd 0.8) alone cost 0.026 AUROC, +0.27 intercept and −0.13 slope. |
-| R1 (2026-12-05) | The project depends on a single gated dataset (SEWA) whose access request is pending. There is no external arm since CP-AnemiC was dropped. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. The IEEE DataPort set is the tier-2 external arm if its access resolves. If SEWA is refused, stop and re-plan with the author. |
+| R1 (2026-12-05; revised 2026-12-08) | ~~Depends on SEWA alone.~~ Now: only ONE dataset (Eyes-Defy, 217 labelled) passes the inclusion protocol, so leave-one-dataset-out cannot run; the interim India ↔ Italy transfer is severely underpowered (Phase 2 power). SEWA and NiADA remain pending. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. The IEEE DataPort set is the tier-2 external arm if its access resolves. If SEWA is refused, stop and re-plan with the author. |
 
 ## Calibration framework (Phase 4; `src/pallorshift/evaluation/`)
 
@@ -518,10 +546,14 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   child across the split.)
 - **Phase 5b (DONE 2026-12-06, synthetic):** Claim 3 test corrected and its test of record selected; analysis plan v1
   completed and committed before any SEWA data. See "Claim 3 test of record" above.
-- **NEXT: blocked on SEWA access.** No synthetic work remains. On access: the R3 confounding check first (day one),
-  then the R2 gold-mode label-noise bound, then Phases 2 and 3, following `docs/analysis_plan_v1.md`. Any change to
-  the plan after first access goes in its deviations log.
-- **Phase 2 (after SEWA access):** chromatic feature extraction module and baseline chromatic models.
+- **Phase 2 (DONE 2026-12-08): multi-dataset redesign, inclusion protocol, dual-dataset audit.** Eyes-Defy INCLUDED
+  WITH RESTRICTIONS; Girija EXCLUDED. Plan v2 written. Record: `docs/phase_reports/phase2_dual_dataset_audit.md`.
+  (Feature extraction, formerly "Phase 2", now follows as Phase 2b/3.)
+- **NEXT:** (a) the author resolves the Girija record (licence page "Access denied") and may write to the depositors
+  about the Hb heap and the duplicates; (b) keep pursuing SEWA and screen NiADA; (c) amendment v2.1: freeze the
+  harmonisation pipeline (plan v2 section 6) and label-blind chromatic + structural feature definitions, then extract
+  features for Eyes-Defy. The interim India ↔ Italy transfer is a Claim 1 pilot; Claim 3 is not testable at current sizes.
+- **Phase 2b (after v2.1):** chromatic feature extraction module and baseline chromatic models.
 - **Phase 3 (after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
   vessel density and tortuosity, nail curvature as a koilonychia proxy, tongue papillary texture as an atrophic-glossitis
   proxy, and scleral structure. To be specified in that phase.
@@ -695,3 +727,33 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   from the non-differentiable |·|"; "SEWA supports slope-departure tests down to 0.7" for Claim 3 block DIFFERENCES
   (that Phase 5 statement concerned single-model slope departures; the block difference needs about 1,900 rows for
   about 0.79 power).
+
+### 2026-12-08: Phase 2 (multi-dataset redesign; inclusion protocol; Eyes-Defy and Girija audit)
+
+- **Redesign recorded.** PallorShift is now a multi-dataset transportability benchmark with calibration as the primary
+  endpoint; leave-one-dataset-out on the unchanged Phase 5 harness. Claims revised (Project section; plan v2 section 2).
+- **Task 1:** `docs/dataset_inclusion_protocol_v1.md` written and committed (`7a00aeb`, 22:20) BEFORE the audit first
+  touched the data (22:26). The file was found deleted from the working tree at the start of the audit session
+  (cause unknown) and was restored from that commit unchanged. Part B (screening outcome) was added after the audit; Part A untouched.
+- **Task 2 audit** (`scripts/phase2_dual_dataset_audit.py`; raw fingerprint identical before and after):
+  - Eyes-Defy: live, CC BY 4.0; 218 intact 12 MP eye photos (Samsung S6 + magnifier + LED, full EXIF); 3 mask kinds,
+    pixel-exact cut-outs (30 participants with a misaligned mask; 187 PNGs with a corrupt iCCP CRC, decodable); no
+    cross-participant duplicates; Hb 0.1 g/dL resolution, WHO prevalence 41.9% (India 71.6%, Italy 18.9%).
+  - Girija: metadata = `id`, `HbValue`, class only (no age, sex, device: no within-dataset axis); NO prediction
+    columns exist; 1,479 participants (IDs 1-1,482 with 3 gaps; not 1,485); class = Hb < 12.5 (donor cut); 71% of Hb
+    exactly 13.0; 355 groups of byte-identical photos shared across 72 participants (25 conflicting class); conjunctiva
+    images pre-cropped (median 504x273, 42% black fill), no EXIF; 19 zero-byte files; record page "Access denied".
+- **Task 3:** conjunctiva is the only common site. JPEG re-encoding and resampling move colour statistics ≤ 0.04
+  between-image SD; crop fill, illumination hardware and pixel scale are the real threats (new risk R5).
+- **Task 4:** participant tables, issues lists, combined harness-shaped table (`stratum`, `y_gold`, `participant_id`)
+  and 5-fold participant-grouped splits in `data/processed/` (git-ignored). Augmentation only within training folds.
+- **Task 5:** power at real sizes (`scripts/phase2_power_real_sizes.py`): Claim 3 untestable everywhere (best 0.268 at
+  slope 0.7); Claim 1 powered for large effects (R4 updated).
+- **Task 6 verdicts:** Eyes-Defy INCLUDED WITH RESTRICTIONS; Girija EXCLUDED (criteria 1, 3; 4 unverified). Plan v2
+  (`docs/analysis_plan_v2.md`) with a deviations log vs v1. New risks R5 (harmonisation) and R6 (public-dataset
+  integrity); R1 revised.
+- **Invalidated:** "Girija is a 1,485-participant external arm with lab Hb" (1,479; Hb heaped; duplicates);
+  "Girija's metadata may provide internal strata" (it has none); "Girija's automated predictions allow a third-party
+  calibration check" (none exist); "the 1,900-at-prevalence-0.3 Claim 3 power transfers" (it does not).
+- Not done: `docs/phase_reports/phase5c_efficiency.md`, listed in the phase prompt, does not exist in the repository;
+  nothing from it was used. Montages were saved privately but not viewed (hard constraint 2).

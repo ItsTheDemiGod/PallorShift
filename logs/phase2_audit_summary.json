@@ -1,0 +1,737 @@
+{
+ "date": "2026-12-08",
+ "seed": 42,
+ "eyes_defy": {
+  "local_path": "data/raw/eyes_defy",
+  "archives": [
+   {
+    "name": "dataset anemia.zip",
+    "bytes": 666942236,
+    "sha256": "033703ccfc09414a5844978695756ebd34cd35e0ec2ea13660edb23806262c04"
+   }
+  ],
+  "manifest_rows": 2321,
+  "manifest_sha256": "7756e85b1b110ddba5c57e317827f2ca712907f548d7366e91e54a19a9dd66df",
+  "n_files": 2320,
+  "total_bytes": 685839831,
+  "ext_counts_all": {
+   ".png": 1269,
+   ".jpg": 436,
+   "(none)": 415,
+   ".ds_store": 194,
+   ".xlsx": 4,
+   ".docx": 2
+  },
+  "ext_counts_excluding_os_metadata": {
+   ".png": 644,
+   ".jpg": 218,
+   ".xlsx": 2,
+   ".docx": 1
+  },
+  "role_counts": {
+   "os_metadata": 1455,
+   "photo": 218,
+   "mask_palpebral": 216,
+   "mask_forniceal": 212,
+   "mask_forniceal_palpebral": 211,
+   "other_image": 5,
+   "document": 3
+  },
+  "n_unreadable": 0,
+  "decode_defects": [
+   {
+    "role": "mask_forniceal",
+    "decode_defect": "strict decode failed (UnidentifiedImageError); decoded ignoring ancillary-chunk CRC",
+    "count": 62
+   },
+   {
+    "role": "mask_forniceal_palpebral",
+    "decode_defect": "strict decode failed (UnidentifiedImageError); decoded ignoring ancillary-chunk CRC",
+    "count": 61
+   },
+   {
+    "role": "mask_palpebral",
+    "decode_defect": "strict decode failed (UnidentifiedImageError); decoded ignoring ancillary-chunk CRC",
+    "count": 61
+   },
+   {
+    "role": "other_image",
+    "decode_defect": "strict decode failed (UnidentifiedImageError); decoded ignoring ancillary-chunk CRC",
+    "count": 3
+   }
+  ],
+  "unreadable": [],
+  "exif": {
+   "exif_make": {
+    "n_present": 773,
+    "values": {
+     "samsung": 773
+    }
+   },
+   "exif_model": {
+    "n_present": 773,
+    "values": {
+     "SM-G920F": 391,
+     "SM-G920I": 382
+    }
+   },
+   "exif_software": {
+    "n_present": 859,
+    "values": {
+     "GIMP 2.10.18": 366,
+     "GIMP 2.10.10": 187,
+     "G920FXXU6ERF5": 123,
+     "G920IDVU4FRF3": 95,
+     "GIMP 2.10.22": 88
+    }
+   },
+   "exif_datetime": {
+    "n_present": 859
+   },
+   "exif_orientation": {
+    "n_present": 859,
+    "values": {
+     "1": 642,
+     "6": 217
+    }
+   },
+   "exif_exposure_time": {
+    "n_present": 773
+   },
+   "exif_iso": {
+    "n_present": 773
+   },
+   "exif_datetime_original": {
+    "n_present": 773
+   },
+   "exif_flash": {
+    "n_present": 770,
+    "values": {
+     "0": 770
+    }
+   },
+   "exif_white_balance": {
+    "n_present": 770,
+    "values": {
+     "1": 770
+    }
+   },
+   "exif_focal_length": {
+    "n_present": 773
+   }
+  },
+  "exact_duplicate_groups": 2,
+  "exact_duplicate_files": 4,
+  "exact_duplicate_groups_cross_participant": 0,
+  "exact_duplicate_groups_by_roles": {
+   "mask_forniceal_palpebral;other_image": 1,
+   "mask_palpebral;other_image": 1
+  },
+  "near_duplicates": {
+   "method": "64-bit dHash on 72x72 grey, min Hamming over 8 dihedral transforms <= 6; confirmed if 32x32 thumbnail r >= 0.95",
+   "candidate_pairs_photo": 111,
+   "by_hamming": {
+    "1": 1,
+    "2": 1,
+    "3": 6,
+    "4": 8,
+    "5": 32,
+    "6": 63
+   },
+   "confirmed_pairs_photo": 0,
+   "confirmed_same_participant": 0,
+   "confirmed_cross_participant": 0,
+   "confirmed_cross_participant_hb_differs": 0,
+   "confirmed_cross_participant_by_site_pair": {},
+   "confirmed_cross_participant_transform": {},
+   "cross_participant_candidates_any_corr": 109,
+   "participants_in_confirmed_cross_pairs": 0
+  },
+  "same_participant_exact_duplicate_pairs": 2,
+  "label_rows": 218,
+  "label_unique_ids": 218,
+  "participants_with_images": 218,
+  "label_ids_without_images": 0,
+  "image_participants_without_label_row": 0,
+  "hb": {
+   "n": 217,
+   "mean": 12.79709677419355,
+   "sd": 2.3626047605302682,
+   "median": 13.2,
+   "q1": 11.0,
+   "q3": 14.9,
+   "iqr": 3.9000000000000004,
+   "min": 7.0,
+   "max": 17.4
+  },
+  "hb_granularity": {
+   "n_one_decimal": 209,
+   "n_two_decimal": 8,
+   "tenths_digit_counts": {
+    "0": 23,
+    "1": 21,
+    "2": 21,
+    "3": 19,
+    "4": 20,
+    "5": 22,
+    "6": 19,
+    "7": 28,
+    "8": 18,
+    "9": 18
+   },
+   "frac_on_whole": 0.11004784688995216,
+   "frac_on_half": 0.10526315789473684,
+   "chi2_uniform_tenths": 3.870813397129187,
+   "p_uniform_tenths": 0.919707533668098,
+   "n_distinct_values": 94
+  },
+  "hb_frac_whole_number": 0.10599078341013825,
+  "hb_missing": 1,
+  "prevalence": {
+   "hb_lt_12.0": {
+    "n_anaemic": 76,
+    "n": 217,
+    "prev": 0.35023041474654376
+   },
+   "hb_lt_12.5": {
+    "n_anaemic": 90,
+    "n": 217,
+    "prev": 0.4147465437788018
+   },
+   "hb_lt_13.0": {
+    "n_anaemic": 102,
+    "n": 217,
+    "prev": 0.4700460829493088
+   },
+   "who_sex_specific": {
+    "n_anaemic": 91,
+    "n": 217,
+    "prev": 0.41935483870967744
+   }
+  },
+  "near_cutoff": {
+   "12.0": {
+    "below": 9,
+    "above": 15,
+    "total": 24,
+    "frac": 0.11059907834101383
+   },
+   "12.5": {
+    "below": 14,
+    "above": 16,
+    "total": 30,
+    "frac": 0.1382488479262673
+   },
+   "13.0": {
+    "below": 12,
+    "above": 17,
+    "total": 29,
+    "frac": 0.1336405529953917
+   },
+   "who_sex_specific": {
+    "total": 30,
+    "below": 14,
+    "frac": 0.1382488479262673
+   }
+  },
+  "by_cohort": {
+   "India": {
+    "n": 95,
+    "hb": {
+     "n": 95,
+     "mean": 11.471578947368423,
+     "sd": 2.075677954251294,
+     "median": 11.3,
+     "q1": 9.95,
+     "q3": 12.8,
+     "iqr": 2.8500000000000014,
+     "min": 7.6,
+     "max": 17.1
+    },
+    "female": 46,
+    "male": 49,
+    "who_anaemic": 68,
+    "who_prev": 0.7157894736842105,
+    "age": {
+     "n": 95,
+     "mean": 33.67368421052632,
+     "sd": 13.121723181843088,
+     "median": 31.0,
+     "q1": 21.5,
+     "q3": 39.0,
+     "iqr": 17.5,
+     "min": 19.0,
+     "max": 75.0
+    }
+   },
+   "Italy": {
+    "n": 123,
+    "hb": {
+     "n": 122,
+     "mean": 13.829262295081966,
+     "sd": 2.040515316550941,
+     "median": 14.1,
+     "q1": 13.0,
+     "q3": 15.4,
+     "iqr": 2.4000000000000004,
+     "min": 7.0,
+     "max": 17.4
+    },
+    "female": 40,
+    "male": 83,
+    "who_anaemic": 23,
+    "who_prev": 0.1885245901639344,
+    "age": {
+     "n": 123,
+     "mean": 49.28455284552845,
+     "sd": 16.07386654352554,
+     "median": 48.0,
+     "q1": 40.0,
+     "q3": 58.5,
+     "iqr": 18.5,
+     "min": 20.0,
+     "max": 88.0
+    }
+   }
+  },
+  "age": {
+   "n": 218,
+   "mean": 42.481651376146786,
+   "sd": 16.73436082685656,
+   "median": 40.0,
+   "q1": 29.0,
+   "q3": 54.0,
+   "iqr": 25.0,
+   "min": 19.0,
+   "max": 88.0
+  },
+  "sex_counts": {
+   "M": 132,
+   "F": 86
+  },
+  "participants_by_mask_kinds": {
+   "forniceal;forniceal_palpebral;palpebral": 210,
+   "palpebral": 6,
+   "forniceal;forniceal_palpebral;palpebral;palpebral;palpebral": 1,
+   "forniceal;palpebral;palpebral": 1
+  },
+  "issues_by_type": {
+   "note": 37,
+   "unlabelled_column": 31,
+   "malformed_entry": 15,
+   "missing_value": 1
+  },
+  "issue_details_aggregate": [
+   {
+    "issue": "malformed_entry",
+    "detail": "Hgb uses a decimal comma (parsed as a decimal point)",
+    "n": 15
+   },
+   {
+    "issue": "missing_value",
+    "detail": "Hgb not numeric/missing (raw shape _)",
+    "n": "<10"
+   },
+   {
+    "issue": "note",
+    "detail": "Note column: Forniceal conjunctiva not visible",
+    "n": "<10"
+   },
+   {
+    "issue": "note",
+    "detail": "Note column: Hgb not available",
+    "n": "<10"
+   },
+   {
+    "issue": "note",
+    "detail": "Note column: da segmentare la forniceale",
+    "n": 30
+   },
+   {
+    "issue": "unlabelled_column",
+    "detail": "Unnamed: 6: ELIMINATO (Italian: 'eliminated')",
+    "n": "<10"
+   },
+   {
+    "issue": "unlabelled_column",
+    "detail": "Unnamed: 8: annotator attribution note (contains a personal name; not reproduced)",
+    "n": 30
+   }
+  ],
+  "split": {
+   "eligible": 217,
+   "excluded_no_hb_or_no_conjunctiva": 1,
+   "fold_sizes": [
+    44,
+    44,
+    43,
+    43,
+    43
+   ],
+   "fold_cases": [
+    15,
+    16,
+    15,
+    15,
+    15
+   ]
+  }
+ },
+ "girija": {
+  "local_path": "data/raw/girija",
+  "archives": [
+   {
+    "name": "Dataset.7z",
+    "bytes": 1068173272,
+    "sha256": "1bb134807e588eecad931fb8529e49473ef0ac27099e828bb48ba2ceca8068d2"
+   }
+  ],
+  "manifest_rows": 18483,
+  "manifest_sha256": "51775cd337f1dc826ea1be27d1367797920a6cefc2b130e64ad0ee26c1a28c43",
+  "n_files": 18482,
+  "total_bytes": 1104146386,
+  "ext_counts_all": {
+   ".jpg": 18481,
+   ".csv": 1
+  },
+  "ext_counts_excluding_os_metadata": {
+   ".jpg": 18481,
+   ".csv": 1
+  },
+  "role_counts": {
+   "photo": 18481,
+   "document": 1
+  },
+  "n_unreadable": 19,
+  "decode_defects": [],
+  "unreadable": [
+   {
+    "role": "photo",
+    "site": "conjunctiva",
+    "error": "UnidentifiedImageError",
+    "magic": "",
+    "count": 19
+   }
+  ],
+  "exif": {
+   "exif_make": {
+    "n_present": 0,
+    "values": {}
+   },
+   "exif_model": {
+    "n_present": 0,
+    "values": {}
+   },
+   "exif_software": {
+    "n_present": 0,
+    "values": {}
+   },
+   "exif_datetime": {
+    "n_present": 0
+   },
+   "exif_orientation": {
+    "n_present": 0,
+    "values": {}
+   },
+   "exif_exposure_time": {
+    "n_present": 0
+   },
+   "exif_iso": {
+    "n_present": 0
+   },
+   "exif_datetime_original": {
+    "n_present": 0
+   },
+   "exif_flash": {
+    "n_present": 0,
+    "values": {}
+   },
+   "exif_white_balance": {
+    "n_present": 0,
+    "values": {}
+   },
+   "exif_focal_length": {
+    "n_present": 0
+   }
+  },
+  "exact_duplicate_groups": 379,
+  "exact_duplicate_files": 885,
+  "exact_duplicate_groups_cross_participant": 363,
+  "exact_duplicate_groups_by_roles": {
+   "photo": 379
+  },
+  "near_duplicates": {
+   "method": "64-bit dHash on 72x72 grey, min Hamming over 8 dihedral transforms <= 6; confirmed if 32x32 thumbnail r >= 0.95",
+   "candidate_pairs_photo": 310342,
+   "by_hamming": {
+    "0": 947,
+    "1": 878,
+    "2": 4000,
+    "3": 13306,
+    "4": 36057,
+    "5": 83620,
+    "6": 171534
+   },
+   "confirmed_pairs_photo": 1355,
+   "confirmed_same_participant": 70,
+   "confirmed_cross_participant": 1285,
+   "confirmed_cross_participant_hb_differs": 124,
+   "confirmed_cross_participant_by_site_pair": {
+    "nail_bed|nail_bed": 1019,
+    "palm|palm": 149,
+    "conjunctiva|conjunctiva": 117
+   },
+   "confirmed_cross_participant_transform": {
+    "0": 1034,
+    "2": 148,
+    "3": 27,
+    "5": 19,
+    "6": 18,
+    "1": 18,
+    "4": 15,
+    "7": 6
+   },
+   "cross_participant_candidates_any_corr": 309402,
+   "participants_in_confirmed_cross_pairs": 221
+  },
+  "same_participant_exact_duplicate_pairs": 16,
+  "label_rows": 1479,
+  "label_unique_ids": 1479,
+  "participants_with_images": 1479,
+  "label_ids_without_images": 0,
+  "image_participants_without_label_row": 0,
+  "hb": {
+   "n": 1479,
+   "mean": 12.83762677484787,
+   "sd": 0.9034671488358158,
+   "median": 13.0,
+   "q1": 13.0,
+   "q3": 13.0,
+   "iqr": 0.0,
+   "min": 6.0,
+   "max": 18.7
+  },
+  "hb_granularity": {
+   "n_one_decimal": 1477,
+   "n_two_decimal": 2,
+   "tenths_digit_counts": {
+    "0": 1223,
+    "1": 13,
+    "2": 27,
+    "3": 23,
+    "4": 22,
+    "5": 90,
+    "6": 25,
+    "7": 13,
+    "8": 22,
+    "9": 19
+   },
+   "frac_on_whole": 0.8280297901150981,
+   "frac_on_half": 0.06093432633716994,
+   "chi2_uniform_tenths": 8728.680433310765,
+   "p_uniform_tenths": 0.0,
+   "n_distinct_values": 70
+  },
+  "hb_frac_whole_number": 0.8275862068965517,
+  "hb_missing": 0,
+  "prevalence": {
+   "hb_lt_12.0": {
+    "n_anaemic": 166,
+    "n": 1479,
+    "prev": 0.11223799864773495
+   },
+   "hb_lt_12.5": {
+    "n_anaemic": 219,
+    "n": 1479,
+    "prev": 0.14807302231237324
+   },
+   "hb_lt_13.0": {
+    "n_anaemic": 286,
+    "n": 1479,
+    "prev": 0.1933739012846518
+   }
+  },
+  "near_cutoff": {
+   "12.0": {
+    "below": 36,
+    "above": 106,
+    "total": 142,
+    "frac": 0.09601081812035159
+   },
+   "12.5": {
+    "below": 53,
+    "above": 1117,
+    "total": 1170,
+    "frac": 0.7910750507099391
+   },
+   "13.0": {
+    "below": 67,
+    "above": 1071,
+    "total": 1138,
+    "frac": 0.7694388100067613
+   }
+  },
+  "supplied_label_counts": {
+   "Non-Anemia": 1260,
+   "Anemia": 219
+  },
+  "supplied_vs_hb_lt_12": {
+   "False": {
+    "Anemia": 53,
+    "Non-Anemia": 1260
+   },
+   "True": {
+    "Anemia": 166,
+    "Non-Anemia": 0
+   }
+  },
+  "supplied_vs_hb_lt_12_5": {
+   "False": {
+    "Anemia": 0,
+    "Non-Anemia": 1260
+   },
+   "True": {
+    "Anemia": 219,
+    "Non-Anemia": 0
+   }
+  },
+  "supplied_anaemia_rule": {
+   "max_hb_labelled_anemia": 12.4,
+   "min_hb_labelled_non_anemia": 12.5
+  },
+  "hb_distinct_values": 70,
+  "sex_counts": "not recorded",
+  "age": "not recorded",
+  "label_auroc_of_technical_property_by_site": {
+   "conjunctiva": {
+    "width": 0.618,
+    "height": 0.583,
+    "bytes": 0.593,
+    "jpeg_quality_est": 0.5,
+    "frac_black_all": 0.568,
+    "frac_mode_colour": 0.568,
+    "laplacian_var_512": 0.599,
+    "blockiness": 0.515
+   },
+   "nail_bed": {
+    "width": 0.505,
+    "height": 0.536,
+    "bytes": 0.511,
+    "jpeg_quality_est": 0.5,
+    "frac_black_all": 0.5,
+    "frac_mode_colour": 0.526,
+    "laplacian_var_512": 0.51,
+    "blockiness": 0.615
+   },
+   "palm": {
+    "width": 0.51,
+    "height": 0.545,
+    "bytes": 0.51,
+    "jpeg_quality_est": 0.5,
+    "frac_black_all": 0.503,
+    "frac_mode_colour": 0.531,
+    "laplacian_var_512": 0.584,
+    "blockiness": 0.557
+   }
+  },
+  "issues_by_type": {
+   "missing_site": 213,
+   "label_inconsistency": 53,
+   "unreadable_file": 15,
+   "malformed_entry": 2
+  },
+  "issue_details_aggregate": [
+   {
+    "issue": "label_inconsistency",
+    "detail": "supplied 'Anemia' with Hb >= 12.0 (supplied rule is Hb < 12.5)",
+    "n": 53
+   },
+   {
+    "issue": "malformed_entry",
+    "detail": "HbValue has 2 decimals (all others 0-1)",
+    "n": "<10"
+   },
+   {
+    "issue": "missing_site",
+    "detail": "no conjunctiva photo",
+    "n": 51
+   },
+   {
+    "issue": "missing_site",
+    "detail": "no nail_bed photo",
+    "n": 117
+   },
+   {
+    "issue": "missing_site",
+    "detail": "no palm photo",
+    "n": 45
+   }
+  ],
+  "split": {
+   "eligible": 1428,
+   "excluded_no_hb_or_no_conjunctiva": 51,
+   "fold_sizes": [
+    286,
+    286,
+    286,
+    285,
+    285
+   ],
+   "fold_cases": [
+    33,
+    33,
+    33,
+    33,
+    33
+   ]
+  }
+ },
+ "combined": {
+  "rows": 1645,
+  "by_dataset": {
+   "eyes_defy": {
+    "n": 217,
+    "cases": 76,
+    "prev": 0.35023041474654376
+   },
+   "girija": {
+    "n": 1428,
+    "cases": 165,
+    "prev": 0.11554621848739496
+   }
+  },
+  "columns": [
+   "dataset",
+   "participant_id",
+   "cohort",
+   "hb_g_dl",
+   "sex",
+   "age_years",
+   "supplied_label",
+   "note",
+   "n_img_conjunctiva",
+   "has_mask_palpebral",
+   "has_mask_forniceal",
+   "has_mask_forniceal_palpebral",
+   "y_hb_lt_12",
+   "y_hb_lt_13",
+   "y_who_sex_specific",
+   "fold",
+   "n_img_nail_bed",
+   "n_img_palm",
+   "y_gold",
+   "stratum"
+  ]
+ },
+ "harmonisation_quality": {
+  "jpeg_q_median": {
+   "eyes_defy": 95.5,
+   "girija": 95.0
+  },
+  "median_size": {
+   "eyes_defy": "3984x2988",
+   "girija": "504x273"
+  }
+ },
+ "raw_unchanged": true
+}
