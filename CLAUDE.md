@@ -463,7 +463,10 @@ src/pallorshift/features/perturbations.py  Phase 4 (perturbation): controlled im
 scripts/phase4p_perturbation.py         Phase 4 (perturbation): calibrate | features | experiment | pilot | figures
 docs/prior_art_v1.md                    Phase 6 prior art search (A4): verified / unverified citations, F1-F10 verdicts
 docs/prior_art_v2_decomposition.md      Phase 7 targeted prior art (score decomposition; Claim 1b wording of record)
-src/pallorshift/evaluation/decomposition.py  Phase 8: Claim 1b formulas, MC fallback, formula gate grid
+src/pallorshift/evaluation/decomposition.py  Phase 8: Claim 1b formulas, MC fallback, formula gate grid; Phase 8.1
+                                        generalised block (spline g, D1-D3 tests, stratified MC, generalised gate)
+docs/claim1b_registration_v2.md         Phase 8.1 registration (generalised method, D1-D4, success threshold)
+scripts/phase8_1_repairs.py             Phase 8.1 repairs (censoring refit; frozen model + held-out sensitivity)
 scripts/phase8_decomposition.py         Phase 8: gate | assumptions (C1-C9 on Phase 4 data)
 docs/source_verification_v1.md          Phase 7.1 full-text source verification (Jung Thm 4.1 verdict, PH proof, three tiers)
 docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
@@ -770,6 +773,14 @@ registration depends on this section.
   Phase 8 recovers the uncensored deployed logit exactly per fold (s = a_k + b_k logit p_raw). Rows with p_raw exactly
   0/1 (Eyes-Defy 500, Girija 1,822, perturbed conditions only) are lost without a model refit (PI decision). The
   Girija clean baseline "a +0.35, b 1.24" is the clipped value; uncensored it is (0.003, 1.02), because of one row.
+- **Repaired Phase 4 numbers (Phase 8.1, A7; `results/tables/phase8_1_phase4_repaired.csv`, point estimates only):**
+  the fold refit reproduces Phase 4 to 7e-11, and uncensored logits replace the clipped ones.
+  - Girija clean (a, b) (0.351, 1.243) -> (0.003, 1.016).
+  - Girija white balance AUROC 2x/3x 0.529 / 0.513 -> 0.579 / 0.571.
+  - Eyes-Defy white balance AUROC 2x/3x 0.264 / 0.324 -> 0.187 / 0.171.
+  - Slopes in strong perturbations move toward 0 (Eyes-Defy melanin at dataset scale 0.251 -> 0.014; Girija exposure
+    at dataset scale 0.81 -> 0.54).
+  - Dataset-scale AUROCs move <= 0.01. The Eyes-Defy baseline and the blind-regime conditions are unchanged.
 - **Recommendations for Phase 10 (PI decides):** register the MC fallback for P1; register C4, C5 and C6 as
   per-perturbation preconditions; fix the score (pooled folds vs a single frozen model, because of C9) and the
   censoring repair before registration.
@@ -875,11 +886,18 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   APPLIES WITH CONDITIONS; P1 mapping erratum; persistent-homology three-tier correction; five record corrections.
 - **Phase 8 (DONE 2026-12-09): decomposition module, formula gate PASSED, C1-C9 checked on Phase 4 data
   (diagnostic).** See "Claim 1b decomposition" above. C1, C3, C4, C5 and C9 fail widely.
-- **Phase 8.1 (IN PROGRESS 2026-12-09): generalised decomposition, pre-registered** in `docs/claim1b_registration_v2.md`
-  (committed before any Phase 8.1 real-data load): spline displacement g(s), monotonicity D2, class-stratified
-  residuals, class-stratified Monte Carlo P1/P2, conditions D1-D4, and the success threshold (D1 and D2 jointly HOLD in
-  >= 60% of non-control conditions on at least one dataset -> Claim 1b PROCEEDS to Phase 10).
-- **NEXT (superseded in part by Phase 8.1): Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
+- **Phase 8.1 (DONE 2026-12-09): generalised decomposition, pre-registered** in `docs/claim1b_registration_v2.md`
+  (Commit 1 `47453ca`, before any real-data load). **Part 4 verdict NOT EVALUATED: the method FAILED its own
+  registered synthetic validation** (D1 false FAILS on curved_monotone at prevalence 0.15, both seeds: spline misfit,
+  tercile-median range 0.24 > 0.2). It was not applied to real data, and **Claim 1b does not proceed to Phase 10 on
+  this evidence.** The affine-Gaussian reproduction passed (0.0011 / 0.0056 / 0.0187), and D1/D2 detected every
+  violation case. The frozen-model design also fails D4 at baseline (apparent b 8.6 / 3.6), and its sigma2_w differs
+  from the held-out value 5.3x (Eyes-Defy, deflated) and 2.3x (Girija, inflated). Record:
+  `docs/phase_reports/phase8_1_generalised.md`.
+- **NEXT: PI decision** on a v3 registration (knots / D1 bound / cross-fitted score) or on reshaping Claim 1b.
+  Power (C8): the blind-regime effects (Eyes-Defy gamma -0.027, Girija exposure -0.020, JPEG +0.006) are all below
+  their MDE80 (0.072, 0.040, 0.049) with CIs containing 0, so they are INCONCLUSIVE on AUROC, not null.
+- **Superseded NEXT (Phase 8b pending the PI decision above): Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
   plus Spisak's partial confounder test (idea 5b).** First the PI decides the score (censoring repair; pooled vs
   single model) in light of the Phase 8 verdicts.
 - **Superseded NEXT (after Phase 7.1): Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
@@ -1265,4 +1283,18 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - Tests: `tests/test_decomposition.py` (12, incl. the acceptance criteria and both negative controls as assertions).
 - **Invalidated:** "Jung's binormal assumptions are plausible for this model's logits" (C1 and C3 fail);
   "Phase 4's Girija clean baseline is a +0.35, b 1.24" (that is the clipped score's value; one row moves it).
+
+### 2026-12-09: Phase 8.1 (generalised decomposition, pre-registered; repairs)
+
+- Commit 1 `47453ca`: registration `docs/claim1b_registration_v2.md` plus code and tests, pushed before any real-data
+  load. The repairs were moved after the commit so that they too were pre-specified (A3).
+- **Part 2 FAILED** (a hold-by-construction case flagged by D1 through spline misfit). Parts 3 and 4 not run; Part 4
+  verdict NOT EVALUATED; Claim 1b does not proceed on this evidence. The failing acceptance test is a strict xfail with
+  unchanged thresholds.
+- Repairs: censoring recovered (reproduction check made precision-aware near p = 1; declared); frozen model fitted
+  (apparent AUROC 0.978 / 0.849; fails D4; sigma2_w differs from the held-out value in opposite directions by
+  dataset).
+- **Invalidated:** "Phase 4's slopes and intercepts in strong perturbations are unbiased" (the clipping moved them);
+  "an optimistic apparent score inflates sigma2_w" (true on Girija, false on Eyes-Defy); "the registered 4-knot spline
+  with a 0.2 SD D1 bound holds under curved monotone shift at low prevalence" (false).
 

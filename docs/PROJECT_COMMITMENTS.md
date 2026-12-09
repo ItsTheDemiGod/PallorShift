@@ -221,3 +221,16 @@ resolution.
 - **B5/B7:** censored rows (selection on the score, not the outcome) are counted per condition; the direction of
   their effect on C3-C5 is unknown.
 
+### Phase 8.1 (generalised decomposition, pre-registered), 2026-12-09
+- Verified: A1 (blind-regime effects reported INCONCLUSIVE against MDE80), A2, A4, A5 (the validation failure leads),
+  A8 (no v3 method attempted), B1-B12 (no new dataset; raw and outcome untouched; B12: D1/D2 on real data reported as
+  unanswered), C1-C3.
+- **A3, declared:** repairs run after the registration commit, not first; the repair-1 reproduction check made
+  precision-aware (the stored logit(p_raw) carries float64 rounding up to 7.7e-5 near p = 1; reproduction elsewhere
+  <= 7.3e-11); the failing registered acceptance test kept as a strict xfail with unchanged thresholds; the
+  registration was written after Phase 8 had seen the Phase 4 data.
+- **A5/B12:** the registered method failed its own synthetic validation; Part 4 not evaluated; Claim 1b does not
+  proceed on this evidence.
+- **A7, declared:** Phase 4's clipped scores biased slopes and intercepts in strong perturbations and its Girija
+  baseline; AUROC verdicts unaffected.
+
