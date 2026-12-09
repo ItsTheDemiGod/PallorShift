@@ -167,3 +167,18 @@ resolution.
 - C1: Claim 1's real-image prediction FAILED for strong colour shift. A narrower form is proposed for the author's
   decision, not adopted.
 - Detail: `docs/phase_reports/phase4_perturbation.md` section 8.
+
+### Phase 6 (prior art search), 2026-12-09
+- Verified: A1, A2, A3, A5, A8, B1-B12 (no dataset touched), C1-C3 (A6 not applicable).
+- **A4: PARTIAL -> DISCHARGED** for claim-writing in the ten searched areas (`docs/prior_art_v1.md` S1). Residuals,
+  declared: two leads unretrieved (U2, U3); two verified records not yet read (V30, V46); IEEE Xplore, ACM DL, Scopus
+  and WoS not searched directly; 16 anaemia records screened on abstract only. A4 reopens for every new claim
+  (Claim 1b in Phase 7) and for U2/U3.
+- **A7, declared:** Desai et al. 2026 (cited in CLAUDE.md as a published claim) could not be verified from any primary
+  source; Liao et al. 2026 "recalibrated separately on each validation set" is unconfirmed; Garcia-Casal 2023 and the
+  HemoCue/survey figures are unverified. CLAUDE.md annotated; nothing deleted.
+- **A3/A5, declared:** five project findings are ESTABLISHED in prior work (F1, F2, F3, F7, F9); Claim 1's
+  contribution has shrunk to measurement in surface-image anaemia screening.
+- **C1:** PI decision recorded: Claim 1 unchanged and reported as tested; Claim 1b added (data-derived, registered,
+  untested; confirmatory test only on perturbation types outside the frozen Phase 4 battery).
+

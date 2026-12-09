@@ -30,6 +30,21 @@ cross-population failure is therefore not more data or a new body site, but chan
   discrimination does, and this has never been measured in this field. Almost all published work reports AUC, accuracy or
   sensitivity. Calibration is what a screening programme actually needs, because it determines triage decisions under
   scarce resources.
+  *PI decision on C1 (recorded 2026-12-09, Phase 6), verbatim:* "Claim 1 is NOT reformulated. It stands as
+  pre-registered and is reported as tested, with the prior-shift axis confirmed and the strong-chromatic-shift
+  prediction failed. A new Claim 1b is ADDED alongside it (regime boundary), to be registered as data-derived and
+  tested on perturbation types outside the frozen Phase 4 battery."
+  *Prior art (Phase 6, `docs/prior_art_v1.md`):* the general proposition is ESTABLISHED in clinical prediction
+  (Davis 2017 JAMIA; Steyerberg & Vergouwe 2014 ABCD; Van Calster 2016/2019) and was restated for medical imaging in
+  2026 (arXiv 2609.05140, 2608.22059). Claim 1's remaining novelty is the first measurement of calibration under
+  transfer in surface-image anaemia screening (0 of 26 full-text studies screened assess it), not the concept.
+- **Claim 1b: the regime boundary (REGISTERED, UNTESTED; data-derived).** Mild, approximately score-monotone shifts
+  move calibration while ranking holds; strong shifts break both, with a dose-response. **Derived from Phase 4
+  (perturbation) data (post hoc, exploratory), so any confirmatory test must use perturbation types OUTSIDE the frozen
+  Phase 4 battery.** Prior art (Phase 6): both regimes are already published (Ovadia et al. 2019; CRS-Bench 2026), so
+  Claim 1b is only worth registering as a PREDICTIVE boundary: a label-free, pre-specified quantity (candidate:
+  rank preservation of model scores under the shift, Spearman rho clean vs shifted) predicting on which side a shift
+  falls, with per-type dose-response. Registration and test = Phase 7.
 - **Claim 2: the label instrument is part of the domain.** Shift in anaemia screening decomposes into three components that
   the literature treats as one:
   - *covariate shift*: skin tone, device, lighting, operator;
@@ -63,8 +78,9 @@ camera quality, imaging angle and skin tone as the open confounds. Every reviewe
 features.
 
 The one large well-run study that does report calibration (Liao et al. 2026, *BioData Mining*, chest X-ray based anaemia
-detection in Taiwan, n=305,793) recalibrates post hoc and separately on each validation set, so it never tests whether
-calibration transfers.
+detection in Taiwan, n=305,793) recalibrates post hoc. *Phase 6 correction (A7):* the earlier wording "separately on
+each validation set, so it never tests whether calibration transfers" is NOT supported by the main text (methods are in
+an unread supplement); whether the recaliber was fitted on the external set is unconfirmed.
 
 Hong et al. (see "Related work") is an exception to "colour only": it uses grayscale texture radiomics. Whether it is
 among the review's 58 studies is not recorded here.
@@ -156,6 +172,9 @@ analysis. The project re-examines both:
 1. **Desai et al. 2026**: accuracy held across lighting, skin tones and smartphone types (details below).
 2. **Hong et al.**: Kruskal-Wallis across smartphone models, no significant difference (see "Related work").
 
+**UNVERIFIED (Phase 6, A7): no primary record of Desai et al. 2026 could be found (PubMed 0 hits; exact-title web
+search 0 hits; the nearest real item is a SEWA Rural medRxiv protocol). DO NOT CITE it, or present the claim below as
+published, until a primary record is retrieved. See `docs/prior_art_v1.md` S3, U1.** Earlier wording follows.
 Desai et al. 2026, "Smartphone-based Non-Invasive Classification of Anemia Severity using Deep Learning: A Cross-Sectional
 Study in Rural India", report that accuracy held across lighting conditions, skin tones and smartphone types, on the basis
 of discrimination metrics (overall Hb MAE 1.12 g/dL; any-anaemia sensitivity and specificity both 70%; severe-anaemia
@@ -163,6 +182,9 @@ sensitivity 90%, specificity 80%). This project tests whether that robustness al
 chromatic channel carries the fragility, using the dataset those authors released.
 
 ## Measurement background that motivates Claim 2
+
+*Phase 6 status:* the Locks et al. 2024 figures are verified (doi:10.1111/mcn.13684); Garcia-Casal et al. 2023 and the
+HemoCue/survey figures below are UNVERIFIED (`docs/prior_art_v1.md` U4, U5): do not cite until retrieved.
 
 - WHO haemoglobin cutoffs descend from a 1968 expert group working from five studies of predominantly Caucasian European
   and North American populations, slightly modified in 2001 (Garcia-Casal et al. 2023, *Ann NY Acad Sci*).
@@ -380,6 +402,7 @@ scripts/phase3_repairs.py               Phase 3 Task 2 + feature extraction (Eye
 scripts/phase3_girija_diagnostics.py    Phase 3 Tasks 4-6 (Girija diagnostics; not screening claims)
 src/pallorshift/features/perturbations.py  Phase 4 (perturbation): controlled image perturbations
 scripts/phase4p_perturbation.py         Phase 4 (perturbation): calibrate | features | experiment | pilot | figures
+docs/prior_art_v1.md                    Phase 6 prior art search (A4): verified / unverified citations, F1-F10 verdicts
 docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
 docs/analysis_plan_v2.1_amendment.md    amendment v2.1 (chromatic freeze, Italy rule, pre-specified designs)
 docs/repair_log.md                      every repair decision, its rationale, counts, reversal
@@ -727,7 +750,14 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   called the structural phase.) Phase 5c (efficiency) was planned but never run and remains PARKED; no report exists (see "Parked questions").
 - **Phase 4 (perturbation) (DONE 2026-12-09):** standing commitments, amendment v2.1, perturbation module, Claim 1
   perturbation experiment (prediction FAILED), India → Italy pilot. Record: `docs/phase_reports/phase4_perturbation.md`.
-- **NEXT (after Phase 4 (perturbation)):** (a) **author decision on Claim 1 (C1)**: keep it as stated, or adopt the
+- **Phase 6 (DONE 2026-12-09): prior art search (A4 discharged for the searched areas).** Record:
+  `docs/prior_art_v1.md`. C1 decided (Claim 1 unchanged; Claim 1b added). (Phase numbers renumbered by the PI: the
+  former "Phase 6/7/8" below are now named by content.)
+- **NEXT: Phase 7 = Claim 1b registration and test** (predictive regime boundary; out-of-battery perturbation types;
+  first retrieve the two unretrieved leads U2, U3 in `docs/prior_art_v1.md`). **Phase 8 = structural extractor and
+  Claim 3 comparison** (read Wemyss et al. 2025 EMBC "Pitfalls…" and Hong in full first; feasible contribution =
+  label-free chromatic-vs-structural feature stability under the same perturbations). Keep pursuing SEWA and NiADA.
+- **Superseded NEXT (after Phase 4 (perturbation)):** (a) **author decision on Claim 1 (C1)**: keep it as stated, or adopt the
   narrower score-monotone form, then pre-specify a test of the dose-dependent account; (b) literature search on
   corruption-based calibration testing (A4) before any perturbation claim is written; (c) the structural extractor,
   then Part 2 (chromatic vs structural response to the same perturbations, controls with padded crops); (d) keep
@@ -748,10 +778,10 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   applied to another without recalibration.
 - **Phase 5 (DONE 2026-12-05 on synthetic data; see "Shift framework" above; applied to SEWA once access is granted, starting with the R3 day-one check):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
   skin-tone band, capture context, haemoglobin instrument, age band, sex and pregnancy status.
-- **Phase 6:** label-instrument decomposition on SEWA, using the three paired haemoglobin measurements to separate
+- **SEWA label-instrument decomposition (formerly "Phase 6"):** label-instrument decomposition on SEWA, using the three paired haemoglobin measurements to separate
   measurement error from model error.
-- **Phase 7:** synthesis, figures, tables, manuscript.
-- **Phase 8 (explicitly deferred; do not design until Phases 1 to 7 are complete):** a recommended screening pipeline
+- **Synthesis (formerly "Phase 7"):** synthesis, figures, tables, manuscript.
+- **Screening pipeline (formerly "Phase 8"; explicitly deferred; do not design until the claims are tested):** a recommended screening pipeline
   derived from whatever the research actually found, framed as a usable protocol for a screening programme.
 
 ## Parked questions
@@ -1015,3 +1045,27 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - CLAUDE.md: new "Parked questions" section (Phase 5c efficiency; Girija record correspondence), cross-referenced from
   the roadmap; commitment pointers updated to A1-A8, B1-B12. No analysis run; nothing under results/, data/ or src/
   touched.
+
+### 2026-12-09: Phase 6 (prior art search; A4 discharge; Claim 1b registered)
+
+- Documentation only: no model fitted; `data/` and `results/` untouched. Record: `docs/prior_art_v1.md` (search
+  record S1, 46 verified citations + 34 further PubMed-verified anaemia records in the S2c screen, 12 UNVERIFIED /
+  DO NOT CITE, F1-F10 verdicts, novelty per claim, consequences, venues, adherence).
+- **Verdicts:** ESTABLISHED F1 (AUROC monotone invariance), F2 (ECE prevalence dependence), F3 (pooled calibration
+  hides opposite subgroup errors), F7 (strong shift breaks ranking and calibration), F9 (images encode acquisition
+  better than pathology). PARTIALLY ESTABLISHED F4 (leakage: the calibration half not found), F5, F6 (prior
+  correction established; natural cross-site imaging decomposition not found), F8 (both regimes published; boundary
+  not mapped). NOVEL AS FAR AS SEARCHED F10 (Claim 3; untested).
+- **Claim 1's contribution has shrunk:** its framing is standard clinical-prediction validation (ABCD); the novel part
+  is the measurement in surface-image anaemia screening, where 0 of 26 full-text studies screened assess probability
+  calibration (agrees with Ghahroudi et al. 2026, now verified).
+- **C1 decision recorded** (Claim 1 unchanged; Claim 1b added, registered, untested, data-derived). Roadmap: Phase 7
+  = Claim 1b; Phase 8 = structural extractor + Claim 3; the former Phases 6-8 are renamed by content.
+- **Corrections (A7):** Desai et al. 2026 UNVERIFIED (no primary record found); the Liao 2026 "separately on each
+  validation set" wording is unconfirmed; Garcia-Casal 2023 and the HemoCue/survey figures in "Measurement
+  background" are unverified (U4, U5). Locks 2024 figures and Hong et al. (Biophotonics Discovery 2025, no
+  calibration) confirmed. Islomova et al.: still under review; a v1.0.0 Zenodo record (10.5281/zenodo.24330157,
+  18 Nov 2026) exists alongside v2/v3.
+- **A4:** discharged for claim-writing in the searched areas; residuals: U2/U3 unretrieved, V30/V46 not read,
+  IEEE/ACM/Scopus/WoS not searched directly; reopened for every new claim.
+
