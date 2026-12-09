@@ -138,8 +138,10 @@ the zip; the manuscript itself is not public. Detail: `docs/phase_reports/phase3
   increasing transformation of the scores (Phase 4: bit-identical AUROC under monotone distortion while ECE rose to
   0.205). A per-site AUROC analysis like theirs cannot see an intercept or slope failure under transfer, which is what
   determines triage at a threshold. They report no calibration, so nothing they show contradicts or pre-empts Claim 1.
-- **But the stronger statement is, today, mathematical and synthetic.** This project has NO calibration result on
-  real data yet. Until the India ↔ Italy pilot (or LODO) is run, the overlap is: same public dataset, same
+- **But the stronger statement is, today, mathematical and synthetic.** (Update, Phase 4 (perturbation): the first
+  real-data results exist, and they WEAKEN it. On real images, strong colour shift broke AUROC too; the India → Italy
+  pilot recovered the prior-shift intercept but had no source discrimination.) Phase 3 wording follows: this project
+  had NO calibration result on real data yet. Until the India ↔ Italy pilot (or LODO) is run, the overlap is: same public dataset, same
   colour-feature family, same India/Italy split, and the same Italy batch problem, found by them first.
 - **Not novel here:** dataset-artefact shortcut demonstrations (theirs: site and batch; this project's Phase 3: crop
   fill) and the Italy 1-31 batch. **Novel here:** calibration under transfer, the attribution decomposition
@@ -376,6 +378,10 @@ src/pallorshift/features/structural.py  structural phase (stub)
 src/pallorshift/data/repairs.py         Phase 3: recorded, reversible repairs (see "Repairs")
 scripts/phase3_repairs.py               Phase 3 Task 2 + feature extraction (Eyes-Defy, Girija)
 scripts/phase3_girija_diagnostics.py    Phase 3 Tasks 4-6 (Girija diagnostics; not screening claims)
+src/pallorshift/features/perturbations.py  Phase 4 (perturbation): controlled image perturbations
+scripts/phase4p_perturbation.py         Phase 4 (perturbation): calibrate | features | experiment | pilot | figures
+docs/PROJECT_COMMITMENTS.md             standing commitments A1-A7, B1-B9, C1-C3 + adherence log
+docs/analysis_plan_v2.1_amendment.md    amendment v2.1 (chromatic freeze, Italy rule, pre-specified designs)
 docs/repair_log.md                      every repair decision, its rationale, counts, reversal
 docs/phase_reports/phase3_repairs_and_diagnostics.md   Phase 3 record
 src/pallorshift/models/                 Phase 2+ (stub)
@@ -410,7 +416,7 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 
 | # | Risk | Status | Mitigation |
 |---|---|---|---|
-| R7 (2026-12-09, Phase 3) | **Eyes-Defy Italy is two batches.** Italy 1-31 (white-background masks; median age 70; 21/31 WHO-anaemic) vs Italy 32-123 (transparent masks; median age 45; 2/91 anaemic). Within Italy, label ≈ batch; any batch-specific property (mask format, capture days, age) is a shortcut. Found first by Islomova et al. (post hoc). | Open | Colour is read from the PHOTO inside the repaired mask, never from cut-out pixels. `italy_batch` recorded in the repaired table. India ↔ Italy pilot reported with the batch stated, plus a sensitivity excluding Italy 1-31 (Italy then has 2 cases: not analysable as a held-out set, and said so). |
+| R7 (2026-12-09, Phase 3; reworded by amendment v2.1) | **Eyes-Defy Italy has a prevalence discontinuity** (amendment v2.1: no batch CAUSE is asserted; the discontinuity is measured; primary analyses pool Italy as distributed, with a sensitivity analysis stratified at it). Phase 3 wording, kept: **Eyes-Defy Italy is two batches.** Italy 1-31 (white-background masks; median age 70; 21/31 WHO-anaemic) vs Italy 32-123 (transparent masks; median age 45; 2/91 anaemic). Within Italy, label ≈ batch; any batch-specific property (mask format, capture days, age) is a shortcut. Found first by Islomova et al. (post hoc). | Open | Colour is read from the PHOTO inside the repaired mask, never from cut-out pixels. `italy_batch` recorded in the repaired table. India ↔ Italy pilot reported with the batch stated, plus a sensitivity excluding Italy 1-31 (Italy then has 2 cases: not analysable as a held-out set, and said so). |
 | R6 (2026-12-08, Phase 2) | **Public anaemia image datasets fail integrity audits.** Two of the three audited (CP-AnemiC, Girija) share photographs across participant IDs with conflicting labels; Girija's Hb is heaped (71% exactly 13.0) and its class is a donor cut. | Open | Every dataset gets the full Phase 2 audit (exact + dihedral near-duplicate check, cross-participant label conflicts, Hb granularity, label rule recovery) before use, per the inclusion protocol. |
 | R5 (2026-12-08, Phase 2) | **Harmonisation artefacts masquerading as chromatic fragility.** Datasets differ in framing (whole eye vs pre-cropped with 42% black fill), pixel scale (~60x), capture hardware (magnifier + LED vs unknown), EXIF (present vs stripped), mask rules. Unmasked colour statistics would measure crop fill (which differs by class in Girija), not biology. JPEG re-encoding/resampling is NOT a material driver (≤ 0.04 between-image SD). | Open | Fixed standardised preprocessing (plan v2 section 6) before features: masked tissue pixels only, common pixel scale, CIELAB + illumination-invariant ratios; sensitivity analyses (i)-(vi). Every cross-dataset Claim 3 result reported with them. **Phase 3 evidence:** on Girija, fill-only features (no tissue pixel) reach AUROC 0.654 [0.614, 0.693]; crop geometry alone 0.609. Masking is mandatory, not optional. |
 | R4 (2026-12-06, Phase 5b; updated 2026-12-08) | **Phase 2 update: at the REAL dataset sizes Claim 3 is untestable** (power at slope 0.7: 0.080 with Eyes-Defy held out, 0.268 with Girija held out, ≤ 0.014 for India/Italy; Null B size 0.002-0.016). Claim 1 is powered: slope 0.7 detected at 0.73 (Eyes-Defy, 217) and 0.99 (a 1,428 set). Original SEWA statement follows. **Claim 3 is likely to be underpowered in SEWA.** The test of record reaches 0.75-0.79 power at slope 0.7 at SEWA's largest strata (1,681-1,900) and at most 0.23 at slope 0.85. A null result is the most probable single outcome for moderate effects. | Open | Pre-registered in `docs/analysis_plan_v1.md`: power re-simulated per stratum (test only at ≥ 0.70 for slope 0.7); non-significance is reported as INCONCLUSIVE with achieved power and minimum detectable effect; the contingency contribution is the minimum detectable effect plus the required study size (about 8,100 per held-out stratum, about 24,000 per three-level axis, for slope 0.85). The label-free within-person feature-stability analysis (plan section 5.3) is the secondary, outcome-free route. |
@@ -426,6 +432,13 @@ Calibration depends on score VALUES. A shift acting monotonically on scores (lig
 score) therefore leaves AUROC exactly unchanged while degrading calibration arbitrarily. On synthetic data: AUROC change
 0.0 (bit-identical) across 3 distortion kinds x 3 strengths, while ECE rose from 0.004 to as much as 0.205 and the
 slope fell from 1.0 to as low as 0.51.
+
+**Real-image caveat (Phase 4 (perturbation), 2026-12-09; A7).** The sentence above assumed that lighting or white
+balance acts monotonically on the SCORE. On real images, with the 191 frozen chromatic features and a linear model,
+it does not: colour perturbations of between-dataset size moved AUROC by −0.10 to −0.31 on Eyes-Defy (gamma the
+exception), and the pre-registered Claim 1 prediction FAILED. The theorem still holds for score-monotone shift (prior
+shift; mild tone changes behaved that way), but Claim 1 as stated is not supported for strong chromatic shift. See
+"Phase 4 (perturbation) findings".
 
 **API.** Every metric is `f(y_true, y_pred_proba, ...)` and returns a `MetricResult(name, value, n, reason, note,
 details)`.
@@ -613,8 +626,31 @@ Repairs FLAG, never delete: repaired tables keep every row plus `excl_<repair>` 
 - Eyes-Defy: colour is read from the EXIF-oriented PHOTO box-resampled to the mask size, inside the repaired mask
   (never from the cut-out). Tests: analytic values on constant and two-colour images (bit-exact for integer-valued
   statistics; 1e-12 relative for ratio means).
-- Feature definitions are fixed but NOT yet frozen as amendment v2.1 (plan v2 section 3 requires that before any
-  outcome-linked fit on an included dataset). No model has been fitted on Eyes-Defy.
+- **FROZEN by amendment v2.1** (2026-12-09) at commit `3a8b87e` (blob `e3f14a0`; column-list SHA-256 `72f18271...`).
+  No feature may be added, removed or redefined without a further dated amendment. The first models on Eyes-Defy
+  were fitted in Phase 4 (perturbation), after the freeze was committed (`01acce1`).
+
+## Perturbations (Phase 4 (perturbation); `src/pallorshift/features/perturbations.py`)
+
+- Every perturbation is `f(img_uint8, magnitude, mask=None, seed=RANDOM_SEED) -> (img, mask, params)`; `apply(name,
+  ...)`; registry `PERTURBATIONS`; groups `COLOUR`, `ENCODING`, `CONTROLS`. Magnitude 0 returns a pixel-identical copy
+  (short-circuit). Deterministic given the seed; the input is never modified.
+- Colour operations work in linear sRGB and re-encode with rounding and clipping:
+  - `white_balance` (kelvin shift from 6504 K; Planckian locus by the Kim 2002 cubic; von Kries gains);
+  - `illuminant_change` (fraction of the xy distance D65 -> F11; Bradford adaptation, not diagonal);
+  - `exposure` (EV);
+  - `gamma` (log2 of the exponent on encoded values);
+  - `melanin` (optical density at red; channel weights from the eumelanin power law lambda^-3.46 at 610/545/465 nm;
+    an approximation, not skin optics).
+- `jpeg` (magnitude = 100 - quality, 4:2:0).
+- Controls `rotation` (degrees, sign from the seed; bilinear image, nearest mask) and `translation` (pixels, direction
+  from the seed) transform the mask identically.
+- `colour_statistics(pixels)` gives log B/R, log G/sqrt(RB) and L*, the magnitude-calibration statistics (`CAL_STAT`).
+  ITA was dropped: conjunctival L* sits near 50, where ITA is unstable (Eyes-Defy SD 72 degrees).
+- Magnitudes (amendment v2.1 section 4.3; `results/tables/phase4p_magnitude_calibration.csv`) are matched to the
+  within-Eyes-Defy SD and the Eyes-Defy -> Girija median difference of tissue-masked statistics, then 2x and 3x.
+  Unreachable targets are set to the physical bound (white balance at 25,000 K; exposure +1.25 EV).
+- Tests: `tests/test_perturbations.py` (25).
 
 ## Phase 3 findings (Girija diagnostics: about a dataset and about protocols, NOT about screening accuracy)
 
@@ -634,6 +670,38 @@ participant-cluster bootstrap (B = 1,000); chance = refit permutation null (200)
   largest step 3.7 pp. Same model, labels 12.0/12.5/13.0: AUROC 0.697/0.730/0.710; accuracy 0.861/0.829/0.782;
   sensitivity 0.086/0.174/0.232; joint intercept −1.13/−0.78/−0.69. Label choice moves accuracy by 8 points and
   sensitivity nearly 3-fold while AUROC moves ≤ 0.03 (Claim 2: the label definition is part of the domain).
+
+## Phase 4 (perturbation) findings (2026-12-09; mechanism experiments, NOT screening accuracy)
+
+Record: `docs/phase_reports/phase4_perturbation.md`.
+- **Design:** the model is trained and Platt-calibrated on unperturbed folds, then applied to perturbed held-out
+  images without recalibration; paired participant bootstrap (2,000). Eyes-Defy n = 217 (WHO label); Girija
+  n = 1,366 (donor cut; mechanism only).
+- **Baselines:** Eyes-Defy AUROC 0.786, a +0.02, b 1.05, ICI 0.071. Girija AUROC 0.736, a +0.35, b 1.24, ICI 0.050.
+- **The pre-registered Claim 1 prediction FAILED on both datasets for every colour perturbation.**
+  - Eyes-Defy ΔAUROC at the Eyes-Defy → Girija magnitude: white balance −0.133, illuminant −0.309, exposure −0.152,
+    melanin −0.105; gamma −0.027 [−0.076, +0.024] was the exception.
+  - Beyond that scale the ranking inverted (AUROC < 0.5).
+  - Calibration also collapsed: slope → about 0; ICI up to +0.49.
+  - Image-level colour shift is NOT a score-monotone transformation for a 191-feature linear model.
+- **Exploratory (post hoc):** the Claim 1 signature (calibration moved, AUROC CI contains 0) appeared only at MILD
+  magnitudes: Eyes-Defy gamma, Girija exposure, Eyes-Defy JPEG, Girija crop truncation. This is a hypothesis for a
+  pre-specified test, not a finding.
+- **Calibration-only harm** (net benefit forgone at 0.2, ranking held fixed), Eyes-Defy: up to 338 [291, 378] net
+  true positives per 1,000 (white balance 2×); 224 [185, 259] for illuminant at dataset scale.
+- **Controls:**
+  - Eyes-Defy rotation and translation held (changes ≤ 0.05).
+  - Girija translation FAILED: the intercept moved −0.03 to −0.52 with AUROC unchanged. Tight crops lose tissue
+    (0.86 retained at 50 px); the explanation is incomplete, since rotation loses similar tissue without a detectable
+    change.
+  - Geometric controls on pre-cropped data must pad the crop.
+- **India → Italy pilot (mechanism only):**
+  - the India model has no discrimination (out-of-fold AUROC 0.505); deployed predictions span 0.67-0.75;
+  - observed intercept displacement −2.21 [−2.88, −1.54] against a predicted prior component of −2.38: remainder
+    +0.18, not detectable; the prior correction removes 72% of ICI;
+  - benefit forgone 113 / 213 per 1,000 at 0.2 / 0.3;
+  - Italy 1-31 inconclusive (n = 31); Italy 32-123 not computable (2 events);
+  - the raw Italy AUROC of 0.796 is inverted to 0.204 by a noise-fitted negative Platt slope.
 
 ## Phase roadmap
 
@@ -657,7 +725,14 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Phase 3 (DONE 2026-12-09): repairs, chromatic extractor, Girija diagnostics; competing study read.** (The phase
   prompt numbered this "Phase 3"; the structural-feature phase listed below as "Phase 3" keeps its content and is now
   called the structural phase.) Phase 5c (efficiency) was planned but never run and remains PARKED; no report exists.
-- **NEXT (after Phase 3):** (a) amendment v2.1: freeze the harmonisation pipeline and the chromatic definitions above,
+- **Phase 4 (perturbation) (DONE 2026-12-09):** standing commitments, amendment v2.1, perturbation module, Claim 1
+  perturbation experiment (prediction FAILED), India → Italy pilot. Record: `docs/phase_reports/phase4_perturbation.md`.
+- **NEXT (after Phase 4 (perturbation)):** (a) **author decision on Claim 1 (C1)**: keep it as stated, or adopt the
+  narrower score-monotone form, then pre-specify a test of the dose-dependent account; (b) literature search on
+  corruption-based calibration testing (A4) before any perturbation claim is written; (c) the structural extractor,
+  then Part 2 (chromatic vs structural response to the same perturbations, controls with padded crops); (d) keep
+  pursuing SEWA and NiADA; a credible transfer test needs a larger source or a lower-dimensional pre-specified model.
+- **Superseded NEXT (after Phase 3):** (a) amendment v2.1: freeze the harmonisation pipeline and the chromatic definitions above,
   add the R7 batch rule and the Islomova citation; (b) then the India ↔ Italy Claim 1 calibration pilot on Eyes-Defy,
   with the batch sensitivity analysis; (c) keep pursuing SEWA and NiADA; (d) the structural extractor.
 - **Superseded NEXT (2026-12-08):** (a) the author resolves the Girija record (licence page "Access denied") and may write to the depositors
@@ -891,3 +966,29 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   capture batch" (they are not: R7); "Eyes-Defy cut-out pixels can stand in for the photo" (one participant's 16-bit
   cut-outs are ~67 grey levels off).
 - New risk R7; R5 updated with the shortcut evidence. Phase 5c remains parked.
+
+### 2026-12-09: Phase 4 (perturbation) (commitments, amendment v2.1, Claim 1 perturbation experiment, transfer pilot)
+
+- Name clash: this is "Phase 4 (perturbation)", not the 2026-12-05 Phase 4 calibration framework.
+- **Task 1:** `docs/PROJECT_COMMITMENTS.md` (author-supplied text, verbatim) and an adherence log. The working protocol
+  now requires every phase report to end with an adherence section.
+- **Task 2:** `docs/analysis_plan_v2.1_amendment.md`: chromatic freeze at `3a8b87e`; Italy pooled plus a sensitivity
+  analysis at the observed discontinuity (Islomova cited); the transfer framed as mechanism only; the perturbation and
+  pilot designs pre-specified with decision rules.
+- **Commits:** TWO, by the author's approval. `01acce1` (13:15) holds the commitments, the amendment and the
+  label-blind magnitude calibration, before the first model fit (13:32). The second commit holds everything else.
+- **Task 3:** `features/perturbations.py` (8 perturbations, identity at 0, deterministic, masks transformed with the
+  geometric controls); `tests/test_perturbations.py` (25).
+  - Magnitudes are calibrated from tissue-masked Phase 3 statistics. Phase 2's whole-image ones are fill-dominated:
+    a declared deviation.
+  - Melanin is calibrated on L* because ITA is unstable on conjunctiva.
+- **Tasks 4-5:** see "Phase 4 (perturbation) findings".
+- Tables: `results/tables/phase4p_*.csv`. Figures: `results/figures/phase4p_*.svg|pdf`.
+- **Invalidated:**
+  - "Lighting and white balance act monotonically on a colour score, so AUROC is blind to them" (false for strong
+    image-level shift with this feature set);
+  - "The India → Italy pilot can test whether discrimination holds" (the source model has none at n = 95);
+  - "Geometric controls are colour-neutral" (not on tight pre-cropped data).
+- **Bugs fixed and declared:** the calibration bracket at full clipping; the Spearman 0.9 floating-point verdict bug
+  (no verdict changed); the pilot MDE first taken from a degenerate joint intercept.
+- **Open:** the Claim 1 decision (C1) and the A4 literature search.

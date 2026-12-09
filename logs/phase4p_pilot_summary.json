@@ -1,0 +1,78 @@
+{
+ "raw_score_diagnostic_ADDED": {
+  "source_raw_oof_auroc": 0.4945533769063182,
+  "target_raw_auroc": 0.7957839262187089,
+  "target_raw_auroc_italy_1_31": 0.7333333333333333,
+  "raw_auroc_for_italy_range_membership_1_31_vs_32_123": 0.7561148528890466,
+  "deployed_pred_sd_source": 0.006976228124149396,
+  "deployed_pred_sd_target": 0.010568512714769484,
+  "deployed_pred_range_target": [
+   0.6732656513142827,
+   0.752879681157248
+  ]
+ },
+ "auroc_change_target_minus_source": [
+  -0.3016697236646086,
+  -0.4740949025635727,
+  -0.1356918503018248
+ ],
+ "auroc_boot_failed": 0,
+ "waterfall": {
+  "ici_as_deployed": 0.5343165749807587,
+  "ici_after_prior_correction": 0.14733198595477814,
+  "ici_after_linear_recalibration": 0.055031081410637984,
+  "residual_null_floor": 0.07631281074348066,
+  "prior_part": 0.38698458902598054,
+  "linear_part": 0.09230090454414017
+ },
+ "flags": {
+  "prior": true,
+  "intercept_remainder": false,
+  "covariate": true,
+  "residual": false
+ },
+ "residual_null_p": 0.22,
+ "power": {
+  "slope_power_table_italy": [
+   {
+    "n": 122,
+    "prevalence": 0.1885245901639344,
+    "effect_slope": 0.6,
+    "power": 0.676
+   },
+   {
+    "n": 122,
+    "prevalence": 0.1885245901639344,
+    "effect_slope": 0.7,
+    "power": 0.384
+   },
+   {
+    "n": 122,
+    "prevalence": 0.1885245901639344,
+    "effect_slope": 0.8,
+    "power": 0.218
+   },
+   {
+    "n": 122,
+    "prevalence": 0.1885245901639344,
+    "effect_slope": 0.85,
+    "power": 0.138
+   },
+   {
+    "n": 122,
+    "prevalence": 0.1885245901639344,
+    "effect_slope": 0.9,
+    "power": 0.078
+   }
+  ],
+  "slope_power_note": "simulated at discrimination 0.8; the source model here has none, so slope power does not apply",
+  "observed_intercept_shift_se": 0.34086598290151476,
+  "intercept_shift_mde80": 0.9549701376968838,
+  "predicted_prior_component": -2.383296473377218
+ },
+ "platt_source": {
+  "a": 0.9413056552889901,
+  "b": -0.007901009237128078
+ },
+ "scope": "Mechanism demonstration under prior shift; NOT a statement about India, Italy or either population"
+}

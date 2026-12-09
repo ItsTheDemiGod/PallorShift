@@ -1,0 +1,17 @@
+dataset,perturbation,auroc_stable_all_levels,max_abs_d_auroc,spearman_ici_vs_magnitude,monotone_ici,n_levels_calibration_moved,n_levels_auroc_ci_excludes_0,calibration_moves_at_dataset_scale_and_beyond,prediction
+eyes_defy,exposure,False,0.3700069771498343,1.0,True,4,4,True,FAILED: AUROC not stable
+eyes_defy,gamma,False,0.25196232339089486,0.9,True,4,1,True,FAILED: AUROC not stable
+eyes_defy,illuminant_change,False,0.5098116169544742,1.0,True,4,4,True,FAILED: AUROC not stable
+eyes_defy,jpeg,True,0.00741322169893599,-0.5,False,3,0,,FAILED: change at q95/q75
+eyes_defy,melanin,False,0.4062881562881563,1.0,True,4,4,True,FAILED: AUROC not stable
+eyes_defy,rotation,True,0.002093144950287784,-0.8,False,0,0,,HELD (no appreciable movement)
+eyes_defy,translation,True,0.0010465724751439476,-0.9,False,0,0,,HELD (no appreciable movement)
+eyes_defy,white_balance,False,0.5224140938426654,0.9,True,4,4,True,FAILED: AUROC not stable
+girija,exposure,False,0.16713492868165913,0.6,False,4,2,True,FAILED: AUROC not stable; not monotone
+girija,gamma,False,0.06852098424603703,0.4,False,2,2,False,FAILED: AUROC not stable; calibration did not move at dataset scale; not monotone
+girija,illuminant_change,False,0.19061317892902363,0.1,False,4,4,True,FAILED: AUROC not stable; not monotone
+girija,jpeg,True,0.006409081839984565,0.0,False,0,0,,HELD (no appreciable change at q95/q75)
+girija,melanin,False,0.17808208022346284,0.6,False,2,4,False,FAILED: AUROC not stable; calibration did not move at dataset scale; not monotone
+girija,rotation,True,0.0012419123006324195,-0.3,False,0,0,,HELD (no appreciable movement)
+girija,translation,True,0.008518296829255423,-0.3,False,4,0,,FAILED: control moved at 4 of 4 levels
+girija,white_balance,False,0.22245296002671133,0.9,True,4,4,True,FAILED: AUROC not stable

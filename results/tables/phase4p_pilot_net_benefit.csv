@@ -1,0 +1,4 @@
+threshold,nb_deployed,nb_recalibrated,benefit_forgone,net_true_positives_forgone_per_1000,ci_low,ci_high,nb_treat_all,scope
+0.1,0.0983606557377049,0.10018214936247721,0.0018214936247723107,1.8214936247723106,-0.028233151183970837,0.02641165755919854,0.0983606557377049,"Mechanism demonstration under prior shift; NOT a statement about India, Italy or either population"
+0.2,-0.014344262295081983,0.09836065573770492,0.1127049180327869,112.70491803278689,0.0737704918032787,0.1475409836065574,-0.014344262295081983,"Mechanism demonstration under prior shift; NOT a statement about India, Italy or either population"
+0.3,-0.1592505854800937,0.05386416861826697,0.21311475409836067,213.11475409836066,0.16978922716627637,0.2576112412177986,-0.1592505854800937,"Mechanism demonstration under prior shift; NOT a statement about India, Italy or either population"

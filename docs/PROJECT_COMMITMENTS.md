@@ -122,3 +122,12 @@ from the findings.
 ## Adherence log
 Each phase appends: phase name, date, commitments verified, any breach and its
 resolution.
+
+### Phase 4 (perturbation), 2026-12-09
+- Verified: A1, A2, A3, A5, A7, B1-B9, C1-C3 (A6 not applicable).
+- **A4 partial, declared:** perturbation and corruption-calibration prior art (Ovadia et al. 2019; Hendrycks &
+  Dietterich 2019) named from memory, not yet searched. Resolution: a literature search before any perturbation
+  claim enters the manuscript.
+- C1: Claim 1's real-image prediction FAILED for strong colour shift. A narrower form is proposed for the author's
+  decision, not adopted.
+- Detail: `docs/phase_reports/phase4_perturbation.md` section 8.

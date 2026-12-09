@@ -352,7 +352,9 @@ def verdicts(D) -> pd.DataFrame:
         auroc_stable = bool(((g.d_auroc.abs() <= 0.02) | ((g.d_auroc_ci_low <= 0) & (g.d_auroc_ci_high >= 0))).all())
         excl = lambda lo, hi: (lo > 0) | (hi < 0)  # noqa: E731
         cal_moves_all = excl(g.d_intercept_ci_low, g.d_intercept_ci_high) | excl(g.d_slope_ci_low, g.d_slope_ci_high)
-        rho = float(spearmanr(np.arange(len(g2)), g2.ici).statistic)
+        # rounded: one adjacent swap among 5 levels gives rho = 0.9 exactly, which floating point returned as
+        # 0.8999... and failed ">= 0.9" in the first run (fixed, declared in the phase report)
+        rho = round(float(spearmanr(np.arange(len(g2)), g2.ici).statistic), 9)
         row = {"dataset": ds, "perturbation": name, "auroc_stable_all_levels": auroc_stable,
                "max_abs_d_auroc": float(g.d_auroc.abs().max()), "spearman_ici_vs_magnitude": rho,
                "monotone_ici": rho >= 0.9, "n_levels_calibration_moved": int(cal_moves_all.sum()),
@@ -461,9 +463,13 @@ def pilot(a):
     # achieved power (A1): Phase 2 simulation at these exact sizes, plus the intercept MDE from its Wald SE
     pw = pd.read_csv(TABLES / "phase2_power_claim1_eyes_defy_cohorts.csv")
     pw = pw[pw.held_out == "Italy"][["n", "prevalence", "effect_slope", "power"]]
-    se_int = (T.loc[1, "calibration_intercept_ci_high"] - T.loc[1, "calibration_intercept_ci_low"]) / 3.92
-    power = {"slope_power_table_italy": pw.to_dict("records"), "intercept_se": se_int,
-             "intercept_mde80": 2.8016 * se_int,
+    # intercept MDE from the attribution's centred observed shift (the joint intercept is meaningless when the
+    # slope is degenerate, as here)
+    se_int = float((comp.loc[1, "ci_high"] - comp.loc[1, "ci_low"]) / 3.92)
+    power = {"slope_power_table_italy": pw.to_dict("records"),
+             "slope_power_note": "simulated at discrimination 0.8; the source model here has none, so slope power "
+                                 "does not apply", "observed_intercept_shift_se": se_int,
+             "intercept_shift_mde80": 2.8016 * se_int,
              "predicted_prior_component": float(special.logit(yt.mean()) - special.logit(ys.mean()))}
     curves = []
     for n, y, p, _ in sets:
@@ -478,7 +484,19 @@ def pilot(a):
     A.assign(scope=scope).to_csv(TABLES / "phase4p_pilot_attribution.csv", index=False)
     NB.assign(scope=scope).to_csv(TABLES / "phase4p_pilot_net_benefit.csv", index=False)
     pd.concat(curves).assign(scope=scope).to_csv(TABLES / "phase4p_pilot_calibration_curves.csv", index=False)
-    summary = {"auroc_change_target_minus_source": [dau.point, dau.lower, dau.upper], "auroc_boot_failed": dau.n_failed,
+    # ADDED diagnostic (not pre-specified; declared in the phase report): raw-score discrimination, because the
+    # source Platt slope is ~0 and its sign decides the deployed ranking
+    from pallorshift.evaluation.shift import _oof
+    raw_s, _ = _oof(model, src[cols].to_numpy(float), ys, 5, SEED)
+    raw_t = mdl.predict_proba(tgt[cols].to_numpy(float))[:, 1]
+    b131 = (tgt.italy_batch == "Italy_1_31").to_numpy()
+    raw = {"source_raw_oof_auroc": m_auroc(ys, raw_s), "target_raw_auroc": m_auroc(yt, raw_t),
+           "target_raw_auroc_italy_1_31": m_auroc(yt[b131], raw_t[b131]),
+           "raw_auroc_for_italy_range_membership_1_31_vs_32_123": m_auroc(b131.astype(int), raw_t),
+           "deployed_pred_sd_source": float(np.std(ps)), "deployed_pred_sd_target": float(np.std(pt)),
+           "deployed_pred_range_target": [float(pt.min()), float(pt.max())]}
+    summary = {"raw_score_diagnostic_ADDED": raw,
+               "auroc_change_target_minus_source": [dau.point, dau.lower, dau.upper], "auroc_boot_failed": dau.n_failed,
                "waterfall": att["waterfall"], "flags": att["flags"], "residual_null_p": att["residual_null_p"],
                "power": power, "platt_source": platt.params, "scope": scope}
     (LOGS / "phase4p_pilot_summary.json").write_text(json.dumps(jsonable(summary), indent=1))
@@ -486,14 +504,177 @@ def pilot(a):
     print(T.to_string()); print(A.to_string()); print(NB.to_string()); print(json.dumps(jsonable(summary), indent=1))
 
 
+def verdicts_only(a):
+    V = verdicts(pd.read_csv(TABLES / "phase4p_dose_response.csv"))
+    V.to_csv(TABLES / "phase4p_prediction_verdicts.csv", index=False)
+    print(V.to_string())
+
+
+def retention(a):
+    """Control diagnostic (added after the Girija translation control failed): share of each image's valid tissue
+    pixels still inside the frame after the geometric control, aggregated (median, p10) per dataset and level."""
+    out = []
+    for ds in ("eyes_defy", "girija"):
+        F = pd.read_csv(PROC / f"phase4p_features_{ds}.csv", usecols=["participant", "perturbation", "level", "chr_n_pixels"])
+        base = F[F.perturbation == "none"].set_index("participant").chr_n_pixels
+        for (name, level), g in F[F.perturbation.isin(P.CONTROLS)].groupby(["perturbation", "level"]):
+            r = g.set_index("participant").chr_n_pixels / base.loc[g.participant].to_numpy()
+            out.append({"dataset": ds, "perturbation": name, "level": level, "n": len(r),
+                        "median_tissue_retained": float(r.median()), "p10_tissue_retained": float(r.quantile(0.1)),
+                        "share_images_losing_over_5pct": float((r < 0.95).mean())})
+    R_ = pd.DataFrame(out)
+    R_.to_csv(TABLES / "phase4p_control_tissue_retention.csv", index=False)
+    print(R_.to_string())
+
+
+# ------------------------------------------------------------------------------------------------ figures
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+DS_COL = {"eyes_defy": "#257de0", "girija": "#f47230"}
+DS_LABEL = {"eyes_defy": "Eyes-Defy (WHO label)", "girija": "Girija (donor cut; mechanism only)"}
+ORDER = ["white_balance", "illuminant_change", "exposure", "gamma", "melanin", "jpeg", "rotation", "translation"]
+UNIT = {"white_balance": "kelvin shift", "illuminant_change": "fraction D65 to F11", "exposure": "EV",
+        "gamma": "log2 exponent", "melanin": "optical density (red)", "jpeg": "100 - JPEG quality",
+        "rotation": "degrees", "translation": "pixels"}
+TITLE = {"white_balance": "White balance", "illuminant_change": "Illuminant", "exposure": "Exposure", "gamma": "Gamma",
+         "melanin": "Simulated melanin", "jpeg": "JPEG", "rotation": "Rotation (control)",
+         "translation": "Translation (control)"}
+
+
+def _style(ax):
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(INK2)
+    ax.tick_params(colors=INK2, labelsize=7)
+    ax.grid(axis="y", color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+
+
+def figures(a):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from pallorshift.utils.figures import save_figure
+
+    D = pd.read_csv(TABLES / "phase4p_dose_response.csv")
+    rows = [("d_auroc", "Change in AUROC"), ("d_intercept", "Change in calibration\nintercept (joint)"),
+            ("d_slope", "Change in calibration slope"), ("d_ici", "Change in ICI")]
+    fig, axes = plt.subplots(4, 8, figsize=(19, 9), sharex="col", sharey="row")
+    for j, name in enumerate(ORDER):
+        for i, (m, lab) in enumerate(rows):
+            ax = axes[i, j]
+            _style(ax)
+            ax.axhline(0, color=INK2, lw=0.8)
+            for k, (ds, g) in enumerate(D[D.perturbation.isin([name, "none"])].groupby("dataset")):
+                g = g.sort_values("magnitude")
+                x = g.magnitude.to_numpy()
+                ax.plot(x, g[m], color=DS_COL[ds], lw=2, marker="o", ms=4, label=DS_LABEL[ds], zorder=3)
+                ax.errorbar(x, g[m], yerr=[g[m] - g[f"{m}_ci_low"], g[f"{m}_ci_high"] - g[m]], fmt="none",
+                            ecolor=DS_COL[ds], elinewidth=1, capsize=0, alpha=0.7)
+            if i == 0:
+                ax.set_title(TITLE[name], fontsize=9, color=INK)
+            if i == 3:
+                ax.set_xlabel(UNIT[name], fontsize=8, color=INK2)
+            if j == 0:
+                ax.set_ylabel(lab, fontsize=8, color=INK)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 1.0))
+    fig.suptitle("Perturbing held-out images without recalibration: paired change against the unperturbed images "
+                 "(95% paired bootstrap CI)", y=1.03, fontsize=11, color=INK)
+    fig.text(0.5, -0.02, "Each column has its own magnitude unit; 0 = unperturbed. Mechanism demonstration on two "
+             "datasets, not a screening-accuracy result.", ha="center", fontsize=8, color=INK2)
+    fig.tight_layout()
+    save_figure(fig, "phase4p_dose_response", contains_imagery=False)
+    plt.close(fig)
+
+    # reliability curves at selected magnitudes (ordinal blue ramp: unperturbed light -> 3x dark)
+    Cv = pd.read_csv(TABLES / "phase4p_reliability_curves.csv")
+    lv = [("identity", "unperturbed", "#84b9f3"), ("eyes_defy_to_girija", "Eyes-Defy to Girija size", "#257de0"),
+          ("beyond_3x", "3x beyond", "#0f4a96")]
+    cols5 = ORDER[:5]
+    fig, axes = plt.subplots(2, 5, figsize=(16, 6.6), sharex=True, sharey=True)
+    for i, ds in enumerate(("eyes_defy", "girija")):
+        for j, name in enumerate(cols5):
+            ax = axes[i, j]
+            _style(ax)
+            ax.plot([0, 1], [0, 1], color=INK2, lw=0.8, ls="--")
+            for level, lab, col in lv:
+                g = Cv[(Cv.dataset == ds) & (Cv.level == level) & (Cv.perturbation == (name if level != "identity" else "none"))]
+                if len(g):
+                    ax.plot(g.pred, g.smoothed_obs, color=col, lw=2, label=lab)
+            ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+            if i == 0:
+                ax.set_title(TITLE[name], fontsize=9, color=INK)
+            if j == 0:
+                ax.set_ylabel(f"{DS_LABEL[ds]}\nobserved risk (smoothed)", fontsize=8, color=INK)
+            if i == 1:
+                ax.set_xlabel("predicted risk (deployed calibration)", fontsize=8, color=INK2)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    save_figure(fig, "phase4p_reliability_curves", contains_imagery=False)
+    plt.close(fig)
+
+    # benefit forgone at the primary threshold against magnitude
+    fig, axes = plt.subplots(1, 8, figsize=(19, 3.2), sharey=True)
+    t = 0.2
+    for j, name in enumerate(ORDER):
+        ax = axes[j]
+        _style(ax)
+        ax.axhline(0, color=INK2, lw=0.8)
+        for ds, g in D[D.perturbation.isin([name, "none"])].groupby("dataset"):
+            g = g.sort_values("magnitude")
+            v = 1000 * g[f"benefit_forgone_t{t}"]
+            ax.plot(g.magnitude, v, color=DS_COL[ds], lw=2, marker="o", ms=4, label=DS_LABEL[ds])
+            ax.errorbar(g.magnitude, v, yerr=[v - 1000 * g[f"benefit_forgone_t{t}_ci_low"].fillna(g[f"benefit_forgone_t{t}"]),
+                                              1000 * g[f"benefit_forgone_t{t}_ci_high"].fillna(g[f"benefit_forgone_t{t}"]) - v],
+                        fmt="none", ecolor=DS_COL[ds], elinewidth=1, alpha=0.7)
+        ax.set_title(TITLE[name], fontsize=9, color=INK)
+        ax.set_xlabel(UNIT[name], fontsize=8, color=INK2)
+    axes[0].set_ylabel("Net true positives forgone\nper 1000 (threshold 0.2)", fontsize=8, color=INK)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 1.12))
+    fig.tight_layout()
+    save_figure(fig, "phase4p_benefit_forgone", contains_imagery=False)
+    plt.close(fig)
+
+    # transfer pilot calibration curves
+    Pc = pd.read_csv(TABLES / "phase4p_pilot_calibration_curves.csv")
+    sets = [("India_source_out_of_fold", "India, source (out of fold)", "#257de0"),
+            ("Italy_pooled_target_PRIMARY", "Italy pooled, target (primary)", "#f47230"),
+            ("Italy_1_31_target_SENSITIVITY", "Italy 1-31, target (sensitivity)", "#00b894")]
+    fig, ax = plt.subplots(figsize=(6.2, 5.6))
+    _style(ax)
+    ax.plot([0, 1], [0, 1], color=INK2, lw=0.8, ls="--")
+    for key, lab, col in sets:
+        g = Pc[Pc.set == key]
+        bn = g[g.mean_pred.notna() & g.obs_rate.notna()]
+        # binned only: the smoothed spline is an artefact over a prediction range only ~0.08 wide
+        ax.errorbar(bn.mean_pred, bn.obs_rate, yerr=[(bn.obs_rate - bn.ci_low).clip(lower=0), (bn.ci_high - bn.obs_rate).clip(lower=0)], fmt="o", ms=6,
+                    color=col, ecolor=col, elinewidth=1, alpha=0.9, mec="white", mew=1.5, label=lab, zorder=3)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+    ax.set_xlabel("predicted risk (India-calibrated, no recalibration)", fontsize=9, color=INK2)
+    ax.set_ylabel("observed risk (decile bins, Wilson 95% CI)", fontsize=9, color=INK)
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
+    ax.set_title("India to Italy transfer: calibration (mechanism demonstration)", fontsize=10, color=INK)
+    note = ("Every deployed prediction lies in 0.67-0.75:", "the India model has no discrimination",
+            "(source out-of-fold AUROC 0.49), so the", "miscalibration is the prior shift alone.", "",
+            "Italy 1-31 (n = 31): every decile bin has fewer than 10", "participants, so none is drawn.", "Italy 32-123: not computable (2 events).")
+    ax.text(0.03, 0.62, chr(10).join(note), ha="left", va="top", fontsize=7.5, color=INK2, transform=ax.transAxes)
+    fig.tight_layout()
+    save_figure(fig, "phase4p_pilot_calibration", contains_imagery=False)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["calibrate", "features", "experiment", "pilot", "figures"])
+    ap.add_argument("step", choices=["calibrate", "features", "experiment", "pilot", "figures", "verdicts", "retention"])
     ap.add_argument("--n-jobs", type=int, default=8)
     ap.add_argument("--n-boot", type=int, default=2000)
     a = ap.parse_args()
     a.n_jobs = min(a.n_jobs, 8)
-    {"calibrate": calibrate, "features": features, "experiment": experiment, "pilot": pilot}[a.step](a)
+    {"calibrate": calibrate, "features": features, "experiment": experiment, "pilot": pilot, "figures": figures, "verdicts": verdicts_only, "retention": retention}[a.step](a)
 
 
 if __name__ == "__main__":
