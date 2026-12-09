@@ -380,7 +380,7 @@ scripts/phase3_repairs.py               Phase 3 Task 2 + feature extraction (Eye
 scripts/phase3_girija_diagnostics.py    Phase 3 Tasks 4-6 (Girija diagnostics; not screening claims)
 src/pallorshift/features/perturbations.py  Phase 4 (perturbation): controlled image perturbations
 scripts/phase4p_perturbation.py         Phase 4 (perturbation): calibrate | features | experiment | pilot | figures
-docs/PROJECT_COMMITMENTS.md             standing commitments A1-A7, B1-B9, C1-C3 + adherence log
+docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
 docs/analysis_plan_v2.1_amendment.md    amendment v2.1 (chromatic freeze, Italy rule, pre-specified designs)
 docs/repair_log.md                      every repair decision, its rationale, counts, reversal
 docs/phase_reports/phase3_repairs_and_diagnostics.md   Phase 3 record
@@ -724,7 +724,7 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   (Feature extraction, formerly "Phase 2", now follows as Phase 2b/3.)
 - **Phase 3 (DONE 2026-12-09): repairs, chromatic extractor, Girija diagnostics; competing study read.** (The phase
   prompt numbered this "Phase 3"; the structural-feature phase listed below as "Phase 3" keeps its content and is now
-  called the structural phase.) Phase 5c (efficiency) was planned but never run and remains PARKED; no report exists.
+  called the structural phase.) Phase 5c (efficiency) was planned but never run and remains PARKED; no report exists (see "Parked questions").
 - **Phase 4 (perturbation) (DONE 2026-12-09):** standing commitments, amendment v2.1, perturbation module, Claim 1
   perturbation experiment (prediction FAILED), India → Italy pilot. Record: `docs/phase_reports/phase4_perturbation.md`.
 - **NEXT (after Phase 4 (perturbation)):** (a) **author decision on Claim 1 (C1)**: keep it as stated, or adopt the
@@ -754,6 +754,19 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Phase 8 (explicitly deferred; do not design until Phases 1 to 7 are complete):** a recommended screening pipeline
   derived from whatever the research actually found, framed as a usable protocol for a screening programme.
 
+## Parked questions
+
+Side questions recorded under commitment A8: not pursued unless they come to bear directly on one of the three
+claims. Each entry names where it arose; the original mention stays where it is and points here.
+- **Phase 5c: efficiency of the Claim 3 test** (power gain from a more efficient block statistic or resampling
+  scheme). Planned 2026-12-06, never run, no report. Parked since Phase 3 (roadmap and 2026-12-08/12-09 changelog).
+- **Girija record and depositor correspondence** (licence page "Access denied"; whether to write to the depositors
+  about the Hb heap and the duplicates). Girija is excluded and used only as diagnostic evidence (B6); resolving its
+  record does not bear on a claim. From the superseded 2026-12-08 NEXT list.
+
+Not parked (they bear on the claims), recorded here only to prevent double entry: SEWA Rural and NiADA access
+(PENDING in the dataset registry) bear on Claims 1-3, but under B10 their absence never suspends the project.
+
 ## Working protocol
 
 - The project is built phase by phase in Claude Code, one phase per session.
@@ -762,7 +775,7 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - CLAUDE.md must be updated at the end of every phase with what was done, what was found, what changed, and anything that
   invalidates an earlier assumption. Phase reports go in `docs/phase_reports/`.
 - Keep a dated changelog section at the bottom of CLAUDE.md.
-- **Standing commitments (from 2026-12-09):** `docs/PROJECT_COMMITMENTS.md` (A1-A7 research conduct, B1-B9 dataset correctness, C1-C3 scope). **Every phase report must end with an adherence section** that checks each commitment and declares any breach with its resolution; the phase also appends an entry to the commitments document's adherence log. A phase that breaches a commitment without declaring it is defective.
+- **Standing commitments (from 2026-12-09):** `docs/PROJECT_COMMITMENTS.md` (A1-A8 research conduct, B1-B12 dataset correctness, C1-C3 scope; 23 items since Amendment 1, 2026-12-09). **Every phase report must end with an adherence section** that checks each commitment and declares any breach with its resolution; the phase also appends an entry to the commitments document's adherence log. A phase that breaches a commitment without declaring it is defective.
 - Random seed 42 everywhere. Record library versions for anything that affects numerical results.
 - Git: remote `origin` = `https://github.com/ItsTheDemiGod/PallorShift.git` (added Phase 0.1 at the author's request).
   Everything pushed there is effectively public and permanent: the pre-commit guard must be installed before committing.
@@ -992,3 +1005,13 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Bugs fixed and declared:** the calibration bracket at full clipping; the Spearman 0.9 floating-point verdict bug
   (no verdict changed); the pilot MDE first taken from a degenerate joint intercept.
 - **Open:** the Claim 1 decision (C1) and the A4 literature search.
+
+### 2026-12-09: Commitments Amendment 1 (documentation only)
+
+- `docs/PROJECT_COMMITMENTS.md`: added **A8** (scope is the three claims; side questions go to "Parked questions"),
+  **B10** (analysis proceeds on the data available), **B11** (dataset limitations stated adjacent to each result,
+  with direction or "unknown"), **B12** (a limitation does not substitute for a result the data cannot support), on
+  instruction of the principal investigator. Existing items unchanged; revision line added.
+- CLAUDE.md: new "Parked questions" section (Phase 5c efficiency; Girija record correspondence), cross-referenced from
+  the roadmap; commitment pointers updated to A1-A8, B1-B12. No analysis run; nothing under results/, data/ or src/
+  touched.

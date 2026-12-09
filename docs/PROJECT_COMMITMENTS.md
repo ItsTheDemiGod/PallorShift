@@ -4,6 +4,9 @@ Standing commitments for PallorShift. Every phase must verify adherence and
 report any breach in its phase report. These are not aspirations; a phase that
 violates one without declaring it is defective.
 
+Revisions: Amendment 1 — 2026-12-09 — added A8, B10, B11, B12 (scope discipline and
+data-availability policy), on instruction of the principal investigator.
+
 ## Part A — Research conduct
 
 **A1. No claim without power.**
@@ -38,6 +41,15 @@ including a recommendation that contradicts the original hypothesis.
 Where a later phase finds an earlier phase was wrong — as Phase 3 found Phase
 2's mask-misalignment flag was a fault in its own check — the correction is
 stated plainly in the report and in CLAUDE.md, with what was wrong and why.
+
+**A8. Scope is the three claims.**
+The research scope is fixed at the three claims recorded in Part C. No new
+analysis thread, metric family, dataset, or experiment is opened unless it
+bears directly on one of the three. Where an interesting side question
+appears, it is recorded in CLAUDE.md under a "Parked questions" section and
+left there. This rule does not narrow the three claims themselves: the
+chromatic-versus-structural feature comparison is Claim 3 and remains in
+scope.
 
 ## Part B — Dataset correctness policy
 
@@ -100,6 +112,30 @@ original by tens of grey levels.
 **B9. Limitations are stated and the findings still lead.**
 Every dataset limitation is declared. The paper's emphasis remains on what was
 found. A limitation is not a retraction.
+
+**B10. Analysis proceeds on the data available.**
+The project does not halt for want of a better dataset. Where a defect is
+found, it is repaired under B2 and B3 and the analysis re-run. Where repair
+does not change the result, or where no repair is possible, the analysis is
+reported on the data as it stands. Datasets that become available later may
+be added, but their absence is never a reason to suspend the project.
+
+**B11. Dataset quality is reported as a limitation adjacent to each result.**
+Every reported result carries, in the same place as the result, a statement
+of the dataset limitations that bear on it and the direction in which those
+limitations could move the number. Where the direction is unknown, that is
+stated as unknown rather than guessed. The finding leads; the limitation
+follows it. This operationalises A2 and B9 for data-quality limitations
+specifically.
+
+**B12. A limitation does not substitute for a result the data cannot support.**
+B10 permits reporting what the available data shows. It does not permit
+reporting a conclusion the data does not support and covering the shortfall
+with a limitation. Where the data cannot answer a question, the question is
+reported as unanswered, not as answered-with-limitations. Where an experiment
+returns a null or a result contrary to our prediction, that outcome is the
+result and is reported at full weight under A5; dataset quality is not
+invoked to discount it.
 
 ## Part C — Scope
 
