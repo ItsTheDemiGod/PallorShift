@@ -875,7 +875,11 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   APPLIES WITH CONDITIONS; P1 mapping erratum; persistent-homology three-tier correction; five record corrections.
 - **Phase 8 (DONE 2026-12-09): decomposition module, formula gate PASSED, C1-C9 checked on Phase 4 data
   (diagnostic).** See "Claim 1b decomposition" above. C1, C3, C4, C5 and C9 fail widely.
-- **NEXT: Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
+- **Phase 8.1 (IN PROGRESS 2026-12-09): generalised decomposition, pre-registered** in `docs/claim1b_registration_v2.md`
+  (committed before any Phase 8.1 real-data load): spline displacement g(s), monotonicity D2, class-stratified
+  residuals, class-stratified Monte Carlo P1/P2, conditions D1-D4, and the success threshold (D1 and D2 jointly HOLD in
+  >= 60% of non-control conditions on at least one dataset -> Claim 1b PROCEEDS to Phase 10).
+- **NEXT (superseded in part by Phase 8.1): Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
   plus Spisak's partial confounder test (idea 5b).** First the PI decides the score (censoring repair; pooled vs
   single model) in light of the Phase 8 verdicts.
 - **Superseded NEXT (after Phase 7.1): Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
