@@ -1,0 +1,6 @@
+site,scale,n,median,p10,share_lt_128,classification
+girija_eye,native,2845,273.0,175.0,0.053075571177504395,FEASIBLE
+girija_palm,native,2818,1061.0,822.7,0.0,FEASIBLE
+girija_nail,native,12799,127.0,89.0,0.5087897491991562,INFEASIBLE
+eyes_defy_conjunctiva,native_photo,212,1329.244611059044,1023.8170571696344,0.0,FEASIBLE
+eyes_defy_conjunctiva,mask_scale,212,356.0,274.2,0.0,FEASIBLE

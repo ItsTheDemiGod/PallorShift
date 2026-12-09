@@ -1,0 +1,15 @@
+site_pair,same_participant,byte_identical,pairs,participants
+eye+eye,False,False,4309,696
+eye+eye,False,True,112,33
+eye+eye,True,False,2,2
+eye+eye,True,True,1,1
+eye+nail,False,False,32,23
+nail+nail,False,False,25915,1009
+nail+nail,False,True,566,36
+nail+nail,True,False,388,256
+nail+nail,True,True,9,9
+nail+palm,False,False,154,47
+nail+palm,True,False,1,1
+palm+palm,False,False,12,10
+palm+palm,False,True,149,40
+palm+palm,True,True,6,6

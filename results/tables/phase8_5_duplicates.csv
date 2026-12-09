@@ -1,0 +1,12 @@
+quantity,value
+exact_groups,379
+exact_files,885
+exact_groups_cross_participant,363
+exact_groups_within_participant_only,16
+exact_groups_cross_site,0
+exact_groups_by_sites,"{""nail"": 269, ""palm"": 59, ""eye"": 51}"
+participants_in_cross_participant_groups,72
+near_dup_images_excluded_degenerate,0
+near_pairs_total,31656
+near_pairs_not_byte_identical_cross_participant,30422
+near_pairs_not_byte_identical_within_participant,391

@@ -2,18 +2,17 @@
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 8.3 addendum (Girija archive and record, Liao 2026, dataset leads): ✅ COMPLETE (2026-12-09).
-- **Last commit:** the commit "docs: phase 8.3 addendum" (hash in `git log`). Before it: `5f1bffd` "docs: phase 8.3
-  decision ledger, status board, phase checklist, record hygiene (A9)".
-- **Next action:** Phase 8.5 (see PHASE CHECKLIST): audit Girija palm and nail-bed folders; check the claimed
-  predictions and "Dataset_zip" (D-063); screen the dataset leads (D-067); complete the exclusion log.
-- **Open PI decisions:** D-012 (Claim 1b: v3 registration or negative write-up); D-053 (review of the precision-aware
-  reproduction check, Phase 8.1).
-- **Open follow-ups (not PI decisions):** D-005 (Locks simulation, not yet run); D-046 (Liao supplement unread); D-057
-  (outstanding repairs); D-063 (Girija predictions / Dataset_zip); D-067 (locate two dataset leads).
-- **Blocked items:** D-020 (Girija archive-vs-disk count: `Dataset.7z` not found anywhere under `data\raw` on
-  2026-12-09, although the PI stated it is there).
-- **Last updated:** 2026-12-09, Phase 8.3 addendum.
+- **Current phase:** 8.5 (Girija site audit, resolution gate for Claim 3, dataset leads): ✅ COMPLETE (2026-12-10).
+- **Last commit:** the commit "phase 8.5: Girija palm and nail-bed audit, resolution gate for Claim 3, dataset leads"
+  (hash in `git log`). Before it: `b2a26f0` "docs: phase 8.3 addendum"; `5f1bffd` "docs: phase 8.3 decision ledger…".
+- **Next action:** Claim 3 v2 registration (D-068 design), after the PI's site choice (D-078).
+- **Open PI decisions:** D-078 (Claim 3 sites); D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish);
+  D-053 (precision-aware reproduction check, Phase 8.1).
+- **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (outstanding
+  repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown).
+- **Blocked items:** none (D-020 resolved by D-072).
+- **Dataset candidates awaiting action:** Yakimov 2024 (licence unverified, not downloaded); ImageHB (on request).
+- **Last updated:** 2026-12-10, Phase 8.5.
 
 ## LEDGER PROTOCOL
 
@@ -57,20 +56,19 @@ section or quotes the anchor where that matters.)
 - [x] ✅ Phase 8.3 — decision ledger, status board, phase checklist, record hygiene (D-021) (`5f1bffd`)
 - [x] ✅ Phase 8.3 addendum — Girija archive search (still 🔒) and record snapshot; Liao 2026 as paper 12; dataset
   leads (D-062 to D-067) (commit "docs: phase 8.3 addendum")
-- [ ] ⏳ Phase 8.5 — audit Girija palm and nail-bed folders; archive-vs-disk counts; stated-vs-implemented label
-  definition; screen the three dataset leads (250-fingernail set, Collings 2015 Dataverse, Kaggle Bangladesh 104)
-  through the inclusion protocol; complete the exclusion log
-- [ ] ⏳ Claim 3 — structural extractor with three-tier invariance stratification; label-free stability comparison across
-  conjunctiva / palm / nail bed; within-participant repeats as noise floor
-- [ ] ⏳ Claim 2 testable halves — definition axis; Spisak partial confounder test (mlconfound); Girija label
-  discrepancy; CP-AnemiC audit write-up; Locks 2024 instrument simulation (labelled simulation)
-- [ ] ⏳ Claim 1b — v3 registration or negative write-up (PI decision D-012)
-- [ ] ⏳ Reproduction of published pipelines on Eyes-Defy (pre-stated AUROC tolerance gate; all attempts reported)
-- [ ] ⏳ ECE evidential bounds
-- [ ] ⏳ Synthesis, figures, manuscript
-- [ ] ⏳ Deliverable phase 2 — screening pipeline derived from results
-- [ ] ⏳ Outstanding repairs: fold-repeat Phase 4 dose-response; recompute bootstrap CIs, ICI, benefit-forgone on
-  censoring-repaired numbers; re-run Phase 8 C3–C5 on uncensored rows (D-057)
+- [x] ✅ Phase 8.5 — Girija palm and nail-bed audit; resolution gate for Claim 3; dataset leads (D-067); exclusion log
+  (D-074 to D-078; commit "phase 8.5: …")
+- [ ] ⏳ Claim 3 v2 registration (D-068 design; PI site choice from the Phase 8.5 gate)
+- [ ] ⏳ Claim 3 build and run — structural extractor with three-tier invariance stratification; 2×2 feature family ×
+  shift family with the crossover prediction; informativeness check on Eyes-Defy; real shifts
+- [ ] ⏳ Claim 1 finish — recompute bootstrap CIs, ICI, benefit-forgone on censoring-repaired numbers; fold-repeat
+  Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE evidential bounds
+- [ ] ⏳ Claim 2 — definition axis (incl. Girija stated-vs-implemented label); Spisak partial confounder test
+  (mlconfound); CP-AnemiC audit write-up; Locks 2024 instrument simulation (labelled simulation)
+- [ ] ⏳ Claim 1b decision — v3 registration or negative write-up (PI decision D-012)
+- [ ] ⏳ Reproductions of published pipelines on Eyes-Defy (scope not yet decided; all attempts reported)
+- [ ] ⏳ Synthesis, figures, manuscript (one paper, D-070)
+- [ ] ⏳ Screening pipeline DERIVED from the research results
 
 ## DECISION LEDGER
 
@@ -89,16 +87,16 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: Claim 1b registered in Phase 7 (D-038); untested
 - Status history: 2026-12-09 ✅ Phase 6
 
-### D-002 ✅ DONE — Claim 3 moved ahead of further Claim 1b work; agreed sequence as in the Phase Checklist
+### D-002 ⛔ SUPERSEDED — Claim 3 moved ahead of further Claim 1b work; agreed sequence as in the Phase Checklist
 - Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D1)
 - Earlier: Phases 7-13 sequence with Claim 1b (Phases 8-10) before the structural extractor (Phase 11) (D-039)
 - Now: Phase 8.5, then Claim 3, then Claim 2's testable halves, then Claim 1b (D-012), then reproduction, ECE bounds,
   synthesis, pipeline
 - Why: Claim 3 is the only clean novelty (F10) and the best-resourced experiment; Claim 1b failed its validation
-- Supersedes: D-039 (in part) · Superseded by: —
+- Supersedes: D-039 (in part) · Superseded by: D-069
 - Evidence: CLAUDE.md:1838; CLAUDE.md:1817; commit `e8fd3be`
 - Outcome: sequence adopted; Phase 8.5 is next
-- Status history: 2026-12-09 ✅ Phase 8.2
+- Status history: 2026-12-09 ✅ Phase 8.2; 2026-12-10 ⛔ Phase 8.5 (order of work replaced by D-069)
 
 ### D-003 ✅ DONE — Claim 2 split into three axes: definition (testable now), covariate (testable now), instrument (needs SEWA, or Locks 2024 simulation)
 - Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D3)
@@ -223,6 +221,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Evidence: CLAUDE.md:1854; docs/phase_reports/phase8_1_generalised.md:147
 - Outcome: pending
 - Status history: 2026-12-09 ⏳ Phase 8.2
+- PI 2026-12-10: not closed; decision deferred until after Claim 3 and the Claim 1 finish.
 
 ### D-013 ✅ DONE — "Desai et al. 2026" withdrawn
 - Decided: 2026-12-09 · By: PI · Phase: 8.2
@@ -311,16 +310,17 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: deferred to the Claim 2 phase
 - Status history: 2026-12-09 ✅ Phase 8.3
 
-### D-020 🔒 BLOCKED — Girija archive-vs-disk count verification
+### D-020 ⛔ SUPERSEDED — Girija archive-vs-disk count verification
 - Decided: 2026-12-09 · By: PI · Phase: 8.3
 - Earlier: —
 - Now: `Dataset.7z` is not on disk (Phase 8.3: no .7z or .zip under `data/raw/`; `data/raw/girija/Dataset/` holds
   Eye, Nail Beds, Palm and Patient_Info.csv). Phase 8.5 reports disk counts; the archive check stays blocked
 - Why: needs the archive, which only the PI can supply or re-download
-- Supersedes: — · Superseded by: —
+- Supersedes: — · Superseded by: D-072
 - Evidence: PI decision in planning chat, 2026-12-09; disk listing, Phase 8.3
 - Outcome: pending the PI
-- Status history: 2026-12-09 🔒 Phase 8.3; 2026-12-09 🔒 Phase 8.3 addendum (re-searched, still not found)
+- Status history: 2026-12-09 🔒 Phase 8.3; 2026-12-09 🔒 Phase 8.3 addendum (re-searched, still not found);
+  2026-12-10 ⛔ Phase 8.5 (resolved by D-072: archive not retained, verification not possible)
 - 2026-12-09 (Phase 8.3 addendum): the PI stated `Dataset.7z` is in `data\raw\girija`. Searched with
   `Get-ChildItem -Recurse -Force -Include *.7z,*.zip,*.rar` over `data\raw\girija` and all of `data\raw`: no archive.
   Also searched the whole repo (only a `.venv` test-fixture zip) and `Downloads` recursively for `Dataset*.7z|zip`:
@@ -366,16 +366,16 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: corrected in the Phase 5 report, docstrings and CLAUDE.md
 - Status history: 2026-12-06 ✅ Phase 5b
 
-### D-024 ✅ DONE — Claim 3 test of record: `d_slope_departure`, bootstrap refit with the target resampled
+### D-024 ⛔ SUPERSEDED — Claim 3 test of record: `d_slope_departure`, bootstrap refit with the target resampled
 - Decided: 2026-12-06 · By: Claude Code, declared (plan v1 committed before any SEWA data) · Phase: 5b
 - Earlier: Phase 5 `paired_calibration_difference_test` (fixed model)
 - Now: |b_chrom − 1| − |b_struct − 1|, bootstrap refit, BH q = 0.05 per axis. ICI difference dropped (no gain); joint
   Wald difference disqualified (direction-biased); squared deviation identical by construction
 - Why: size under Null B near nominal; the alternatives were no better or biased
-- Supersedes: — · Superseded by: —
+- Supersedes: — · Superseded by: D-068
 - Evidence: CLAUDE.md:1563; commit `63bbf80`; `docs/analysis_plan_v1.md`
 - Outcome: test of record; label-dependent Claim 3 underpowered at real sizes (R4)
-- Status history: 2026-12-06 ✅ Phase 5b
+- Status history: 2026-12-06 ✅ Phase 5b; 2026-12-10 ⛔ Phase 8.5 (Claim 3 test redesigned by the PI, D-068)
 
 ### D-025 ✅ DONE — Claim 1b P1 must use γ_eff = γ̂/(1+β)², not γ̂ (erratum)
 - Decided: 2026-12-09 · By: Claude Code, declared · Phase: 7.1
@@ -801,6 +801,9 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Evidence: PI decision in planning chat, 2026-12-09; D-062
 - Outcome: pending (depends partly on D-020)
 - Status history: 2026-12-09 ⏳ Phase 8.3 addendum
+- 2026-12-10 (Phase 8.5): the extracted `Dataset.7z` holds 18,481 JPEG + `Patient_Info.csv` (id, Hb, class) and nothing
+  else (re-listed; 0 names outside the naming rule), so the archive part is answered: no predictions in it. The
+  "Dataset_zip" folder was never downloaded (D-072) and stays unknown; still ⏳ for that part (docs/phase_reports/phase8_5_girija_site_audit.md §2).
 
 ### D-064 ✅ DONE — The unchecked further PDF is Liao 2026; checked
 - Decided: 2026-12-09 · By: PI (identification); Claude Code (check) · Phase: 8.3 addendum
@@ -849,7 +852,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: in force
 - Status history: 2026-12-09 ✅ Phase 8.3 addendum
 
-### D-067 ⏳ OPEN — Phase 8.5: locate the two unidentified dataset leads, or log them "not locatable"
+### D-067 ✅ DONE — Phase 8.5: locate the two unidentified dataset leads, or log them "not locatable"
 - Decided: 2026-12-09 · By: PI · Phase: 8.3 addendum
 - Earlier: registry lists both as "LEAD, UNVERIFIED"
 - Now: Phase 8.5 tries to locate by web search (a) the ~250-fingernail-image set with clinical Hb (~27% anaemic at
@@ -860,7 +863,158 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Supersedes: — · Superseded by: —
 - Evidence: PI decision in planning chat, 2026-12-09
 - Outcome: pending
-- Status history: 2026-12-09 ⏳ Phase 8.3 addendum
+- Status history: 2026-12-09 ⏳ Phase 8.3 addendum; 2026-12-10 ✅ Phase 8.5
+- 2026-12-10 (Phase 8.5): all three located. (a) = Yakimov et al. 2024 Sci Data (doi:10.1038/s41597-024-03895-9;
+  250 patients, venous CBC, Hb < 120 g/L 27.6%): CANDIDATE, licence NOT VERIFIED (figshare 403), not downloaded.
+  (b) = Kaggle nahiyan1402/anemiadataset: CSV of pixel percentages only, licence "Unknown": EXCLUDED (2, 4, 6).
+  Collings: tabular only per the paper: EXCLUDED (2). Also ImageHB PENDING (on request) and AI Hub skin EXCLUDED (1).
+  12 searches. Evidence: docs/phase_reports/phase8_5_girija_site_audit.md §9; protocol B.5
+
+### D-068 ✅ DONE — Claim 3 test REDESIGNED: 2×2 feature family × shift family, pre-registered crossover, informativeness check, real shifts
+- Decided: 2026-12-10 · By: PI (approved under C1) · Phase: 8.5 (recorded at phase start)
+- Earlier: (PI's wording) stability of chromatic vs structural features under magnitude-matched (mainly photometric)
+  perturbation, label-free only; the formal test of record on file was D-024 (`d_slope_departure`, label-dependent)
+- Now: Claim 3 wording unchanged ("chromatic and structural features differ in stability under acquisition shift").
+  Test design: (1) a 2×2, feature family (chromatic vs structural) × shift family (photometric: white balance,
+  exposure, gamma, colour temperature; vs resolution/compression: blur, downsampling, JPEG re-compression,
+  resampling); (2) a pre-registered CROSSOVER prediction: structural more stable under photometric shift, chromatic
+  more stable under resolution/compression shift; (3) an informativeness check: every stability result reported
+  beside the discriminative signal each family carries on Eyes-Defy (labelled), i.e. stability at matched
+  information, never stability alone; (4) real shifts besides synthetic ones: within-participant repeats in Girija,
+  India vs Italy in Eyes-Defy. The formal Claim 3 v2 registration is written in the NEXT phase
+- Why: Tier 1 invariance under monotone colour maps is proven (D-041), so a photometric-only test would confirm a
+  theorem; stability without informativeness is uninterpretable
+- Supersedes: D-024 · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: registration pending (next phase)
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-069 ✅ DONE — Order of work (replaces D-002)
+- Decided: 2026-12-10 · By: PI · Phase: 8.5
+- Earlier: D-002: Phase 8.5, Claim 3, Claim 2's testable halves, Claim 1b, reproduction, ECE bounds, synthesis, pipeline
+- Now: Phase 8.5 → Claim 3 v2 registration → Claim 3 build and run → Claim 1 finish (repaired CIs/ICI/benefit-forgone,
+  fold-repeat dose-response, ECE bounds) → Claim 2 (definition axis, Spisak test, Locks 2024 labelled simulation) →
+  Claim 1b decision → reproductions (scope unchanged, not yet decided) → synthesis and manuscript → screening pipeline
+  DERIVED from the research results
+- Why: PI decision
+- Supersedes: D-002 · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: PHASE CHECKLIST planned lines rewritten in this order (completed lines untouched)
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-070 ✅ DONE — ONE paper (not split into two)
+- Decided: 2026-12-10 · By: PI · Phase: 8.5
+- Earlier: — (a split was discussed in planning; no repo record)
+- Now: all three claims go into one paper
+- Why: PI decision
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: in force
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-071 ✅ DONE — Working rule: every phase produces a research result; record updates happen inside research phases
+- Decided: 2026-12-10 · By: PI · Phase: 8.5
+- Earlier: standalone record phases (8.2, 8.3, 8.3 addendum)
+- Now: no standalone record phases; ledger and record updates are done inside research phases
+- Why: PI decision
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: in force (added to the Working protocol)
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-072 ✅ DONE — D-020 resolved: Girija archive not retained; archive-vs-disk verification not possible
+- Decided: 2026-12-10 · By: PI · Phase: 8.5
+- Earlier: D-020 🔒 (archive not on disk; PI said it was in `data\raw\girija`)
+- Now: the PI downloaded `Dataset.7z` (not the "Dataset_zip" folder) and extracted it into `data\raw\girija`; the
+  archive was not retained, so the extracted folder is the record. Archive-vs-disk verification is not possible. Our
+  copy's file dates (2026-07-03 to 2026-08-20) precede the record's "Last updated 11/11/2026", so it probably predates
+  that update: unverified. The contents of the "Dataset_zip" folder are unknown
+- Why: PI statement
+- Supersedes: D-020 · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: closed. Phase 8.5 note: the Phase 2 report (`docs/phase_reports/phase2_dual_dataset_audit.md` section A)
+  recorded the archive then in Downloads: `Dataset.7z`, 1,068,173,272 B, SHA-256 `1bb13480…68d2`. 1,068,173,272 B =
+  1018.69 MiB, the size the live record lists (D-062). This size match is consistent with our archive being the file
+  listed on 2026-12-09, but cannot show its contents were unchanged by the 11/11 update. Phases 8.3 and the addendum
+  did not use this record (A7, declared in the Phase 8.5 report)
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-073 ✅ DONE — PI's IEEE DataPort survey (2026-12-10) finds only the four anaemia datasets already in the registry
+- Decided: 2026-12-10 · By: PI · Phase: 8.5
+- Earlier: registry built from the PI's 2026-12-09 screening
+- Now: an independent survey of IEEE DataPort found the same four anaemia datasets (Girija, Eyes-Defy,
+  Blood_Dataset(HH), Sabir fingertip video): corroborates the scarcity of public data. The Blood_Dataset(HH) author's
+  third DataPort entry ("bbb") reports no files uploaded (noted in the registry row). No inclusion verdict changes
+- Why: scarcity evidence for the exclusion log
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: registry row and protocol B.4 annotated
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-074 ✅ DONE — Resolution gate (pre-specified) result: palm and Eyes-Defy FEASIBLE, Girija eye FEASIBLE by the box rule (marginal by thickness), nail INFEASIBLE
+- Decided: 2026-12-10 · By: Claude Code, declared (rule written into the phase report before any image was decoded) · Phase: 8.5
+- Earlier: Claim 3 sites assumed to be conjunctiva, palm, nail bed (D-006) with no resolution check
+- Now: median tissue short side: Girija eye 273 px (p10 175; 5.3% < 128) FEASIBLE; Girija palm 1,061 (p10 823; 0%)
+  FEASIBLE; Girija nail 127 (p10 89; 50.9% < 128) INFEASIBLE; Eyes-Defy conjunctiva 1,329 native photo px (356 at
+  mask scale) FEASIBLE. Post hoc (declared): the Girija eye box is half fill; tissue thickness median 130 px would
+  read MARGINAL. Nails are also pre-compressed (JPEG q≈75)
+- Why: a structural family and a downsampling arm need ≥ 256 px (4× headroom)
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_5_girija_site_audit.md §1, §8; `results/tables/phase8_5_resolution_gate.csv`, `phase8_5_posthoc_eye_thickness.csv`
+- Outcome: recommendation to the PI (D-078); nail bed not recommended for Claim 3
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-075 ✅ DONE — Girija has NO same-tissue repeat captures at any site; the pre-specified eye shared-pixel result is an artefact (withdrawn)
+- Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.5
+- Earlier: "within-participant repeats as noise floor" (Unsourced list) and D-068 element (4) "within-participant
+  repeats in Girija"
+- Now: at most one file per eye, palm and nail folder per participant; 16 within-participant exact groups are file
+  copies, not captures. So only between-side / between-finger floors exist. Pre-specified shared-pixel test: eye L/R
+  168/1,227 hits, but the post hoc control gives 9.6% BETWEEN participants and 0/708 with fill-free patches: artefact
+  of fill edges, withdrawn. Palm L/R 2/455 (between 0/455). Nails: shared pixels 0.36% within vs 0.006% between
+  pairs, 92 of 1,352 participants: in that minority several nail files are crops of ONE photograph. For the rest,
+  separate capture vs one photograph is NOT determinable (no EXIF; non-overlapping crops share no pixels)
+- Why: decides whether Claim 3 has a same-tissue noise floor in Girija (it does not)
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_5_girija_site_audit.md §7; `results/tables/phase8_5_repeats.csv`, `phase8_5_posthoc_shared_pixel_controls.csv`
+- Outcome: input to the Claim 3 v2 registration; D-068 element (4) cannot use Girija for same-tissue repeats
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-076 ✅ DONE — Girija participant reconciliation: 1,479 in the release; 6 absent vs the abstract, all 5 class-countable ones non-anaemic
+- Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.5
+- Earlier: D-062 conflict "stated 1,485 participants vs 1,479 rows"
+- Now: 1,479 CSV rows = 1,479 image IDs (0 orphans either way); IDs 1-1,482 with gaps 422, 502, 503; eye 1,432 (1,428
+  readable), palm 1,434, nail 1,362, all three 1,320. 1,485 − 1,479 = 6 absent (3 gap IDs + 3 never in the ID range);
+  vs the abstract's class counts (166 + 1,318 = 1,484), the 166 anaemic (Hb < 12) match exactly and the 5 missing are
+  non-anaemic; 1,485 vs 1,484 is the abstract's own arithmetic. Which participants are absent: not determinable
+- Why: D-062, D-063
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_5_girija_site_audit.md §3; `results/tables/phase8_5_participant_reconciliation.csv`
+- Outcome: in force; Girija n for label-free use: 1,320 with all three sites
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-077 ✅ DONE — Girija label consistency: implemented class is exactly Hb < 12.5 at every site; stated rule is Hb < 12; 53 participants differ
+- Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.5
+- Earlier: Phase 2 / 8.3: class = Hb < 12.5 (eye audit); D-062: abstract states "WHO definition Hb < 12 g/dL"
+- Now: folder class = CSV class for 18,481/18,481 images; no participant's class differs between sites; class =
+  (Hb < 12.5) for 1,479/1,479; vs Hb < 12, 53 disagree (all "Anemia" with Hb 12.0-12.4; eye 52, palm 51, nail 42)
+- Why: Phase 8.5 step 3.4
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_5_girija_site_audit.md §4; `results/tables/phase8_5_label_consistency.csv`
+- Outcome: confirmed; a Claim 2 definition-axis item (stated vs implemented label)
+- Status history: 2026-12-10 ✅ Phase 8.5
+
+### D-078 ⏳ OPEN — PI to choose Claim 3 sites from the resolution-gate recommendation
+- Decided: — (open) · By: PI · Phase: 8.5
+- Earlier: sites conjunctiva, palm, nail bed (D-006)
+- Now: recommendation (D-074): Girija palm and Eyes-Defy conjunctiva; Girija eye marginal (box FEASIBLE, thickness
+  MARGINAL); Girija nail not recommended. Design point for the PI: the D-068 informativeness check runs on Eyes-Defy
+  (conjunctiva only), so palm features would have no labelled informativeness check on any included dataset
+- Why: the gate output is a recommendation; the choice is the PI's
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_5_girija_site_audit.md §8
+- Outcome: pending; needed before the Claim 3 v2 registration
+- Status history: 2026-12-10 ⏳ Phase 8.5
 
 ### Unsourced — PI to confirm
 
@@ -872,9 +1026,11 @@ Items that look like decisions but have no earlier source in the repository. The
   implemented class rule (Hb < 12.5 donor cut, protocol B.2) but no stated definition to compare it with.
   2026-12-09 (Phase 8.3 addendum): a stated definition now exists: the DataPort abstract says "WHO definition, Hb <
   12 g/dL" (D-062), against the implemented 12.5 cut. The item is now sourced; still awaiting PI confirmation as a task.
+  2026-12-10 (Phase 8.5): measured, D-077 (53 participants differ). Listed under Claim 2 in the checklist (D-069).
 - Claim 3 "within-participant repeats as noise floor". The repo plans within-person feature stability for SEWA's
   indoor/outdoor repeats (plan v1 section 5.3); no source names Girija's multiple nail images or any repeat as a noise
   floor.
+  2026-12-10 (Phase 8.5): Girija has no same-tissue repeats at any site (D-075); only between-side / between-finger.
 - Reproduction phase "pre-stated AUROC tolerance gate". The repo has the reproduction phase (Phase 12) but no gate.
 - "Deliverable phase 2" as a label for the screening-pipeline phase (the repo calls it "Screening pipeline").
 
@@ -975,6 +1131,8 @@ cross-population failure is therefore not more data or a new body site, but chan
   costly one at screening thresholds, while the intercept component driven by local prevalence and label definition
   dominates the harm. Note that Hong et al. excluded shape features, so geometric and morphological features remain
   entirely unexamined in this literature.
+  *2026-12-10 (D-068): the test design below is SUPERSEDED by the PI's redesign (2×2 feature family × shift family,
+  crossover prediction, informativeness check, real shifts); the v2 registration is the next phase. Kept as the record.*
   *Test of record (settled Phase 5b):* the difference in |slope − 1| between the blocks, `d_slope_departure` =
   |b_chrom − 1| − |b_struct − 1|, from `shift.block_robustness_test(..., group_col=participant, resample_target=True,
   n_boot=1000)` (both blocks refitted on participant-level resamples of the training strata, target resampled too).
@@ -1271,15 +1429,17 @@ currently exist". Cite it in the limitations section.
 | Dataset | Status | Key facts |
 |---|---|---|
 | Eyes-Defy-Anemia (IEEE DataPort, doi:10.21227/t5s2-4j73, CC BY 4.0) | **INCLUDED WITH RESTRICTIONS** (R-ED1-5) | 218 participants (217 with lab Hb), one intact 12 MP eye photo each (Samsung S6 + magnifier + own LED), 3 hand masks; India 95 / Italy 123; WHO prevalence 41.9% (India 71.6%, Italy 18.9%); ages 19-88. Local `data/raw/eyes_defy/`. **Phase 3:** all 642 masks usable after repair; Italy 1-31 is a white-background mask batch AND an anaemia-rich recruitment batch (67.7% vs 2.2% in Italy 32-123). |
-| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **SCOPED (from 2026-12-09):** EXCLUDED for label-dependent analysis (Hb heap; criterion 1), INCLUDED for label-free analysis under B6 | **Licence now VERIFIED: Creative Commons Attribution, read by the PI from the live DataPort record (2026-12-09).** Evidence: PI screenshot `docs/evidence/girija_dataport_2026-12-09.png.png` (local only; PNG is git-ignored and blocked by the guard) and record snapshot in D-062 (stated: 1,485 participants, WHO Hb < 12, "automated screening predictions"; all three conflict with the disk audit; to settle in Phase 8.5, D-063). That closes the Phase 2 criterion-4 gap ("Access denied"). The deposit holds conjunctiva, both palms and up to 10 nail-bed images per participant; **only the eye (conjunctiva) images have been audited**, and palm and nail images need the Phase 2 audit (B1) before any use. Defects (unchanged): 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class; duplicates found in all three sites); conjunctiva = pre-cropped regions, no EXIF. Local `data/raw/girija/` untracked. |
+| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **SCOPED (from 2026-12-09):** EXCLUDED for label-dependent analysis (Hb heap; criterion 1), INCLUDED for label-free analysis under B6 | **Licence now VERIFIED: Creative Commons Attribution, read by the PI from the live DataPort record (2026-12-09).** Evidence: PI screenshot `docs/evidence/girija_dataport_2026-12-09.png.png` (local only; PNG is git-ignored and blocked by the guard) and record snapshot in D-062 (stated: 1,485 participants, WHO Hb < 12, "automated screening predictions"; all three conflict with the disk audit; to settle in Phase 8.5, D-063). That closes the Phase 2 criterion-4 gap ("Access denied"). The deposit holds conjunctiva, both palms and up to 10 nail-bed images per participant. **Phase 8.5 audited palm and nail (B1 done):** palm 2,818 images / 1,434 participants, median 1145×1304, q95, no crop fill, 0 corrupt, 53 cross-participant exact-duplicate groups; nail 12,799 / 1,362, median 138×146, q≈75 (pre-compressed), no fill, 0 corrupt, 260 cross-participant groups; all three sites 1,320 participants; class = Hb < 12.5 at every site (D-077); no same-tissue repeats, some nail files are crops of one photograph (D-075); resolution gate palm FEASIBLE, eye FEASIBLE/marginal, nail INFEASIBLE (D-074). Defects (unchanged): 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class; duplicates found in all three sites); conjunctiva = pre-cropped regions, no EXIF. Local `data/raw/girija/` untracked. |
 | CP-AnemiC (Mendeley, doi:10.17632/m53vz6b7fx) | **EXCLUDED / DROPPED** (2026-12-05) | see below; still used in 2025 publications (see the CP-AnemiC section) |
 | SEWA Rural (Hugging Face, gated) | **PENDING** | requested 2026-12-05; maintainers emailed 2026-12-08. Protocol: medRxiv 10.1101/2025.04.10.25325591 |
 | NiADA (NRS Medical College, Cureus 2025) | **PENDING** (release not established) | 2,476 participants reported |
-| Blood_Dataset / Blood_Dataset(HH) (IEEE DataPort, doi:10.21227/gxve-m143, 10.21227/v2xc-4626) | **DECLINED** (2026-12-09) | Fingertip PPG video, n = 108. Wrong modality: a temporal signal sharing no feature space with the pipeline, serving none of the three claims, and smaller than Eyes-Defy. PI caution: the same author has a third entry with NO files uploaded, so confirm file presence before relying on any entry. |
+| Blood_Dataset / Blood_Dataset(HH) (IEEE DataPort, doi:10.21227/gxve-m143, 10.21227/v2xc-4626) | **DECLINED** (2026-12-09) | Fingertip PPG video, n = 108. Wrong modality: a temporal signal sharing no feature space with the pipeline, serving none of the three claims, and smaller than Eyes-Defy. PI caution: the same author has a third entry with NO files uploaded, so confirm file presence before relying on any entry. *2026-12-10 (D-073):* that third entry is titled "bbb"; its page reports no files uploaded. The PI's independent DataPort survey found no anaemia dataset beyond Girija, Eyes-Defy, this one and Sabir. |
 | Sabir et al., Fingertip Video Dataset (IEEE Access 2024) | **DECLINED** (2026-12-09) | PPG. Hb range 4.3-12.4 g/dL against a WHO cutoff of 12.0, so prevalence is above roughly 90%: not a screening population, and calibration cannot be meaningfully assessed with almost no non-anaemic range. |
-| 250-fingernail-image set with clinical Hb (~27% anaemic) | **LEAD, UNVERIFIED** | screen with the Phase 2 protocol in Phase 8.5 |
-| Harvard Dataverse, Collings 2015, CC0 | **LEAD, UNVERIFIED** | may be tabular colour measurements, not images; Phase 8.5 |
-| Kaggle, 104 conjunctiva images, three Bangladeshi hospitals | **LEAD, UNVERIFIED** | the release may be CSV only; Phase 8.5 |
+| Yakimov et al. 2024, skin and fingernails (Sci Data, doi:10.1038/s41597-024-03895-9; figshare doi:10.6084/m9.figshare.c.6760179) (= the former "250-fingernail" lead) | **CANDIDATE** (Phase 8.5; licence NOT VERIFIED, figshare 403) | 250 patients, one hand photo each (webcam in a closed LED box), venous CBC Hb; Hb < 120 g/L 69/250 = 27.6%; Moscow. Passes criteria 1, 2, 3, 5, 6 at record level. Not downloaded; needs licence + B1 audit. Protocol B.5 |
+| Collings et al. 2016 (PLoS ONE), Harvard Dataverse doi:10.7910/DVN/L4MDKC | **EXCLUDED** (Phase 8.5; criterion 2) | tabular only per the paper's data statement (Hb, erythema index, reproducibility, clinician values); Dataverse page unreadable, CC0 not verified. Protocol B.5 |
+| Kaggle nahiyan1402/anemiadataset (104 conjunctiva images, three Bangladeshi hospitals) | **EXCLUDED** (Phase 8.5; criteria 2, 4, 6) | release is one 4.4 KB CSV of RGB pixel percentages, no images; licence "Unknown"; Hb method not stated. Protocol B.5 |
+| ImageHB (Panjab University / PGIMER, bdtd.github.io/ImageHB) | **PENDING (on request)** (Phase 8.5) | 4,430 paediatric subjects, 27,259 images: conjunctiva, palm, tongue, nail bed; lab Hb; no licence, no DOI, low-reliability page. Protocol B.5 |
+| Korean Skin Condition Measurement (AI Hub) | **EXCLUDED** (criterion 1, no Hb) | same 965 subjects on DSLR, tablet, phone (facial skin); restricted access; label-free Claim 3 use only by PI decision. Protocol B.5 |
 | Asare palm/nail; Peru multimodal; PPG-only sets; Kaggle aggregations; AnaDetect | EXCLUDED at record level | reasons in the protocol, Part A.2 |
 
 Provenance of the 2026-12-09 entries: the Girija licence and site content, both declines and all three leads were
@@ -2014,6 +2174,8 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - **Decision ledger (A9, from 2026-12-09, Phase 8.3):** at the start of each phase add its decisions to the DECISION
   LEDGER (top of this file) as ⏳/🔄; at its end update their statuses, tick the PHASE CHECKLIST and update the STATUS
   BOARD, then commit. Follow the LEDGER PROTOCOL; never delete or silently edit an entry.
+- **Every phase produces a research result (D-071, 2026-12-10):** no standalone record phases; ledger and record
+  updates are done inside research phases.
 - **Session start (from 2026-12-09, Phase 8.2):** read `docs/PROJECT_STATE.md` after this file. It is the self-contained handoff, and every phase updates it.
 - **Citations:** check the local catalogue of the eleven foundational papers (and the verified lists in the prior-art docs) BEFORE any web search. A citation found in neither is not used.
 - **Standing commitments (from 2026-12-09):** `docs/PROJECT_COMMITMENTS.md` (A1-A9 research conduct, B1-B12 dataset correctness, C1-C3 scope; 24 items since Amendment 2 (A9), 2026-12-09; 23 after Amendment 1). **Every phase report must end with an adherence section** that checks each commitment and declares any breach with its resolution; the phase also appends an entry to the commitments document's adherence log. A phase that breaches a commitment without declaring it is defective.
@@ -2412,6 +2574,26 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
   SUPPORTED (D-065); used as supporting evidence for Claim 1 (D-066).
 - **Invalidated:** "the further PDF may be the SEWA protocol copy" (it is Liao); "the Girija stated label definition is
   unknown" (WHO Hb < 12, stated in the abstract).
+
+### 2026-12-10: Phase 8.5 (Girija site audit; resolution gate for Claim 3; dataset leads)
+
+- Step 0: `b2a26f0` pushed. Step 1 (ledger first): D-068 Claim 3 test redesigned (supersedes D-024); D-069 order of
+  work (supersedes D-002; checklist rewritten); D-070 one paper; D-071 every phase produces a research result
+  (working protocol); D-072 D-020 resolved (archive not retained); D-073 PI's DataPort survey; D-012 dated line.
+- Resolution gate written into `docs/phase_reports/phase8_5_girija_site_audit.md` §1 before any image was decoded. Code: `src/pallorshift/data/site_audit.py`,
+  `scripts/phase8_5_girija_site_audit.py`, declared post hoc `scripts/phase8_5_posthoc_controls.py`; tests
+  `tests/test_site_audit.py` (5). Tables `results/tables/phase8_5_*.csv`; figure `results/figures/phase8_5_resolution_gate`.
+  Raw fingerprint unchanged; all 18,481 hashes and sizes equal Phase 2's.
+- **Findings:** gate palm 1,061 px and Eyes-Defy 1,329 px FEASIBLE, Girija eye 273 FEASIBLE (thickness 130: marginal),
+  nail 127 INFEASIBLE (D-074); no same-tissue repeats anywhere, pre-specified eye shared-pixel result withdrawn as a
+  fill-edge artefact, a minority of nail files are crops of one photograph (D-075); 1,479 participants, 6 absent vs
+  the abstract, 5 of them non-anaemic (D-076); class = Hb < 12.5 at every site, 53 differ from the stated Hb < 12
+  (D-077); palm and nail carry no crop fill; crop shape carries little class signal there (palm height AUROC 0.545).
+- Leads: the 250-fingernail set is Yakimov 2024 (CANDIDATE, licence unverified); Kaggle Bangladesh and Collings
+  EXCLUDED; ImageHB PENDING; AI Hub skin EXCLUDED (protocol B.5). OPEN: D-078 (PI chooses Claim 3 sites).
+- **Invalidated:** "Girija offers within-participant repeat captures as a noise floor" (it has none); "the Girija
+  archive was never characterised" (Phase 2 recorded its size and hash; A7, report §10); "palm and nail crops carry
+  the eye's fill artefact" (they carry none).
 
 ## ARCHIVE — superseded plans (verbatim, do not act on)
 

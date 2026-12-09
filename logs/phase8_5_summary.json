@@ -1,0 +1,157 @@
+{
+ "n_files_total": 18482,
+ "extensions": {
+  ".jpg": 18481,
+  ".csv": 1
+ },
+ "n_nonconforming_names": 0,
+ "nonconforming_examples": [],
+ "phase2_crosscheck": {
+  "only_now": 0,
+  "only_phase2": 0,
+  "sha_mismatch": 0,
+  "dims_mismatch_readable": 0
+ },
+ "reconciliation": {
+  "csv_rows": 1479,
+  "csv_unique_ids": 1479,
+  "id_min": 1,
+  "id_max": 1482,
+  "id_gaps": [
+   422,
+   502,
+   503
+  ],
+  "image_ids": 1479,
+  "image_ids_not_in_csv": 0,
+  "csv_ids_without_any_image": 0,
+  "eye_any_file": 1432,
+  "palm_any_file": 1434,
+  "nail_any_file": 1362,
+  "eye_readable": 1428,
+  "palm_readable": 1434,
+  "nail_readable": 1362,
+  "eye_palm_nail": 1320,
+  "eye_palm": 1384,
+  "eye_nail": 1358,
+  "palm_nail": 1323,
+  "hb_lt_12": 166,
+  "hb_ge_12": 1313,
+  "hb_lt_12_5": 219,
+  "class_anemia": 219
+ },
+ "participants_class_differs_between_sites": 0,
+ "csv_class_eq_hb_lt_12_5": 1479,
+ "csv_class_max_hb_anemia": 12.4,
+ "csv_class_min_hb_non_anemia": 12.5,
+ "duplicates": {
+  "exact_groups": 379,
+  "exact_files": 885,
+  "exact_groups_cross_participant": 363,
+  "exact_groups_within_participant_only": 16,
+  "exact_groups_cross_site": 0,
+  "exact_groups_by_sites": {
+   "nail": 269,
+   "palm": 59,
+   "eye": 51
+  },
+  "participants_in_cross_participant_groups": 72,
+  "near_dup_images_excluded_degenerate": 0,
+  "near_pairs_total": 31656,
+  "near_pairs_not_byte_identical_cross_participant": 30422,
+  "near_pairs_not_byte_identical_within_participant": 391
+ },
+ "repeats": [
+  {
+   "site": "eye",
+   "pair_kind": "left_vs_right",
+   "pairs": 1417,
+   "participants": 1417,
+   "byte_identical": 1,
+   "near_dup_ham_le5_not_identical": 8,
+   "same_dims_rate": 0.016242937853107344,
+   "same_dims_rate_between_participants": 0.0008005203382198429,
+   "shared_pixel_tested": 1227,
+   "shared_pixel_hits": 168,
+   "shared_pixel_participants": 168,
+   "best_corr_median": 0.9837244749069214
+  },
+  {
+   "site": "nail",
+   "pair_kind": "finger_i_vs_j",
+   "pairs": 55313,
+   "participants": 1352,
+   "byte_identical": 9,
+   "near_dup_ham_le5_not_identical": 417,
+   "same_dims_rate": 0.00027122812093157816,
+   "same_dims_rate_between_participants": 0.00010009509033581902,
+   "shared_pixel_tested": 42878,
+   "shared_pixel_hits": 121,
+   "shared_pixel_participants": 92,
+   "best_corr_median": 0.900363951921463
+  },
+  {
+   "site": "palm",
+   "pair_kind": "left_vs_right",
+   "pairs": 1384,
+   "participants": 1384,
+   "byte_identical": 6,
+   "near_dup_ham_le5_not_identical": 0,
+   "same_dims_rate": 0.0,
+   "same_dims_rate_between_participants": 5.002501250625313e-05,
+   "shared_pixel_tested": 453,
+   "shared_pixel_hits": 0,
+   "shared_pixel_participants": 0,
+   "best_corr_median": 0.8314355611801147
+  }
+ ],
+ "eyes_defy_without_combined_mask": 6,
+ "gate": [
+  {
+   "site": "girija_eye",
+   "scale": "native",
+   "n": 2845,
+   "median": 273.0,
+   "p10": 175.0,
+   "share_lt_128": 0.053075571177504395,
+   "classification": "FEASIBLE"
+  },
+  {
+   "site": "girija_palm",
+   "scale": "native",
+   "n": 2818,
+   "median": 1061.0,
+   "p10": 822.7,
+   "share_lt_128": 0.0,
+   "classification": "FEASIBLE"
+  },
+  {
+   "site": "girija_nail",
+   "scale": "native",
+   "n": 12799,
+   "median": 127.0,
+   "p10": 89.0,
+   "share_lt_128": 0.5087897491991562,
+   "classification": "INFEASIBLE"
+  },
+  {
+   "site": "eyes_defy_conjunctiva",
+   "scale": "native_photo",
+   "n": 212,
+   "median": 1329.244611059044,
+   "p10": 1023.8170571696344,
+   "share_lt_128": 0.0,
+   "classification": "FEASIBLE"
+  },
+  {
+   "site": "eyes_defy_conjunctiva",
+   "scale": "mask_scale",
+   "n": 212,
+   "median": 356.0,
+   "p10": 274.2,
+   "share_lt_128": 0.0,
+   "classification": "FEASIBLE"
+  }
+ ],
+ "raw_fingerprint_unchanged": true
+}

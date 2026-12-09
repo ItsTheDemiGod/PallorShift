@@ -1,0 +1,7 @@
+site,pair_kind,pairs,n,tested_prespec,hits_prespec,hit_rate_prespec,tested_fill_free,hits_fill_free,hit_rate_fill_free
+eye,left_vs_right,within_participant,1417,1227,168,0.13691931540342298,708,0,0.0
+eye,left_vs_right,between_participants,1417,1227,118,0.09616951915240424,708,0,0.0
+palm,left_vs_right,within_participant,1384,455,2,0.004395604395604396,455,2,0.004395604395604396
+palm,left_vs_right,between_participants,1384,455,0,0.0,455,0,0.0
+nail,finger_i_vs_j (random sample),within_participant,20000,15680,57,0.003635204081632653,15678,57,0.0036356678147722926
+nail,finger_i_vs_j (random sample),between_participants,20000,15680,1,6.377551020408164e-05,15678,1,6.378364587319811e-05

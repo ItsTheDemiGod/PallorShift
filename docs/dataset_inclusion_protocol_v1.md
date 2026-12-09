@@ -214,3 +214,26 @@ Full integrity audit                                                            
         +--> INCLUDED WITH RESTRICTIONS: Eyes-Defy                                       n = 1
         +--> SCOPED (label-free only, B6): Girija                                        n = 1
 ```
+
+### B.5 Phase 8.5 screening of the leads and new candidates (added 2026-12-10; Part A unchanged)
+
+Searches (12 of a 15-search budget: 11 web, 1 PubMed; full query list in `docs/phase_reports/phase8_5_girija_site_audit.md` section 7).
+Record pages were read on 2026-12-10 where they loaded; "not verified" means the live record could not be read.
+
+| Dataset | Identifier | Contains | Part A result | Verdict |
+|---|---|---|---|---|
+| **Yakimov et al. 2024, skin and fingernails** (= the "250-fingernail" lead) | Sci Data 2024, doi:10.1038/s41597-024-03895-9 (full text read via PMC11447208); data figshare doi:10.6084/m9.figshare.c.6760179 | 250 patients (128 M / 122 F, age 18-95), ONE hand photo each (best of 2-3 kept; repeats not deposited), Logitech C615 webcam in a closed box, white LED ~7300 K, fixed exposure/WB; nail and skin bounding boxes in `metadata.csv`; Moscow (City Clinical Hospital No. 67) | 1 MET (venous CBC, ISO 15189 lab, 10-15 min after imaging); 2 MET (nail bed); 3 MET (PATIENT_ID); 4 **NOT VERIFIED** (figshare returned HTTP 403; licence not read; consent to open publication stated); 5 MET (250); 6 MET | **CANDIDATE: passes record-level screening on 1, 2, 3, 5, 6; licence unverified.** Hb < 120 g/L in 69/250 = 27.6% (sex-agnostic; matches the lead's "~27%"). Not downloaded. Needs the licence read and a full integrity audit (B1) before any use. No same-tissue repeats. Fixed capture: like Eyes-Defy, lighting shift is engineered out |
+| Collings et al. (PLoS ONE 2016;11:e0153286) | Harvard Dataverse doi:10.7910/DVN/L4MDKC | per the paper's data statement: "haemoglobin results, erythema index values, reproducibility data, and clinician consistency values" | 2 NOT MET (no images deposited, per the paper; the Dataverse page returned an empty HTTP 202, so the file list and CC0 licence are NOT VERIFIED) | **EXCLUDED** (criterion 2). Its "reproducibility data" are repeat-image erythema-index values (tabular), not images |
+| Kaggle "Eye Images Dataset (Anemia Prediction)" (= the Bangladesh lead) | kaggle.com/datasets/nahiyan1402/anemiadataset (Kaggle API metadata read) | "104 eye conjunctiva images ... from three Medical College Hospital in Bangladesh"; the release is ONE CSV of red/green/blue pixel percentages (4,445 bytes, no image files) | 1 NOT VERIFIED (Hb method not stated); 2 NOT MET (no images released); 4 NOT MET (licence "Unknown"); 6 NOT MET | **EXCLUDED** (criteria 2, 4, 6) |
+| ImageHB (Panjab University / PGIMER Chandigarh) | bdtd.github.io/ImageHB (no DOI, no paper citation on the page) | "27,259 labelled clinical images of conjunctiva, palm, tongue, and nailbed regions collected from 4,430 paediatric subjects"; lab Hb listed; masks for a subset | 1 NOT VERIFIED (analyser not stated); 3 not verifiable; 4 NOT MET as published (no licence; full data apparently on request; only a sample folder linked); 6 NOT MET (no device/lighting stated) | **PENDING (access by request)**. Page internally inconsistent (7 samples/patient vs 27,259/4,430 ≈ 6.2) and carries an unrelated heading: low-reliability source. Large and multi-site, so worth a PI request |
+| Korean Skin Condition Measurement dataset (AI Hub; used in arXiv 2512.21988) | aihub.or.kr (not read directly) | 965 Korean subjects, facial skin captured by DSLR, tablet and smartphone (13,936 images): SAME subjects on three devices | 1 NOT MET (no Hb) | **EXCLUDED from the benchmark** (criterion 1). Step 4b candidate for a label-free same-site multi-device check only, but restricted access (registration and data-use agreement) and identifiable facial images; not pursued without a PI decision (A8) |
+
+No dataset was found in which the same conjunctiva, palm or nail bed of the same person is photographed repeatedly
+across phones, lighting or distance AND released as images. SEWA (PENDING) remains the only known source of
+within-person repeat captures at a pallor site.
+
+PRISMA-style flow update (2026-12-10): identified n = 19 (17 of 2026-12-09 + ImageHB + the AI Hub skin set; the three
+leads are now identified records: Yakimov 2024, Collings 2016, Kaggle nahiyan1402). Of the three leads, one CANDIDATE
+(Yakimov, licence unverified), two EXCLUDED (Collings: 2; Kaggle: 2, 4, 6). New: ImageHB PENDING (on request); AI Hub
+skin EXCLUDED (1). The PI's independent IEEE DataPort survey (2026-12-10) found no anaemia dataset beyond the four in
+this log (Girija, Eyes-Defy, Blood_Dataset(HH), Sabir): corroborates scarcity (D-073).

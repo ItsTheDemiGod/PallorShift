@@ -1,0 +1,4 @@
+site,pair_kind,pairs,participants,byte_identical,near_dup_ham_le5_not_identical,same_dims_rate,same_dims_rate_between_participants,shared_pixel_tested,shared_pixel_hits,shared_pixel_participants,best_corr_median
+eye,left_vs_right,1417,1417,1,8,0.016242937853107344,0.0008005203382198429,1227,168,168,0.9837244749069214
+nail,finger_i_vs_j,55313,1352,9,417,0.00027122812093157816,0.00010009509033581902,42878,121,92,0.900363951921463
+palm,left_vs_right,1384,1384,6,0,0.0,5.002501250625313e-05,453,0,0,0.8314355611801147

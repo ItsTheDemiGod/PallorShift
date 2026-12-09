@@ -275,3 +275,13 @@ resolution.
   it was annotated, not duplicated. The PI screenshot is a PNG: it stays local (git-ignored, guard-blocked).
 - **A7:** none new. The PI stated `Dataset.7z` is in `data/raw/girija`; it is not on disk, so the Phase 8.3 "not on
   disk" finding was correct.
+### Phase 8.5 (Girija site audit, resolution gate, dataset leads), 2026-12-10
+- Verified: A1, A2/B11 (limitation beside each result), A4 (no new claim), A5, A6 (n/a), A8 (AI Hub skin set recorded,
+  not pursued), A9 (D-068 to D-073 at start; D-074 to D-078 at close; D-002, D-020, D-024 superseded), B1 (this phase is
+  the palm/nail audit), B2-B8, B9/B10/B12 (repeats question reported as not determinable where it is), C1-C3.
+- **A3, declared:** shared-pixel between-participant control, fill-free variant, cluster-bootstrap CIs and eye thickness
+  added post hoc; the pre-specified eye shared-pixel result is withdrawn as a fill-edge artefact; the first audit run
+  failed on hash storage and was re-run in full. D-024's content (label-dependent test) differs from the PI's
+  description of the earlier Claim 3 design; both recorded in D-068.
+- **A7, declared:** Phases 8.3 and the addendum missed that the Phase 2 report recorded the Girija archive's size and
+  SHA-256 (size = the record's listed 1018.69 MiB). Detail: `docs/phase_reports/phase8_5_girija_site_audit.md` §10.

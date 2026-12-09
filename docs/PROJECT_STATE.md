@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-09, Phase 8.3 (decision ledger and record hygiene).** Read this at the start of every session,
+**Last updated: 2026-12-10, Phase 8.5 (Girija site audit, resolution gate, dataset leads).** Read this at the start of every session,
 after `CLAUDE.md`, whose top sections (STATUS BOARD, PHASE CHECKLIST, DECISION LEDGER) are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -102,8 +102,13 @@ corrupt colour. Structural and morphological features should carry the physiolog
 
 ### Claim 3 (chromatic vs structural)
 - **Untested.** NOVEL AS FAR AS SEARCHED (F10). Hong et al. argued it from principle and never measured it.
-- Test of record: `d_slope_departure` = |b_chrom − 1| − |b_struct − 1|, bootstrap-refit (Phase 5b), BH q = 0.05 per
-  axis.
+- **Test redesigned by the PI (D-068, 2026-12-10; supersedes the Phase 5b `d_slope_departure` test of record,
+  D-024):** 2×2 feature family (chromatic vs structural) × shift family (photometric vs resolution/compression); a
+  pre-registered crossover prediction; every stability result beside each family's discriminative signal on Eyes-Defy;
+  real shifts (Girija within-participant, Eyes-Defy India vs Italy). Formal v2 registration is the next phase.
+- **Phase 8.5 gate (D-074):** Girija palm (median 1,061 px) and Eyes-Defy conjunctiva (1,329 native) FEASIBLE; Girija
+  eye FEASIBLE by box (273) but tissue thickness 130 (marginal); Girija nail INFEASIBLE (127, also pre-compressed q≈75).
+  Site choice is the PI's (D-078). Girija has NO same-tissue repeat captures (D-075).
 - Sites: conjunctiva, palm, nail bed. **Tongue dropped** (no dataset).
 - Structural features must have their invariance tier (1/2/3) pre-specified before anything is computed.
 - Power at real sizes: label-dependent Claim 3 is untestable (≤ 0.27 at slope 0.7). The label-free feature-stability
@@ -138,8 +143,9 @@ Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative co
 - **Girija, Kaur, Sekhar** (doi:10.21227/n7km-nr64): **SCOPED (since 2026-12-09).** EXCLUDED for label-dependent
   analysis; INCLUDED for label-free analysis under B6.
   - Licence verified CC BY by the PI from the live record (closes the Phase 2 gap).
-  - Deposit: conjunctiva, both palms, up to 10 nail-bed images per participant. **Only the eye images have been
-    audited.**
+  - Deposit: conjunctiva, both palms, up to 10 nail-bed images per participant. **All three sites audited (palm and
+    nail in Phase 8.5):** 1,320 participants have all three; palm/nail have no crop fill; class = Hb < 12.5 at every
+    site (53 differ from the stated Hb < 12); no same-tissue repeats; some nail files are crops of one photograph.
   - Defects:
     - 1,479 participants, not the stated 1,485;
     - 71% of Hb exactly 13.0 g/dL, with 82.8% whole numbers;
@@ -152,8 +158,9 @@ Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative co
   as a benchmark in 2025 papers (arXiv 2507.15151; iJOE doi:10.3991/ijoe.v21i07.54439). Use after the withdrawal is not
   shown.
 - **Declined:** Blood_Dataset/(HH) (PPG, n = 108); Sabir et al. 2024 (PPG; prevalence > ~90%).
-- **Leads for Phase 8.5:** a 250-fingernail set (~27% anaemic); Harvard Dataverse Collings 2015 (CC0, possibly
-  tabular); Kaggle Bangladesh 104 conjunctiva (possibly CSV only).
+- **Leads screened (Phase 8.5, protocol B.5):** the 250-fingernail set is Yakimov et al. 2024 Sci Data (250 patients,
+  venous CBC, 27.6% Hb < 120 g/L): CANDIDATE, licence unverified, not downloaded. Collings (tabular) and Kaggle
+  Bangladesh (CSV only, licence unknown) EXCLUDED. ImageHB (4,430 paediatric, 4 sites) PENDING on request.
 - **Pending:** SEWA Rural (gated HF; protocol medRxiv 10.1101/2025.04.10.25325591); NiADA (release unknown).
 - Leave-one-dataset-out cannot run yet: only one dataset passes for label-dependent analysis.
 - Scarcity corroborated in print: Ramos-Soto et al. 2025, "no additional publicly available conjunctiva-sclera datasets
@@ -208,8 +215,10 @@ against Claim 1's strong form (CLAUDE.md D-016).
 
 ## 8. Agreed sequence of remaining work
 
-The PHASE CHECKLIST in CLAUDE.md is the current version of this list (Phase 8.3); the text below is the Phase 8.2
-wording.
+The PHASE CHECKLIST in CLAUDE.md is the current version of this list. **Since 2026-12-10 (D-069) the order is:** Claim 3
+v2 registration → Claim 3 build and run → Claim 1 finish (repaired CIs/ICI/benefit-forgone, fold-repeat dose-response,
+ECE bounds) → Claim 2 → Claim 1b decision → reproductions → synthesis (one paper, D-070) → derived screening pipeline.
+The text below is the superseded Phase 8.2 wording, kept for the record.
 
 1. **Phase 8.5:** screen the three dataset leads with the Phase 2 protocol; run the full B1 audit on Girija's palm and
    nail images (label-free use only).
