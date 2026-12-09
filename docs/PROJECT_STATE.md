@@ -1,0 +1,233 @@
+# PallorShift: project state (handoff document)
+
+**Last updated: 2026-12-09, Phase 8.2 (record consolidation).** Read this at the start of every session, after
+`CLAUDE.md`. Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
+corrected.
+
+---
+
+## 1. What the project is
+
+PallorShift is a journal-paper project (author and PI: Demian Sharwin Xaxa, Karunya Institute of Technology and
+Sciences). It is a **multi-dataset transportability benchmark for image-based anaemia screening, with calibration as the
+primary endpoint.** Thesis: pallor (colour) is the wrong channel, because melanin, lighting and camera white balance
+corrupt colour. Structural and morphological features should carry the physiology more robustly.
+
+| Claim | Statement | Status in one line |
+|---|---|---|
+| **1** | Calibration transfers worse than discrimination, and the field's metrics are blind to it | Tested in part: prior-shift axis confirmed; strong-chromatic-shift prediction FAILED |
+| **1b** | A paired per-image score-displacement decomposition (Δ = α + β·s + ε) predicts in advance whether a shift is calibration-only or ranking-degrading, and predicts ΔAUROC and (a, b) | Registered, data-derived, UNTESTED; generalised method FAILED its own synthetic validation |
+| **2** | The label instrument is part of the domain (covariate, label and concept shift are distinct) | Definition axis partly shown; covariate and instrument axes not yet run |
+| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested; the project's only clean novelty; next in sequence |
+
+---
+
+## 2. Working protocol and standing commitments
+
+- One phase per Claude Code session. Sessions are cleared, so CLAUDE.md is the project's entire memory. Each phase
+  writes a report in `docs/phase_reports/`, updates CLAUDE.md (with a dated changelog) and updates this file.
+- `docs/PROJECT_COMMITMENTS.md` (23 items) governs every phase, and every phase report ends with an adherence section:
+  - **A1** no claim without power (underpowered = INCONCLUSIVE + MDE);
+  - **A2** limitation adjacent to the result;
+  - **A3** no quiet drift;
+  - **A4** prior art before a claim;
+  - **A5** negative results at full weight;
+  - **A6** pipeline derived, not assumed;
+  - **A7** own errors reported;
+  - **A8** scope = the three claims (side questions are parked);
+  - **B1-B12** dataset correctness: audit before build; repair the repairable; never impute the outcome; a dataset
+    excluded from analysis may still be evidence (B6); report each defect's cost; masking mandatory; proceed on
+    available data (B10); limitations adjacent (B11); a limitation never substitutes for an unsupported result (B12);
+  - **C1-C3** scope: claims change only by explicit agreement; any country in scope; deliverable = paper + derived
+    pipeline.
+- Hard constraints (CLAUDE.md):
+  - existing data only;
+  - patient images never leave the machine or enter a chat;
+  - tracked outputs are aggregate-only, with cells < 10 suppressed;
+  - figures only via `save_figure`;
+  - pre-commit privacy guard installed;
+  - seed 42;
+  - **(6)** Claim 1b needs paired images, so it is a stress test, never a deployment monitor;
+  - **(7)** the power ceiling, section 9.
+- Citations: check the local catalogue of the eleven foundational papers first, then the verified lists in
+  `docs/prior_art_v1.md`, `docs/prior_art_v2_decomposition.md` and `docs/source_verification_v1.md`. A paper in none of
+  them is not cited.
+
+---
+
+## 3. Status of each claim, with the statistics
+
+### Claim 1 (calibration transfers worse than discrimination)
+- **Confirmed (theory and synthetic):** AUROC is exactly invariant under strictly increasing score maps. Synthetic: AUROC
+  change 0.0 while ECE rose 0.004 → 0.205 and slope fell to 0.51.
+- **Confirmed on real data (prior-shift axis):** India → Italy pilot on Eyes-Defy. Observed intercept displacement
+  −2.21 [−2.88, −1.54] vs predicted prior component −2.38 (remainder +0.18, not detectable). The prior correction
+  removes 72% of ICI. Benefit forgone 113 / 213 per 1,000 at thresholds 0.2 / 0.3. Limitation: the India model had no
+  source discrimination (out-of-fold AUROC 0.505), so this is mechanism only.
+- **FAILED (pre-registered):** strong chromatic shift was expected to leave AUROC intact. On Eyes-Defy at
+  dataset-scale magnitude it did not: ΔAUROC white balance −0.133, illuminant −0.309, exposure −0.152, melanin −0.105
+  (gamma −0.027 [−0.076, +0.024] the exception). Beyond that scale the ranking inverted.
+- **Calibration-only harm,** Eyes-Defy: up to 338 [291, 378] net true positives per 1,000 forgone (white balance 2×).
+- PI decision: Claim 1 is NOT reformulated; it is reported as tested, and Claim 1b is added.
+- Novelty: the concept is established in clinical prediction (Davis 2017; Steyerberg & Vergouwe 2014; Van Calster).
+  The contribution is the first measurement in surface-image anaemia screening (0 of 26 full-text studies assess
+  calibration; Ghahroudi 2026 agrees).
+
+### Claim 1b (decomposition)
+- **Phase 8 formula gate PASSED** (synthetic binormal; max errors AUROC 0.0012, slope 0.0061, intercept 0.0187).
+- **Jung conditions on Phase 4 data: C1, C3, C4, C5, C9 FAIL widely.** The closed form applies to no Phase 4
+  condition. The MC fallback is admissible in 5 Eyes-Defy conditions and 0 Girija conditions.
+- **Phase 8.1 generalised method FAILED its own registered synthetic validation:** D1 false FAILS on curved_monotone
+  at prevalence 0.15, tercile-median range 0.24 vs bound 0.2. It was never applied to real data, so the Part 4 verdict
+  was NOT EVALUATED.
+- The frozen-model design fails D4 (apparent slope 8.6 / 3.6).
+- **Decision D4:** a v3 registration is legitimate, because the failure was synthetic and no real-data result was seen.
+  If v3 passes synthetic validation, runs on real data and fails, **there is no v4.**
+- **P3 cannot be tested on the current cohorts** (section 9).
+- Prior art: ADJACENT, close to TAKEN (Jung et al. 2017 Thm 4.1; Vergouwe 2010; Nieboer 2016). Ours is only the paired
+  per-image decomposition used to classify a shift in advance.
+
+### Claim 2 (label instrument is part of the domain)
+- **Definition axis: partly shown** (Girija, diagnostic only). Labels at 12.0/12.5/13.0 give AUROC 0.697/0.730/0.710
+  (moves ≤ 0.03) while sensitivity goes 0.086/0.174/0.232 and accuracy moves 8 points. Prevalence jumps +69.7 pp
+  between Hb < 13.0 and < 13.1 (the heap).
+- **Covariate axis: testable now,** with Spisak's partial confounder test (`mlconfound`, method of record). Not run.
+- **Instrument axis:** needs SEWA's paired measurements, OR a simulation propagating Locks 2024's published shift
+  (200 pregnant women; capillary HemoCue 51.1% vs venous 37.5% anaemic at Hb < 11.0; 13.6 pp). **It must be labelled a
+  simulation grounded in published measurement, never our own measurement.**
+- Synthetic: label noise alone (sd 0.8, bias +0.5) costs AUROC 0.801 → 0.776, slope 0.89, intercept +0.45 (risk R2).
+
+### Claim 3 (chromatic vs structural)
+- **Untested.** NOVEL AS FAR AS SEARCHED (F10). Hong et al. argued it from principle and never measured it.
+- Test of record: `d_slope_departure` = |b_chrom − 1| − |b_struct − 1|, bootstrap-refit (Phase 5b), BH q = 0.05 per
+  axis.
+- Sites: conjunctiva, palm, nail bed. **Tongue dropped** (no dataset).
+- Structural features must have their invariance tier (1/2/3) pre-specified before anything is computed.
+- Power at real sizes: label-dependent Claim 3 is untestable (≤ 0.27 at slope 0.7). The label-free feature-stability
+  route (including Girija under B6) is the realistic one.
+
+---
+
+## 4. Novelty verdicts F1-F10 (Phase 6, `docs/prior_art_v1.md` S4)
+
+| # | Finding | Verdict |
+|---|---|---|
+| F1 | AUROC invariant to monotone score distortion, blind to that calibration failure | ESTABLISHED |
+| F2 | ECE falls with prevalence at fixed miscalibration | ESTABLISHED |
+| F3 | Pooled calibration hides opposite per-stratum errors | ESTABLISHED |
+| F4 | Augment-then-split inflates AUROC (+0.069) and flatters the slope (0.54 → 0.91) | PARTIALLY ESTABLISHED (calibration half novel as far as searched) |
+| F5 | Moving the cutoff moves AUROC ≤ 0.03 while sensitivity nearly triples | PARTIALLY ESTABLISHED |
+| F6 | Prior-shift intercept predicted from prevalence (−2.21 vs −2.38) | PARTIALLY ESTABLISHED |
+| F7 | Strong chromatic shift breaks ranking as well as calibration | ESTABLISHED |
+| F8 | Regime boundary (mild: calibration only; strong: both) | PARTIALLY ESTABLISHED (boundary not mapped) |
+| F9 | Model encodes acquisition batch better than pathology | ESTABLISHED |
+| F10 | Claim 3 | NOVEL AS FAR AS SEARCHED (anaemia imaging) |
+
+Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative core.
+
+---
+
+## 5. Data position
+
+- **Eyes-Defy-Anemia** (doi:10.21227/t5s2-4j73, CC BY 4.0): INCLUDED WITH RESTRICTIONS. 218 participants (217 with lab
+  Hb); India 95 / Italy 123; WHO prevalence 41.9% (India 71.6%, Italy 18.9%). **Defect R7:** Italy 1-31 is a separate
+  batch holding 21 of 23 Italian anaemic cases (67.7% vs 2.2% in Italy 32-123), so within Italy label ≈ batch.
+- **Girija, Kaur, Sekhar** (doi:10.21227/n7km-nr64): **SCOPED (since 2026-12-09).** EXCLUDED for label-dependent
+  analysis; INCLUDED for label-free analysis under B6.
+  - Licence verified CC BY by the PI from the live record (closes the Phase 2 gap).
+  - Deposit: conjunctiva, both palms, up to 10 nail-bed images per participant. **Only the eye images have been
+    audited.**
+  - Defects:
+    - 1,479 participants, not the stated 1,485;
+    - 71% of Hb exactly 13.0 g/dL, with 82.8% whole numbers;
+    - the class is a 12.5 g/dL donor-eligibility cut;
+    - 355 byte-identical photo groups across 72 participants, 25 of them with conflicting class;
+    - pre-cropped conjunctiva with 42% black fill: fill-only features reach AUROC 0.654, so masking is mandatory;
+    - no EXIF;
+    - 19 zero-byte files.
+- **CP-AnemiC:** DROPPED (withdrawn; 303 of 710 files byte-identical; prevalence 59.7% → 43.0% after dedup). Still used
+  as a benchmark in 2025 papers (arXiv 2507.15151; iJOE doi:10.3991/ijoe.v21i07.54439). Use after the withdrawal is not
+  shown.
+- **Declined:** Blood_Dataset/(HH) (PPG, n = 108); Sabir et al. 2024 (PPG; prevalence > ~90%).
+- **Leads for Phase 8.5:** a 250-fingernail set (~27% anaemic); Harvard Dataverse Collings 2015 (CC0, possibly
+  tabular); Kaggle Bangladesh 104 conjunctiva (possibly CSV only).
+- **Pending:** SEWA Rural (gated HF; protocol medRxiv 10.1101/2025.04.10.25325591); NiADA (release unknown).
+- Leave-one-dataset-out cannot run yet: only one dataset passes for label-dependent analysis.
+- Scarcity corroborated in print: Ramos-Soto et al. 2025, "no additional publicly available conjunctiva-sclera datasets
+  with clinical hemoglobin ground truth currently exist".
+- Full log: `docs/dataset_inclusion_protocol_v1.md` B.4.
+
+---
+
+## 6. Competing work and what must be cited to whom
+
+| Work | What it shows | Cite for |
+|---|---|---|
+| Islomova, Nishanova, Qodirov (under review; Zenodo 10.5281/zenodo.24330157 v1.0.0, 24528767 v2, 24628403 v3) | Pooled AUROC inflated by site; Eyes-Defy site recognised from colour at 0.998; Italy 1-31 batch, found first | the site-shortcut and batch findings; differentiate on calibration and transfer |
+| Hong et al., Biophotonics Discovery 2025 (PMC12176424) | Grayscale radiomics, AUC only; phones compared by Kruskal-Wallis (p = 0.368); shape features excluded; no colour-vs-radiomics comparison | the structural-robustness argument from principle (Claim 3 measures it) |
+| Ramos-Soto et al., Sci Rep 2025;15:44142 | ViT on Eyes-Defy, 98.47% accuracy, augment-then-split (217 → 651), no calibration | data scarcity statement (limitations); an example of the leakage design |
+| Ghahroudi et al., Health Sci Rep 2026;9:e73219 | 58 records; calibration not utilised; 46% (28/61) high RoB in the analysis domain | the field gap |
+| Liao et al., BioData Min 2026;19:74 | Chest X-ray, n = 305,793; post-hoc recalibration evaluated on testing cohorts (supplement unread) | the one anaemia imaging study that reports calibration |
+| Jung et al. 2017 Thm 4.1; Vergouwe 2010; Nieboer 2016; Spisak 2022 | AUROC under score noise; case-mix vs coefficients; partial confounder test | cited, not claimed (Claim 1b; Claim 2 method) |
+| Locks 2024; Garcia-Casal 2023; Brehm 2024 | Instrument-driven prevalence shift; WHO cutoff history; HemoCue error | Claim 2 background and the instrument simulation |
+| Eyes-Defy depositors (Dimauro et al.) | the dataset | required data citation |
+
+**Not citable:** Desai et al. 2026 (DO NOT CITE; section 7).
+
+---
+
+## 7. Open errors and corrections (Claude's own included)
+
+| # | Error / open item | Status |
+|---|---|---|
+| E1 | **Desai et al. 2026** was presented in CLAUDE.md as a published robustness claim this project re-examines. It is absent from the eleven PDFs, PubMed, exact-title search and a medRxiv-targeted web search. PI assessment: probable origin is Claude. The figures first appear locally in a secondary "literature analysis" document (8 Dec 2026). The only real Desai item is the 2025 SEWA protocol (no results). | Removed from the framing; DO NOT CITE. **Outstanding:** the PI's check of one further PDF |
+| E2 | Garcia-Casal 2023 marked UNVERIFIED in Phases 6 and 7.1 while it sat on disk as one of the eleven (web searched before local) | CORRECTED Phase 8.2 |
+| E3 | Liao 2026 "recalibrated separately on each validation set" stated without support | Downgraded in Phase 6; main text checked Phase 8.2; **supplement unread (outstanding)** |
+| E4 | Phase 4 stored censored probabilities (clip 1e-12): Girija baseline (a, b) reported as (0.35, 1.24), truly (0.003, 1.02); strong-perturbation slopes biased | CORRECTED Phase 8 / 8.1 (AUROC verdicts unaffected) |
+| E5 | Phase 5's "size 0.19" for the fixed-model block test was one source draw; the average is 0.07-0.09 | CORRECTED Phase 5b |
+| E6 | Phase 2's "30 misaligned Eyes-Defy masks" was an artefact of the check itself | CORRECTED Phase 3 |
+| E7 | Registered Claim 1b P1 used γ̂ instead of γ_eff = γ̂/(1+β)² | Erratum Phase 7.1; amended wording goes to the v3 registration |
+| E8 | "Phase 9 doubles as real-shift validation of the decomposition" | RETRACTED by the PI, Phase 7.1 |
+| E9 | Rahat 2026 snippet claimed AUROC held (it fell 0.997 → 0.665) | Never cited; corrected Phase 7.1 |
+| E10 | Kim 2019 TDA robustness was over-read as photometric | Narrowed Phase 7.1 |
+| E11 | "Lighting acts monotonically on a colour score" (Claim 1's real-image premise) | Falsified Phase 4 (perturbation) |
+| E12 | Ghahroudi: 58 records vs PROBAST tallies of 61 (source inconsistency); "46%" = 28/61 | Recorded Phase 8.2 |
+| E13 | Locks "one timepoint": venous drawn at enrolment or within 1 week | Recorded Phase 8.2 |
+| E14 | "CP-AnemiC is used after withdrawal": only 2025 use is shown; the withdrawal date is unknown | Recorded Phase 8.2; date it before claiming |
+| E15 | "WHO cutoffs slightly modified in 2001" (CLAUDE.md) | Not yet checked against Garcia-Casal |
+
+---
+
+## 8. Agreed sequence of remaining work
+
+1. **Phase 8.5:** screen the three dataset leads with the Phase 2 protocol; run the full B1 audit on Girija's palm and
+   nail images (label-free use only).
+2. **Claim 3 (Phase 11, moved up by D1):** structural extractor for conjunctiva, palm and nail bed, invariance tiers
+   pre-specified; chromatic vs structural on the same perturbations; label-free feature-stability analysis; the label
+   test of record only where the power rule allows.
+3. **Claim 2:** definition axis (complete and report); covariate axis (Spisak's test); instrument axis by the Locks
+   simulation, labelled as a simulation.
+4. **Claim 1b:** a v3 registration only if the PI chooses (knots / D1 bound / cross-fitted score). No v4. Confirmatory
+   test (Phase 10) on out-of-battery perturbations, limited by section 9.
+5. Phase 12: reproduce published pipelines on Eyes-Defy. Phase 13: ECE audit tool (scoped down), then synthesis and
+   manuscript. The screening pipeline is designed only after the claims are tested.
+6. Throughout: keep pursuing SEWA and NiADA (B10: never wait on them). Parked: Phase 5c efficiency; Girija depositor
+   correspondence.
+
+---
+
+## 9. Power ceiling (HARD CONSTRAINT)
+
+At n = 217 (Eyes-Defy) and n = 1,366 (Girija), **none of the blind-regime effects is distinguishable from zero**:
+
+| Condition | ΔAUROC | MDE80 | CI contains 0 |
+|---|---|---|---|
+| Eyes-Defy gamma | −0.027 | 0.072 | yes |
+| Girija exposure | −0.020 | 0.040 | yes |
+| Eyes-Defy JPEG | +0.006 | 0.049 | yes |
+
+"Calibration moved while AUROC held" **cannot be demonstrated on this data by any method.** P3 of Claim 1b cannot be
+tested here. **Any future phase proposing to demonstrate the blind regime on these cohorts must be refused on this
+basis.** It lifts only with a larger cohort (SEWA, NiADA, a Phase 8.5 lead) or a design whose MDE is shown in advance
+to be below the effect. Other ceilings: Claim 3's label-dependent test has power ≤ 0.27 at slope 0.7 on available
+data. India/Italy transfer is mechanism-only.

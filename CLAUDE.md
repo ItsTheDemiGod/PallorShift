@@ -132,10 +132,66 @@ performed external validation, and that calibration is essentially never evaluat
 camera quality, imaging angle and skin tone as the open confounds. Every reviewed study reduces its images to colour
 features.
 
+*Phase 8.2 check against the local PDF (`hsr2.73219`):* 58 records were included (abstract, p4). The PROBAST tallies on
+p16 add up to 61 papers (28 low, 30 high, 3 unclear overall; analysis domain 31 low / 2 unclear / 28 high). The "46%"
+on p21 is 28/61, i.e. high risk of bias IN THE ANALYSIS DOMAIN, "primarily stemmed from the absence of optimism
+adjustment". This 58-vs-61 inconsistency is in the source. The calibration statement is on p20: "calibration not being
+efficiently utilized".
+
 The one large well-run study that does report calibration (Liao et al. 2026, *BioData Mining*, chest X-ray based anaemia
 detection in Taiwan, n=305,793) recalibrates post hoc. *Phase 6 correction (A7):* the earlier wording "separately on
 each validation set, so it never tests whether calibration transfers" is NOT supported by the main text (methods are in
 an unread supplement); whether the recaliber was fitted on the external set is unconfirmed.
+*Phase 8.2:* Liao IS available locally (`s13040-026-00588-4.pdf`, BioData Min 2026;19:74,
+doi:10.1186/s13040-026-00588-4), so its main text is now verified from the PDF. p10 reads: "The global calibration of
+the model was further evaluated and optimized across the independent testing cohorts. Following post-hoc
+recalibration...", with curves in Supplementary Figure 1 and methods "in the Supplementary material". The wording is
+compatible with recalibration fitted on the testing cohorts but does not establish it. **OUTSTANDING: the supplement
+(Supplementary Material 1) has not been read.** The disputed claim stays unconfirmed, neither resolved nor withdrawn.
+
+## Foundational papers: the eleven (catalogue added 2026-12-09, Phase 8.2)
+
+The PI built the project on these eleven papers, uploaded at its start. Local copies are at
+`<user Downloads>/Anemia Super 11/` (outside the repo; never commit them), plus annotated duplicates of ten in its
+`Anemia/` subfolder. Every citation below was read from the PDF's own first pages (journal line and DOI), not from the
+web. The file names carry online-first years; where the issue year differs, the issue year is given.
+**This catalogue protects against fabricated citations.** A paper that is neither here nor verified in
+`docs/prior_art_v1.md` / `docs/prior_art_v2_decomposition.md` / `docs/source_verification_v1.md` is not cited.
+
+| # | Citation (verified from local PDF) | Role in this project |
+|---|---|---|
+| 1 | Kato S, Chagi K, Takagi Y, Hidaka M, Inoue S, Sekiguchi M, Adachi N, Sato K, Kawai H, Kato M. Machine/deep learning-assisted hemoglobin level prediction using palpebral conjunctival images. *Br J Haematol.* 2024;205:1590-1598. doi:10.1111/bjh.19621 | conjunctival image model (screening literature) |
+| 2 | Xu L, Chen Y, Lu S, Zhong K, Li Y, Yi B. A self-supervised causal feature reinforcement learning method for non-invasive hemoglobin prediction. *IET Image Process.* 2024;18:22-33 (accepted 2023). doi:10.1049/ipr2.12930 | Hb-from-image model (screening literature) |
+| 3 | Riazi Esfahani P, Nguyen TB, Reddy A, Yong A, Ward J, Tak N, Farasat V, Rezaei K, Gill E, Sridhar J. Advancing anemia detection with deep neural networks: a comparative analysis of training strategies using conjunctival images (correspondence). *Am J Hematol.* 2026;101:361-364 (accepted Nov 2025). doi:10.1002/ajh.70143 | full-eye vs inner-eyelid training (screening literature) |
+| 4 | Asare JW, Appiahene P, Donkoh ET, Dimauro G. Iron deficiency anemia detection using machine learning models: a comparative study of fingernails, palm and conjunctiva of the eye images. *Eng Rep.* 2023;5:e12667. doi:10.1002/eng2.12667 | three body sites (the CP-AnemiC / Asare palm-nail group) |
+| 5 | Garcia-Casal MN, Dary O, Jefferds ME, Pasricha S-R. Diagnosing anemia: challenges selecting methods, addressing underlying causes, and implementing actions at the public health level. *Ann NY Acad Sci.* 2023;1524:37-50. doi:10.1111/nyas.14996 | Claim 2: WHO cutoff history, HemoCue error, survey gaps |
+| 6 | Brehm R, South A, George EC. Use of point-of-care haemoglobin tests to diagnose childhood anaemia in low- and middle-income countries: a systematic review. *Trop Med Int Health.* 2024;29:73-87 (online 2023). doi:10.1111/tmi.13957 | Claim 2: point-of-care label instruments |
+| 7 | Locks LM, Bhaise S, Dhurde V, Gugel A, Lauer J, Shah M, Goghari A, Hibberd PL, Patel A. The prevalence of anemia during pregnancy and its correlates vary by trimester and hemoglobin assessment method in Eastern Maharashtra, India. *Matern Child Nutr.* 2024;20:e13684. doi:10.1111/mcn.13684 | Claim 2: capillary vs venous prevalence swing |
+| 8 | Vinkenoog M, van Leeuwen M, Janssen MP. Explainable haemoglobin deferral predictions using machine learning models: interpretation and consequences for the blood supply. *Vox Sang.* 2022;117:1262-1270. doi:10.1111/vox.13350 | Hb prediction outside imaging (deferral) |
+| 9 | Vinkenoog M, Toivonen J, Brits T, de Clippel D, Compernolle V, Karki S, Welvaert M, Meulenbeld A, van den Hurk K, van Rosmalen J, Lesaffre E, Arvas M, Janssen M. An international comparison of haemoglobin deferral prediction models for blood banking. *Vox Sang.* 2023;118:430-439. doi:10.1111/vox.13426 | cross-country transport of Hb models |
+| 10 | Meulenbeld A, Toivonen J, Vinkenoog M, Brits T, Swanevelder R, de Clippel D, Compernolle V, Karki S, Welvaert M, van den Hurk K, van Rosmalen J, Lesaffre E, Janssen M, Arvas M. Predicting haemoglobin deferral using machine learning models: can we use the same prediction model across countries? *Vox Sang.* 2024;119:758-763. doi:10.1111/vox.13643 | cross-country transport (short report) |
+| 11 | Ghahroudi MH, Mohammadzadeh N, Ghadiri Bidhendi H. Applications of machine learning in noninvasive anemia diagnosis: a systematic review based on Cross-Industry Standard Process for Data Mining. *Health Sci Rep.* 2026;9:e73219. doi:10.1002/hsr2.73219 | field review: calibration unused, analysis-domain bias |
+
+All eleven verified from the local PDF (11/11). Content claims checked against the PDFs this phase: Garcia-Casal (1968
+expert group, five studies, predominantly Caucasian, p2; venous HemoCue CI width < 3 g/L, capillary >= 12 g/L, device
+bias up to 4 g/L, p6; survey gap median 16 pp, range 1-31, BRINDA vs DHS, p7), Locks (n = 200; 51.1% vs 37.5%, p1, p2,
+p5), Ghahroudi (above). **Desai et al. 2026 is NOT among the eleven** (searched by text in all eleven and in Liao: zero
+hits).
+
+**A7 correction (Garcia-Casal).** Phase 6 (`prior_art_v1.md` U4) and Phase 7.1 (`source_verification_v1.md`, v1-U4)
+marked Garcia-Casal 2023 UNVERIFIED, because PubMed and Crossref searches did not find it. The paper had been on the
+PI's disk all along as one of the eleven. Both phases searched the web and never checked the local foundational PDFs,
+and that was the error. Garcia-Casal is now VERIFIED from the local PDF, and so are the U5 HemoCue and survey figures,
+which come from the same paper. Rule from now on: **check the local catalogue before the web.**
+
+**Other local PDFs (not among the eleven), recorded so they are not mistaken for sources:** Liao 2026 (verified above);
+Haggenmüller et al. 2023 *Commun Med* (doi:10.1038/s43856-023-00267-z; Sanguina fingernail app, Bihar); Chen et al.
+2018 *Med Biol Eng Comput* (doi:10.1007/s11517-018-1927-8; retinal OCT); a 2014 *J Am Geriatr Soc* item (Hammer,
+doi:10.1111/jgs.12623); Desai S et al., SEWA Rural **protocol**, medRxiv 10.1101/2025.04.10.25325591 (posted 10 Apr
+2025; a protocol with no results). There is also a 23-page "Anemia Screening Literature Analysis" document dated
+8 Dec 2026. It is NOT a primary source: it states that its summaries come "from abstracts or publisher pages", and it is
+where the Desai figures appear (see the Desai entry). Only the first two are relevant here; none was read in full this
+phase.
 
 Hong et al. (see "Related work") is an exception to "colour only": it uses grayscale texture radiomics. Whether it is
 among the review's 58 studies is not recorded here.
@@ -199,6 +255,23 @@ the zip; the manuscript itself is not public. Detail: `docs/phase_reports/phase3
   the site-shortcut mechanism is confirmed); everything else in their code is labelled exploratory/post hoc. Their
   Eyes-Defy plan is dated 24 Nov 2026 but was deposited after the analysis (they say its date cannot be verified).
 
+**Zenodo records of Islomova et al. (all three logged, Phase 8.2):** v1.0.0 10.5281/zenodo.24330157 (18 Nov 2026,
+earlier record, first noted in the Phase 6 changelog but missing from this section until now); v2
+10.5281/zenodo.24528767 (25 Nov 2026); v3 10.5281/zenodo.24628403 (28 Nov 2026). The manuscript is still under review.
+
+**Ramos-Soto O, Ramos-Frutos J, Perez-Zarate E, Oliva D, Mousavirad SJ, Balderas-Mata SE. Non-invasive anemia
+detection from conjunctiva and sclera images using vision transformer with attention map explainability. *Sci Rep.*
+2025;15:44142. doi:10.1038/s41598-025-32343-w** (PubMed 41419564; full text read from PMC12717107, 2026-12-09).
+- Data: Eyes-Defy, 217 images (126 no anaemia / 91 anaemia, which matches this project's 41.9%), Italy and India
+  merged.
+- **They augment BEFORE splitting.** Horizontal and vertical flips expand the set to 651, and 20% of the augmented set
+  (55 + 76 = 131) is the test set. That is the augment-then-split design this project measured at +0.069 AUROC for
+  a linear colour model on Girija (Phase 3 Exp. 2). The size does not transfer to their ViT, which can memorise more.
+  Their reported accuracy is 98.47%.
+- No calibration.
+- Their limitations section states that no other public conjunctiva-sclera dataset with clinical Hb exists, which
+  corroborates our scarcity claim (dataset registry).
+
 **Positioning, stated honestly.**
 - **They show** that pooled multi-site AUROC is inflated by site signatures plus prevalence differences and conceals
   near-chance within-site discrimination. That is the "pooled accuracy conceals site-level failure" point, and it is
@@ -222,24 +295,49 @@ the zip; the manuscript itself is not public. Detail: `docs/phase_reports/phase3
 
 ## The specific published claims this project re-examines
 
-There are now TWO published device/lighting robustness claims resting on discrimination-type tests with no calibration
-analysis. The project re-examines both:
-1. **Desai et al. 2026**: accuracy held across lighting, skin tones and smartphone types (details below).
-2. **Hong et al.**: Kruskal-Wallis across smartphone models, no significant difference (see "Related work").
+**Corrected 2026-12-09 (Phase 8.2).** This section used to say the project re-examines "TWO published claims", one of
+them Desai et al. 2026. That is withdrawn. The project re-examines:
+1. **Hong et al. (Biophotonics Discovery 2025)**: the one published device-robustness claim, a Kruskal-Wallis test
+   across three smartphone models with no significant difference (p = 0.368), resting on discrimination alone, no
+   calibration (see "Related work").
+2. **The field's reporting practice, not a single paper.** Ghahroudi et al. 2026 (one of the eleven) report that
+   calibration is "not being efficiently utilized" across 58 records, and 0 of 26 full-text anaemia image studies
+   screened in Phase 6 assess it. Claim 1 is tested against that practice.
+3. **Robustness and generalisability statements on Eyes-Defy specifically** (Islomova et al.: site shortcut; Ramos-Soto
+   et al. 2025: "proof-of-concept" on augmented Eyes-Defy, see "Related work and positioning").
 
-**UNVERIFIED (Phase 6, A7): no primary record of Desai et al. 2026 could be found (PubMed 0 hits; exact-title web
-search 0 hits; the nearest real item is a SEWA Rural medRxiv protocol). DO NOT CITE it, or present the claim below as
-published, until a primary record is retrieved. See `docs/prior_art_v1.md` S3, U1.** Earlier wording follows.
-Desai et al. 2026, "Smartphone-based Non-Invasive Classification of Anemia Severity using Deep Learning: A Cross-Sectional
-Study in Rural India", report that accuracy held across lighting conditions, skin tones and smartphone types, on the basis
-of discrimination metrics (overall Hb MAE 1.12 g/dL; any-anaemia sensitivity and specificity both 70%; severe-anaemia
-sensitivity 90%, specificity 80%). This project tests whether that robustness also holds for calibration, and whether the
-chromatic channel carries the fragility, using the dataset those authors released.
+**Desai et al. 2026: verified ABSENT (recorded 2026-12-09, Phase 8.2; PI statement, verbatim in substance).**
+Desai et al. 2026 has been verified ABSENT from the eleven PDFs the principal investigator uploaded at the start of the
+project. It is not among them. It could not be found in PubMed or by exact-title search. Its probable origin is Claude,
+not the source literature. It remains **DO NOT CITE** and must be removed from any framing that describes what this
+project re-examines. One further PDF, uploaded separately, has not yet been checked by the principal investigator; that
+check is outstanding.
+
+*Evidence found this phase, recorded under A7 without overriding the PI's statement:*
+- The earliest local occurrence of the Desai figures (MAE 1.12 g/dL; sensitivity and specificity 70%) is the
+  "Anemia Screening Literature Analysis" document dated 8 Dec 2026 (Downloads, 23 pp). It is a secondary summary. It
+  says its summaries come "from abstracts or publisher pages", and the tool or author that produced it is not recorded
+  here. It cites "Desai et al., medRxiv preprint, Oct 2026" (SEWA Rural, 5,176 patients).
+- A 2026-12-09 web search (SEWA Rural, medRxiv 2026, MAE 1.12) found no such preprint. Together with the Phase 6
+  PubMed and exact-title searches, three searches have now failed.
+- A REAL Desai item exists: Desai S, Jesalpura K, Kakarmath S, et al., "Screening for anemia using multi-modal machine
+  learning models on smartphones: protocol for a comparative accuracy study in rural India", medRxiv,
+  doi:10.1101/2025.04.10.25325591, posted 10 Apr 2025. It is a PROTOCOL: target n 2,322, subgroup accuracy planned by
+  skin tone, no results. A local copy (Downloads, saved 9 Dec 2026 20:59) may be the "further PDF" the PI mentions.
+  That is for the PI to confirm. It can be cited only as a protocol and is the SEWA dataset's documentation.
+- Conclusion: the protocol is real; the results paper with these numbers is unverified anywhere. Nothing in this
+  project's framing rests on it any longer.
 
 ## Measurement background that motivates Claim 2
 
-*Phase 6 status:* the Locks et al. 2024 figures are verified (doi:10.1111/mcn.13684); Garcia-Casal et al. 2023 and the
-HemoCue/survey figures below are UNVERIFIED (`docs/prior_art_v1.md` U4, U5): do not cite until retrieved.
+*Status (Phase 8.2, supersedes Phase 6):* ALL figures below are now VERIFIED from local PDFs (two of the eleven).
+Garcia-Casal 2023 (doi:10.1111/nyas.14996) is the source of the 1968 cutoff history (p2), the HemoCue figures (p6) and
+the survey gap (p7; BRINDA vs DHS, 17,719 children and 21,594 women, four countries). Locks 2024
+(doi:10.1111/mcn.13684) is the source of the pregnancy figures. The Phase 6 "UNVERIFIED" verdict (U4, U5) was wrong; see
+the A7 note in the catalogue. Not checked: the "slightly modified in 2001" clause. Locks precision: the cutoff is
+Hb < 11.0 g/dL. Mean Hb is capillary 10.9 vs venous 11.3 in the abstract, 11.4 in the results text. Venous blood was
+drawn at enrolment OR at a return visit within 1 week (p4), so the pair is near-simultaneous, not strictly one
+timepoint.
 
 - WHO haemoglobin cutoffs descend from a 1968 expert group working from five studies of predominantly Caucasian European
   and North American populations, slightly modified in 2001 (Garcia-Casal et al. 2023, *Ann NY Acad Sci*).
@@ -255,16 +353,31 @@ HemoCue/survey figures below are UNVERIFIED (`docs/prior_art_v1.md` U4, U5): do 
 
 ## Datasets
 
-### Dataset registry (2026-12-08). Inclusion protocol: `docs/dataset_inclusion_protocol_v1.md`
+### Dataset registry (updated 2026-12-09, Phase 8.2). Inclusion protocol: `docs/dataset_inclusion_protocol_v1.md` (exclusion log: Part B.4)
+
+**Why the exclusion log matters:** the manuscript will claim that usable public data in this field is scarce. The
+evidence for that claim is a log of every candidate evaluated, each with its specific reason. Independent corroboration:
+Ramos-Soto et al. 2025 (Sci Rep 15:44142, doi:10.1038/s41598-025-32343-w; full text read via PMC12717107) state in
+print that "no additional publicly available conjunctiva-sclera datasets with clinical hemoglobin ground truth
+currently exist". Cite it in the limitations section.
 
 | Dataset | Status | Key facts |
 |---|---|---|
 | Eyes-Defy-Anemia (IEEE DataPort, doi:10.21227/t5s2-4j73, CC BY 4.0) | **INCLUDED WITH RESTRICTIONS** (R-ED1-5) | 218 participants (217 with lab Hb), one intact 12 MP eye photo each (Samsung S6 + magnifier + own LED), 3 hand masks; India 95 / Italy 123; WHO prevalence 41.9% (India 71.6%, Italy 18.9%); ages 19-88. Local `data/raw/eyes_defy/`. **Phase 3:** all 642 masks usable after repair; Italy 1-31 is a white-background mask batch AND an anaemia-rich recruitment batch (67.7% vs 2.2% in Italy 32-123). |
-| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **EXCLUDED** (criteria 1, 3; 4 unverified); repaired and used ONLY for the Phase 3 diagnostics | 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class); conjunctiva = pre-cropped regions, no EXIF; record page "Access denied". Local `data/raw/girija/` kept untracked as audit evidence only. |
-| CP-AnemiC (Mendeley) | **EXCLUDED / DROPPED** (2026-12-05) | see below |
-| SEWA Rural (Hugging Face, gated) | **PENDING** | requested 2026-12-05; maintainers emailed 2026-12-08 |
+| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **SCOPED (from 2026-12-09):** EXCLUDED for label-dependent analysis (Hb heap; criterion 1), INCLUDED for label-free analysis under B6 | **Licence now VERIFIED: Creative Commons Attribution, read by the PI from the live DataPort record (2026-12-09).** That closes the Phase 2 criterion-4 gap ("Access denied"). The deposit holds conjunctiva, both palms and up to 10 nail-bed images per participant; **only the eye (conjunctiva) images have been audited**, and palm and nail images need the Phase 2 audit (B1) before any use. Defects (unchanged): 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class; duplicates found in all three sites); conjunctiva = pre-cropped regions, no EXIF. Local `data/raw/girija/` untracked. |
+| CP-AnemiC (Mendeley, doi:10.17632/m53vz6b7fx) | **EXCLUDED / DROPPED** (2026-12-05) | see below; still used in 2025 publications (see the CP-AnemiC section) |
+| SEWA Rural (Hugging Face, gated) | **PENDING** | requested 2026-12-05; maintainers emailed 2026-12-08. Protocol: medRxiv 10.1101/2025.04.10.25325591 |
 | NiADA (NRS Medical College, Cureus 2025) | **PENDING** (release not established) | 2,476 participants reported |
+| Blood_Dataset / Blood_Dataset(HH) (IEEE DataPort, doi:10.21227/gxve-m143, 10.21227/v2xc-4626) | **DECLINED** (2026-12-09) | Fingertip PPG video, n = 108. Wrong modality: a temporal signal sharing no feature space with the pipeline, serving none of the three claims, and smaller than Eyes-Defy. PI caution: the same author has a third entry with NO files uploaded, so confirm file presence before relying on any entry. |
+| Sabir et al., Fingertip Video Dataset (IEEE Access 2024) | **DECLINED** (2026-12-09) | PPG. Hb range 4.3-12.4 g/dL against a WHO cutoff of 12.0, so prevalence is above roughly 90%: not a screening population, and calibration cannot be meaningfully assessed with almost no non-anaemic range. |
+| 250-fingernail-image set with clinical Hb (~27% anaemic) | **LEAD, UNVERIFIED** | screen with the Phase 2 protocol in Phase 8.5 |
+| Harvard Dataverse, Collings 2015, CC0 | **LEAD, UNVERIFIED** | may be tabular colour measurements, not images; Phase 8.5 |
+| Kaggle, 104 conjunctiva images, three Bangladeshi hospitals | **LEAD, UNVERIFIED** | the release may be CSV only; Phase 8.5 |
 | Asare palm/nail; Peru multimodal; PPG-only sets; Kaggle aggregations; AnaDetect | EXCLUDED at record level | reasons in the protocol, Part A.2 |
+
+Provenance of the 2026-12-09 entries: the Girija licence and site content, both declines and all three leads were
+supplied by the PI from their own screening. This phase did not re-fetch those records; the DOIs are as the PI gave
+them.
 
 **Current reality (2026-12-08):** ONE dataset is included (Eyes-Defy), so leave-one-dataset-out cannot yet run; the
 interim transfer experiment is India ↔ Italy inside Eyes-Defy (tiny). Phase 2 record:
@@ -342,11 +455,31 @@ as a data source in any publication from this project.** Full record: `docs/phas
 (audit detail: `phase1_report.md`). Lesson carried forward: the dataset's HOSPITAL column made site grouping directly
 possible, so it failed on integrity and format, not on design. Audit before modelling, always.
 
+**Still being published on (recorded 2026-12-09, Phase 8.2; a Claim 2 contribution that needs no new data).** The
+dataset has been withdrawn (the Mendeley v2 page, fetched 2026-12-09, reads "Version 2 of the dataset has been removed",
+reason "Requested by author"). Its contamination is documented: 303 of 710 files are byte-identical, and deduplication
+moves prevalence from 59.7% to 43.0%. Papers still use it as a public benchmark:
+- Cruz Romero SA, Lugo Beauchamp WE. Performance analysis of post-training quantization for CNN-based conjunctival
+  pallor anemia detection. arXiv:2507.15151 (2025; accepted at ISICN 2025). The abstract says it uses "the CP-AnemiC
+  dataset, which includes 710 images", with augmentation and cross-validation.
+- Fuentes-Beingolea JH, et al. Illumination-robust conjunctival image preprocessing for accurate segmentation and
+  anemia detection using deep learning. *iJOE* 2025;21(07):106-124. doi:10.3991/ijoe.v21i07.54439. Tested "on the
+  CP-AnemiC (Ghana) and Eyes-defy-anemia (India) datasets".
+Neither abstract mentions duplicates or withdrawal; only the abstract and landing pages were read. **Limit (A2):** both
+papers are from 2025 and the withdrawal date is not recorded, so "used AFTER withdrawal" is NOT shown. What is shown is
+continued use as a benchmark without any integrity caveat. Before the manuscript says "after withdrawal", date the
+withdrawal and search for 2026 uses.
+
 ### The former "tier-2 fallback" (Girija et al., IEEE DataPort): audited and EXCLUDED 2026-12-08
 
 See the registry above and the protocol Part B. It must not be used for modelling and must not be cited as a data
 source unless re-screened (conditions in protocol B.2). Its splits, if ever used, must merge cross-participant duplicate
 groups into one split unit.
+**Superseded in part 2026-12-09 (Phase 8.2; protocol B.4):** the status is now SCOPED. Girija stays EXCLUDED for any
+label-dependent analysis (the Hb heap; criterion 1 not repairable under B4). It is INCLUDED for label-free analysis
+under B6, for example within-image feature stability and structural-feature invariance for Claim 3. The licence is
+verified as CC BY, which closes criterion 4. Where Girija is used, it is cited as a data source, with its role stated
+as label-free.
 
 ## Hard constraints
 
@@ -357,7 +490,8 @@ groups into one split unit.
    individual images in a Claude session; work with aggregates.
 3. Published outputs must cite every dataset actually used and its associated publication: currently Eyes-Defy-Anemia
    (Dimauro et al., IEEE DataPort doi:10.21227/t5s2-4j73, plus the papers the depositors ask to be cited), and SEWA if
-   it is used. CP-AnemiC and Girija et al. are NOT cited as data sources (excluded).
+   it is used. CP-AnemiC is NOT cited as a data source (excluded). Girija et al. (doi:10.21227/n7km-nr64) is cited as
+   a data source ONLY for the label-free analyses its scoped status permits (amended 2026-12-09, Phase 8.2).
 4. The project is developed across multiple machines. No code may assume a specific GPU, VRAM size, RAM size, or absolute
    path.
 5. Tracked outputs (`docs/`, `results/`, `logs/`) are aggregate-only: no participant identifiers, no per-participant
@@ -367,6 +501,13 @@ groups into one split unit.
    form. It is therefore a PRE-DEPLOYMENT STRESS TEST and NEVER a deployment monitor; on unpaired natural shift it can
    be tested only at the level of the whole score distribution. Any manuscript text describing it must say so
    explicitly. (Added 2026-12-09, Phase 7.1; correction 2.)
+7. **Power ceiling on the current cohorts (standing constraint, recorded 2026-12-09, Phase 8.2; not a phase finding).**
+   At n = 217 (Eyes-Defy) and n = 1,366 (Girija), none of the blind-regime effects can be told apart from zero:
+   Eyes-Defy gamma ΔAUROC −0.027 against MDE80 0.072; Girija exposure −0.020 against 0.040; JPEG +0.006 against 0.049.
+   All their CIs contain 0. **"Calibration moved while AUROC held" cannot be demonstrated on this data by any
+   method.** P3 of Claim 1b cannot be tested here. Any future phase that proposes to demonstrate the blind regime on
+   these cohorts MUST BE REFUSED on this basis. Only a larger dataset (SEWA, NiADA or a Phase 8.5 lead) or a design
+   whose MDE is shown in advance to be below the effect lifts this constraint.
 
 ### Code conventions that enforce the constraints
 
@@ -470,6 +611,8 @@ scripts/phase8_1_repairs.py             Phase 8.1 repairs (censoring refit; froz
 scripts/phase8_decomposition.py         Phase 8: gate | assumptions (C1-C9 on Phase 4 data)
 docs/source_verification_v1.md          Phase 7.1 full-text source verification (Jung Thm 4.1 verdict, PH proof, three tiers)
 docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
+docs/PROJECT_STATE.md                   Phase 8.2 handoff: self-contained project state; read at session start, update every phase
+docs/phase_reports/phase8_2_record_consolidation.md   Phase 8.2 record (documentation only)
 docs/analysis_plan_v2.1_amendment.md    amendment v2.1 (chromatic freeze, Italy rule, pre-specified designs)
 docs/repair_log.md                      every repair decision, its rationale, counts, reversal
 docs/phase_reports/phase3_repairs_and_diagnostics.md   Phase 3 record
@@ -894,7 +1037,13 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   violation case. The frozen-model design also fails D4 at baseline (apparent b 8.6 / 3.6), and its sigma2_w differs
   from the held-out value 5.3x (Eyes-Defy, deflated) and 2.3x (Girija, inflated). Record:
   `docs/phase_reports/phase8_1_generalised.md`.
-- **NEXT: PI decision** on a v3 registration (knots / D1 bound / cross-fitted score) or on reshaping Claim 1b.
+- **Phase 8.2 (DONE 2026-12-09): record consolidation** (documentation only). Paper catalogue, Desai finding, five
+  decisions D1-D5, dataset registry and exclusion log, `docs/PROJECT_STATE.md` handoff.
+- **NEXT (agreed 2026-12-09; see "Decisions" D1-D5 and `docs/PROJECT_STATE.md` section 8):** Phase 8.5 = screen the
+  three dataset leads and audit Girija's palm and nail images (label-free use only); then Claim 3 (structural
+  extractor, conjunctiva/palm/nail) BEFORE further Claim 1b work; Claim 2 definition and covariate axes (Spisak);
+  Claim 2 instrument-axis simulation from Locks 2024; a Claim 1b v3 registration only if the PI chooses it (no v4).
+- **Superseded NEXT (after Phase 8.1): PI decision** on a v3 registration (knots / D1 bound / cross-fitted score) or on reshaping Claim 1b.
   Power (C8): the blind-regime effects (Eyes-Defy gamma -0.027, Girija exposure -0.020, JPEG +0.006) are all below
   their MDE80 (0.072, 0.040, 0.049) with CIs containing 0, so they are INCONCLUSIVE on AUROC, not null.
 - **Superseded NEXT (Phase 8b pending the PI decision above): Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
@@ -920,9 +1069,10 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   harmonisation pipeline (plan v2 section 6) and label-blind chromatic + structural feature definitions, then extract
   features for Eyes-Defy. The interim India ↔ Italy transfer is a Claim 1 pilot; Claim 3 is not testable at current sizes.
 - **Phase 2b (after v2.1):** chromatic feature extraction module and baseline chromatic models.
-- **Structural phase (formerly "Phase 3"; after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
-  vessel density and tortuosity, nail curvature as a koilonychia proxy, tongue papillary texture as an atrophic-glossitis
-  proxy, and scleral structure. To be specified in that phase.
+- **Structural phase (formerly "Phase 3"; now Phase 11, MOVED UP by decision D1 of 2026-12-09):** structural and morphological feature extraction module. Sites: **conjunctiva, palm,
+  nail bed** (D2). Candidate features include conjunctival and nailfold vessel density and tortuosity, nail curvature as
+  a koilonychia proxy, palmar crease and scleral structure. **Tongue is DROPPED** (no tongue dataset exists on IEEE
+  DataPort or elsewhere). To be specified in that phase, with invariance tiers fixed beforehand.
 - **Phase 4 (DONE 2026-12-05, synthetic; see "Calibration framework" above):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
   calibration error, and calibration transfer measured as the degradation when a model calibrated on one stratum is
   applied to another without recalibration.
@@ -933,6 +1083,32 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Synthesis (formerly "Phase 7"):** synthesis, figures, tables, manuscript.
 - **Screening pipeline (formerly "Phase 8"; explicitly deferred; do not design until the claims are tested):** a recommended screening pipeline
   derived from whatever the research actually found, framed as a usable protocol for a screening programme.
+
+## Decisions recorded 2026-12-09 (Phase 8.2; taken in conversation between phases, written here so they survive)
+
+- **D1. Claim 3 moves UP.** It is the project's only clean novelty (F10, NOVEL AS FAR AS SEARCHED) and is now its
+  best-resourced experiment. It runs BEFORE further Claim 1b work.
+- **D2. Claim 3 sites: conjunctiva, palm and nail bed. TONGUE IS DROPPED**: no tongue dataset exists on IEEE DataPort
+  or elsewhere. It is removed from the planned feature list, not left as an unmet promise. (SEWA still contains tongue
+  images; dropping the site does not change the data description.) Palm and nail data today = Girija (label-free use
+  only, palm and nail not yet audited).
+- **D3. Claim 2 splits three ways.**
+  - *Definition axis*: testable now (cutoff variation; partly done, Phase 3 Exp. 3: AUROC moves ≤ 0.03 while
+    sensitivity nearly triples).
+  - *Covariate axis*: testable now (Spisak's partial confounder test, method of record).
+  - *Instrument axis*: needs SEWA's paired measurements, OR a simulation. Simulation route: Locks et al. 2024 (one of
+    the eleven) measured 200 pregnant women in Eastern Maharashtra with paired capillary (HemoCue Hb 201+) and venous
+    (cyanmethemoglobin) Hb in the first trimester, giving 51.1% vs 37.5% anaemia prevalence (Hb < 11.0 g/dL), a 13.6
+    percentage-point swing from the instrument alone. (Venous was drawn at enrolment or within 1 week.) That published
+    shift can be propagated through the calibration machinery. **It MUST be labelled a simulation grounded in
+    published measurement and never presented as this project's own measurement.**
+- **D4. Claim 1b status.** The generalised method failed its own pre-registered synthetic validation (Phase 8.1) and
+  was never applied to real data. A v3 registration would be legitimate, not assumption-shopping, because the failure
+  happened in a synthetic grid where the truth is known and no real-data result had been seen. **Constraint: if v3
+  passes synthetic validation, runs on real data and fails, THERE IS NO V4.**
+- **D5. Power ceiling = standing constraint** (hard constraint 7). Blind-regime effects are indistinguishable from
+  zero at n = 217 / 1,366. "Calibration moved while AUROC held" cannot be demonstrated here by any method. P3 of Claim
+  1b cannot be tested here. Proposals to demonstrate the blind regime on these cohorts are refused.
 
 ## Parked questions
 
@@ -955,6 +1131,8 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - CLAUDE.md must be updated at the end of every phase with what was done, what was found, what changed, and anything that
   invalidates an earlier assumption. Phase reports go in `docs/phase_reports/`.
 - Keep a dated changelog section at the bottom of CLAUDE.md.
+- **Session start (from 2026-12-09, Phase 8.2):** read `docs/PROJECT_STATE.md` after this file. It is the self-contained handoff, and every phase updates it.
+- **Citations:** check the local catalogue of the eleven foundational papers (and the verified lists in the prior-art docs) BEFORE any web search. A citation found in neither is not used.
 - **Standing commitments (from 2026-12-09):** `docs/PROJECT_COMMITMENTS.md` (A1-A8 research conduct, B1-B12 dataset correctness, C1-C3 scope; 23 items since Amendment 1, 2026-12-09). **Every phase report must end with an adherence section** that checks each commitment and declares any breach with its resolution; the phase also appends an entry to the commitments document's adherence log. A phase that breaches a commitment without declaring it is defective.
 - Random seed 42 everywhere. Record library versions for anything that affects numerical results.
 - Git: remote `origin` = `https://github.com/ItsTheDemiGod/PallorShift.git` (added Phase 0.1 at the author's request).
@@ -1298,3 +1476,24 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
   "an optimistic apparent score inflates sigma2_w" (true on Girija, false on Eyes-Defy); "the registered 4-knot spline
   with a 0.2 SD D1 bound holds under curved monotone shift at low prevalence" (false).
 
+### 2026-12-09: Phase 8.2 (record consolidation; documentation only)
+
+- No analysis ran. No model, no statistic on project data, `data/` and `results/` untouched. Record:
+  `docs/phase_reports/phase8_2_record_consolidation.md`. New handoff: `docs/PROJECT_STATE.md`.
+- **Part 1:** new "Foundational papers: the eleven" catalogue, every citation read from the local PDF (11/11).
+  Garcia-Casal 2023 moved from UNVERIFIED to VERIFIED, together with the HemoCue/survey figures (same paper). A7: Phases
+  6 and 7.1 searched the web while the PDF was local. Liao 2026 found locally; main text verified; the supplement is
+  still unread (outstanding). Ghahroudi: 58 records but PROBAST tallies to 61; "46%" = 28/61, analysis domain.
+- **Part 2:** Desai entry rewritten: ABSENT from the eleven, DO NOT CITE, removed from the "re-examines" framing. New
+  evidence: the figures first appear in a secondary "literature analysis" document (8 Dec 2026). The real Desai item is
+  the April 2025 SEWA protocol (no results). The PI's check of one further PDF is outstanding.
+- **Part 3:** decisions D1-D5 recorded (Claim 3 first; tongue dropped; Claim 2 three axes with the Locks simulation
+  label rule; Claim 1b v3 allowed, no v4; power ceiling as hard constraint 7).
+- **Part 4:** registry and exclusion log (protocol B.4): Girija SCOPED (label-free under B6; licence CC BY verified by
+  the PI; palm and nail unaudited); Blood_Dataset(HH) and Sabir et al. DECLINED; three leads for Phase 8.5.
+- **Part 5:** CP-AnemiC still used in 2025 papers (arXiv 2507.15151; iJOE 54439). Use AFTER withdrawal is NOT shown.
+  Ramos-Soto et al. 2025 (Sci Rep 15:44142) verified from full text: it is the scarcity corroboration, and it also
+  augments before splitting on Eyes-Defy. Islomova Zenodo v1.0.0 24330157 logged in Related work.
+- **Invalidated:** "Garcia-Casal 2023 is unverifiable" (it is one of the eleven); "the project re-examines two
+  published claims" (one was Desai); "Locks measured capillary and venous at one timepoint" (venous within 1 week);
+  "the CP-AnemiC papers postdate the withdrawal" (not shown); "Girija is fully excluded" (scoped).

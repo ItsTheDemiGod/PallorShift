@@ -550,3 +550,19 @@ Rules:
 | A8 | Verified | All work maps to Claims 1/1b (S1, S2.1-S2.4, S3), 2 (S2.2) and 3 (S2.5-S2.6, S4). No new side questions. |
 | B1-B12 | Verified (n/a) | No dataset touched. B11/B12: the Geusebroek/Gevers validity conditions (opaque material, linear response) are stated as unmet for conjunctival phone images, beside the invariance table, not deferred to a limitations section. |
 | C1-C3 | Verified | Claim 1 unchanged. Claim 1b keeps its registered wording, with an erratum beside it. Claim 3's stratification is refined, not re-scoped. |
+
+---
+
+## Phase 8.2 corrections (2026-12-09; appended, earlier text left as written, A7)
+
+- **v1-U4 Garcia-Casal 2023: now VERIFIED** from the local PDF (one of the eleven foundational papers): Garcia-Casal MN,
+  Dary O, Jefferds ME, Pasricha S-R. *Ann NY Acad Sci* 2023;1524:37-50, doi:10.1111/nyas.14996. The 1968 cutoff
+  history (p2), HemoCue figures (p6) and survey gap (p7) are all in it, so **v1-U5 is VERIFIED** too. The earlier
+  verdict was wrong because the search went to PubMed and Crossref without first checking the PI's local
+  foundational PDFs. Catalogue: CLAUDE.md "Foundational papers: the eleven".
+- **V39 Liao 2026:** a local PDF exists; main text checked (p10: "evaluated and optimized across the independent
+  testing cohorts. Following post-hoc recalibration..."). The supplement is still unread, so the "recalibrated
+  separately on each validation set" question stays OUTSTANDING.
+- **v1-U1 Desai et al. 2026:** verified ABSENT from the eleven foundational PDFs. DO NOT CITE. The figures trace to a
+  secondary local "literature analysis" document (8 Dec 2026). The only real Desai item is the SEWA protocol, medRxiv
+  doi:10.1101/2025.04.10.25325591 (2025, no results). See CLAUDE.md.

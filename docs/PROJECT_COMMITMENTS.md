@@ -234,3 +234,14 @@ resolution.
 - **A7, declared:** Phase 4's clipped scores biased slopes and intercepts in strong perturbations and its Girija
   baseline; AUROC verdicts unaffected.
 
+
+### Phase 8.2 (record consolidation), 2026-12-09
+- Verified: A1 (n/a), A2, A4, A5, A6 (n/a), A8, B1-B12 (no dataset touched; Girija's scoped label-free inclusion rests
+  on B6 and requires a B1 audit of palm/nail first), C1-C3.
+- **A3, declared:** Girija EXCLUDED → SCOPED (label-free only); Claim 3 sequenced before further Claim 1b work (D1);
+  tongue dropped from Claim 3 (D2); the "two published claims" framing replaced; hard constraint 7 (power ceiling)
+  added; prior-art docs received appended correction notes.
+- **A7, declared:** Garcia-Casal 2023 was wrongly UNVERIFIED in Phases 6 and 7.1 (local PDF not checked); Desai
+  et al. 2026 absent from the foundational PDFs and unverifiable (PI: probable origin Claude); Locks venous timing;
+  Ghahroudi 58-vs-61; CP-AnemiC "after withdrawal" not shown. Detail:
+  `docs/phase_reports/phase8_2_record_consolidation.md`.

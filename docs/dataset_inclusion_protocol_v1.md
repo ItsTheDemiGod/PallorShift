@@ -156,3 +156,58 @@ INCLUDED                                                                        
 ```
 
 **Consequence:** with one included dataset, leave-one-DATASET-out cannot run yet. See `docs/analysis_plan_v2.md`.
+
+### B.4 Registry update and exclusion log (added 2026-12-09, Phase 8.2; Part A unchanged)
+
+**Why this log exists.** The manuscript will claim that usable public data for image-based anaemia screening is scarce.
+This log is the evidence: every candidate evaluated, each with an identifier, its contents, a verdict and a specific
+reason. Independent corroboration: Ramos-Soto et al., *Sci Rep* 2025;15:44142 (doi:10.1038/s41598-025-32343-w) state
+that "no additional publicly available conjunctiva-sclera datasets with clinical hemoglobin ground truth currently
+exist".
+
+**Girija, Kaur and Sekhar (doi:10.21227/n7km-nr64): status changed from EXCLUDED to SCOPED.**
+- Criterion 4 is now MET. The PI read the live DataPort record on 2026-12-09: Creative Commons Attribution. That
+  closes the Phase 2 "Access denied" gap.
+- Criterion 1 is still NOT MET, and that cannot be repaired (B2, B4): the Hb heap and the donor-cut class. So Girija is
+  EXCLUDED from every label-dependent analysis.
+- Under B6 it is INCLUDED for label-free analysis (feature stability, structural invariance), with the role stated
+  each time.
+- Criterion 3 integrity: cross-participant duplicate groups are merged or dropped for any use.
+- Content: conjunctiva, both palms and up to 10 nail-bed images per participant. **Only the conjunctiva images have
+  been audited;** palm and nail images need the Phase 2 audit (B1) before use (Phase 8.5).
+
+| Dataset | Identifier | Contains | Verdict | Specific reason |
+|---|---|---|---|---|
+| Eyes-Defy-Anemia | doi:10.21227/t5s2-4j73 | 218 eye photos (217 with lab Hb), India 95 / Italy 123, 3 hand masks | INCLUDED WITH RESTRICTIONS | B.1 (R-ED1-5) |
+| Girija, Kaur, Sekhar | doi:10.21227/n7km-nr64 | 1,479 participants; conjunctiva, both palms, up to 10 nail beds; Hb + class | SCOPED: label-free only (B6) | Hb heap (71% exactly 13.0) and donor-cut class fail criterion 1; licence CC BY verified |
+| CP-AnemiC | doi:10.17632/m53vz6b7fx | 710 IDs, conjunctival crops, Ghana | EXCLUDED | withdrawn; 303 byte-identical files with conflicting metadata (A.2) |
+| Blood_Dataset / Blood_Dataset(HH) | doi:10.21227/gxve-m143; doi:10.21227/v2xc-4626 | fingertip PPG video, n = 108 | DECLINED | wrong modality (temporal signal, no shared feature space); serves none of the three claims; smaller than Eyes-Defy. The same author has a third entry with no files uploaded: confirm file presence before any reliance |
+| Sabir et al., Fingertip Video Dataset | IEEE Access 2024 | fingertip PPG video | DECLINED | Hb range 4.3-12.4 g/dL vs WHO cutoff 12.0 puts prevalence above ~90%: not a screening population; calibration not meaningfully assessable |
+| 250-fingernail-image set | (identifier to be recorded) | 250 fingernail images, clinical Hb, ~27% anaemic | LEAD, UNVERIFIED | screen in Phase 8.5 |
+| Collings 2015 | Harvard Dataverse, CC0 | possibly tabular colour measurements, not images | LEAD, UNVERIFIED | screen in Phase 8.5 (criterion 2 at risk) |
+| Bangladesh conjunctiva set | Kaggle | 104 conjunctiva images, three hospitals | LEAD, UNVERIFIED | release may be CSV only; screen in Phase 8.5 (criterion 5 at risk: < 100 participants if 1 image each is not confirmed) |
+| SEWA Rural | Hugging Face (gated); protocol medRxiv 10.1101/2025.04.10.25325591 | ~5,782 people, 4 sites, 3 phones, paired Hb instruments | PENDING | access requested 2026-12-05 |
+| NiADA | Cureus 2025 | 2,476 participants reported | PENDING | release not established |
+| Asare palm/nail; Peru multimodal; Abuzairi and Indonesian PPG; Kaggle aggregations; AnaDetect | see A.2 | | EXCLUDED at record level | A.2 |
+
+Provenance: the Girija licence and site content, both DECLINED entries and the three leads were supplied by the PI from
+their own screening on 2026-12-09. Phase 8.2 did not re-fetch them, and the DOIs are recorded as given.
+
+**PRISMA-style flow (2026-12-09)**
+
+```
+Datasets identified                                                                   n = 17
+  (12 of 2026-12-08 + Blood_Dataset(HH) [counted as one] + Sabir + 3 leads)
+        |
+        +--> Not yet screened: SEWA (access pending), NiADA (release unknown),
+        |    3 leads (Phase 8.5)                                                         n = 5
+        |
+Records screened                                                                        n = 12
+        |
+        +--> Excluded/declined at record level (A.2 + Blood_Dataset(HH), Sabir)          n = 10
+        |
+Full integrity audit                                                                    n = 2
+        |
+        +--> INCLUDED WITH RESTRICTIONS: Eyes-Defy                                       n = 1
+        +--> SCOPED (label-free only, B6): Girija                                        n = 1
+```
