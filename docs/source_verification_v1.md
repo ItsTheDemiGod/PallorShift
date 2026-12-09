@@ -563,6 +563,9 @@ Rules:
 - **V39 Liao 2026:** a local PDF exists; main text checked (p10: "evaluated and optimized across the independent
   testing cohorts. Following post-hoc recalibration..."). The supplement is still unread, so the "recalibrated
   separately on each validation set" question stays OUTSTANDING.
+  *2026-12-09, Phase 8.3 addendum (CLAUDE.md D-065):* PARTIALLY SUPPORTED by the main text: only post-recalibration
+  Brier (0.06306 / 0.06326) and scaled Brier (0.21283 / 0.22516) are reported, none before recalibration; the fit data
+  and whether each set was fitted separately remain in the unread supplement. Earlier wording here stays as written.
 - **v1-U1 Desai et al. 2026:** verified ABSENT from the eleven foundational PDFs. DO NOT CITE. The figures trace to a
   secondary local "literature analysis" document (8 Dec 2026). The only real Desai item is the SEWA protocol, medRxiv
   doi:10.1101/2025.04.10.25325591 (2025, no results). See CLAUDE.md.

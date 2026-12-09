@@ -266,3 +266,12 @@ resolution.
 - **A7, declared:** commit 19d7aa9's message overstates Phase 8.1 (D-017); the CLAUDE.md test count for
   `test_decomposition.py` was 12, collected 11; `dataset_inclusion_protocol_v1.md` R-ED5 still carried the withdrawn
   "30 misaligned masks" flag (correction line appended). Detail: `docs/phase_reports/phase8_3_decision_ledger.md`.
+
+### Phase 8.3 addendum (Girija archive and record, Liao 2026, dataset leads), 2026-12-09
+- Verified: A1 (n/a), A2 (Liao limits stated: out of domain, supplement unread), A4, A5, A6 (n/a), A8, A9 (D-062 to
+  D-067 added; D-045 superseded by D-065; D-047 closed; D-020 kept BLOCKED with the search recorded), B1-B12 (no
+  dataset opened; only file names, sizes and dates read under `data/raw/girija`), C1-C3.
+- **A3, declared:** the PI asked for a new entry "read Liao Supplementary Material 1"; D-046 already is that entry, so
+  it was annotated, not duplicated. The PI screenshot is a PNG: it stays local (git-ignored, guard-blocked).
+- **A7:** none new. The PI stated `Dataset.7z` is in `data/raw/girija`; it is not on disk, so the Phase 8.3 "not on
+  disk" finding was correct.

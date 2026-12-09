@@ -2,18 +2,18 @@
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 8.3, decision ledger and record hygiene: ✅ COMPLETE (2026-12-09).
-- **Last commit:** the Phase 8.3 commit "docs: phase 8.3 decision ledger, status board, phase checklist, record hygiene
-  (A9)" (its hash is in `git log`; a commit cannot contain its own hash). Before it: `e8fd3be` "docs: phase 8.2 record
-  consolidation, paper catalogue, dataset registry, project state handoff".
-- **Next action:** Phase 8.5 (see PHASE CHECKLIST): audit Girija palm and nail-bed folders; screen the three dataset
-  leads; complete the exclusion log.
-- **Open PI decisions:** D-012 (Claim 1b: v3 registration or negative write-up); D-047 (check of the one further
-  uploaded PDF, Desai); D-053 (review of the precision-aware reproduction check, Phase 8.1).
+- **Current phase:** 8.3 addendum (Girija archive and record, Liao 2026, dataset leads): ✅ COMPLETE (2026-12-09).
+- **Last commit:** the commit "docs: phase 8.3 addendum" (hash in `git log`). Before it: `5f1bffd` "docs: phase 8.3
+  decision ledger, status board, phase checklist, record hygiene (A9)".
+- **Next action:** Phase 8.5 (see PHASE CHECKLIST): audit Girija palm and nail-bed folders; check the claimed
+  predictions and "Dataset_zip" (D-063); screen the dataset leads (D-067); complete the exclusion log.
+- **Open PI decisions:** D-012 (Claim 1b: v3 registration or negative write-up); D-053 (review of the precision-aware
+  reproduction check, Phase 8.1).
 - **Open follow-ups (not PI decisions):** D-005 (Locks simulation, not yet run); D-046 (Liao supplement unread); D-057
-  (outstanding repairs).
-- **Blocked items:** D-020 (Girija archive-vs-disk count: `Dataset.7z` not on disk).
-- **Last updated:** 2026-12-09, Phase 8.3.
+  (outstanding repairs); D-063 (Girija predictions / Dataset_zip); D-067 (locate two dataset leads).
+- **Blocked items:** D-020 (Girija archive-vs-disk count: `Dataset.7z` not found anywhere under `data\raw` on
+  2026-12-09, although the PI stated it is there).
+- **Last updated:** 2026-12-09, Phase 8.3 addendum.
 
 ## LEDGER PROTOCOL
 
@@ -54,7 +54,9 @@ section or quotes the anchor where that matters.)
 - [x] ❌ Phase 8.1 — FAILED: generalised decomposition failed its registered synthetic validation; not applied to real
   data; verdict NOT EVALUATED (D-011, D-017) (registration `47453ca`; results `19d7aa9`)
 - [x] ✅ Phase 8.2 — record consolidation, paper catalogue, dataset registry, PROJECT_STATE handoff (`e8fd3be`)
-- [x] ✅ Phase 8.3 — decision ledger, status board, phase checklist, record hygiene (D-021) (Phase 8.3 commit)
+- [x] ✅ Phase 8.3 — decision ledger, status board, phase checklist, record hygiene (D-021) (`5f1bffd`)
+- [x] ✅ Phase 8.3 addendum — Girija archive search (still 🔒) and record snapshot; Liao 2026 as paper 12; dataset
+  leads (D-062 to D-067) (commit "docs: phase 8.3 addendum")
 - [ ] ⏳ Phase 8.5 — audit Girija palm and nail-bed folders; archive-vs-disk counts; stated-vs-implemented label
   definition; screen the three dataset leads (250-fingernail set, Collings 2015 Dataverse, Kaggle Bangladesh 104)
   through the inclusion protocol; complete the exclusion log
@@ -232,6 +234,8 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Evidence: CLAUDE.md:1085; CLAUDE.md:1074; commit `e8fd3be`
 - Outcome: removed from the framing; one further PDF check outstanding (D-047)
 - Status history: 2026-12-09 ⏳ Phase 6 (UNVERIFIED); 2026-12-09 ✅ Phase 8.2
+- 2026-12-09 (Phase 8.3 addendum): the further PDF is Liao 2026 (PI); checked, no Desai text in it; D-047 closed by
+  D-064. Nothing outstanding on this entry.
 
 ### D-014 ✅ DONE — Venue: medical informatics / digital health, not an ML venue
 - Decided: 2026-12-09 · By: PI · Phase: planning chat before Phase 8.3
@@ -316,7 +320,15 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Supersedes: — · Superseded by: —
 - Evidence: PI decision in planning chat, 2026-12-09; disk listing, Phase 8.3
 - Outcome: pending the PI
-- Status history: 2026-12-09 🔒 Phase 8.3
+- Status history: 2026-12-09 🔒 Phase 8.3; 2026-12-09 🔒 Phase 8.3 addendum (re-searched, still not found)
+- 2026-12-09 (Phase 8.3 addendum): the PI stated `Dataset.7z` is in `data\raw\girija`. Searched with
+  `Get-ChildItem -Recurse -Force -Include *.7z,*.zip,*.rar` over `data\raw\girija` and all of `data\raw`: no archive.
+  Also searched the whole repo (only a `.venv` test-fixture zip) and `Downloads` recursively for `Dataset*.7z|zip`:
+  none. `data\raw\girija` holds only the extracted `Dataset\` folder (Eye, Nail Beds, Palm, Patient_Info.csv; 18,482
+  files, created on disk 2026-12-08 22:12-22:13; file modified times 2026-07-03 to 2026-08-20, all before the
+  record's "Last updated 11/11/2026", which suggests, but cannot show, that our copy predates that update). Not an A7
+  error: the Phase 8.3 "not on disk" finding stands. Stays 🔒 until the PI places the archive. A `.7z` there would be
+  git-ignored (`.gitignore:3 data/**`, checked with `git check-ignore`).
 
 ### D-021 ✅ DONE — Decision ledger, status board and phase checklist adopted (commitment A9)
 - Decided: 2026-12-09 · By: PI · Phase: 8.3
@@ -576,15 +588,15 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: rule added to the working protocol
 - Status history: 2026-12-09 ✅ Phase 8.2
 
-### D-045 ✅ DONE — Liao 2026 "recalibrated separately on each validation set" downgraded to unconfirmed
+### D-045 ⛔ SUPERSEDED — Liao 2026 "recalibrated separately on each validation set" downgraded to unconfirmed
 - Decided: 2026-12-09 · By: Claude Code, declared · Phase: 6 (main text checked Phase 8.2)
 - Earlier: Liao recalibrates separately on each validation set, so never tests transfer
 - Now: compatible with the main text but not established by it; methods are in the unread supplement
 - Why: A7, unsupported wording
-- Supersedes: — · Superseded by: —
+- Supersedes: — · Superseded by: D-065
 - Evidence: CLAUDE.md:905; commit `ff280ec`
 - Outcome: neither resolved nor withdrawn; reading in D-046
-- Status history: 2026-12-09 ✅ Phase 6
+- Status history: 2026-12-09 ✅ Phase 6; 2026-12-09 ⛔ Phase 8.3 addendum (D-065: "partially supported")
 
 ### D-046 ⏳ OPEN — Read Liao 2026 Supplementary Material 1
 - Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8.2
@@ -595,8 +607,12 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Evidence: CLAUDE.md:912
 - Outcome: pending
 - Status history: 2026-12-09 ⏳ Phase 8.2
+- 2026-12-09 (Phase 8.3 addendum): the PI asked for a new ⏳ entry "Obtain and read Liao 2026 Supplementary Material 1
+  to settle how and on what data recalibration was fitted". That is this entry, so it is not duplicated; it now
+  settles D-065 (which supersedes D-045). The supplement is not in the local paper folder; the PDF (p15) says it is
+  available at doi:10.1186/s13040-026-00588-4.
 
-### D-047 ⏳ OPEN — PI check of the one further uploaded PDF (Desai)
+### D-047 ✅ DONE — PI check of the one further uploaded PDF (Desai)
 - Decided: — · By: PI · Phase: 8.2
 - Earlier: —
 - Now: outstanding; the local SEWA protocol copy (saved 9 Dec 2026) may be that PDF, for the PI to confirm
@@ -604,7 +620,9 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Supersedes: — · Superseded by: —
 - Evidence: CLAUDE.md:1089
 - Outcome: pending
-- Status history: 2026-12-09 ⏳ Phase 8.2
+- Status history: 2026-12-09 ⏳ Phase 8.2; 2026-12-09 ✅ Phase 8.3 addendum (D-064)
+- 2026-12-09 (Phase 8.3 addendum): the PI identified the further PDF as Liao 2026, not the SEWA protocol; checked
+  (D-064). Liao contains no Desai item.
 
 ### D-048 ✅ DONE — Power ceiling on current cohorts is a standing hard constraint (7)
 - Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D5)
@@ -748,6 +766,102 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: in force
 - Status history: 2026-12-09 ✅ Phase 3
 
+### D-062 ✅ DONE — Girija licence verified from live DataPort record: Creative Commons Attribution
+- Decided: 2026-12-09 · By: PI · Phase: 8.3 addendum
+- Earlier: licence page "Access denied" (Phase 2, criterion 4 NOT VERIFIED); then "CC BY, read by the PI" (D-007)
+  without a saved record
+- Now: record snapshot, as stated on the page on 2026-12-09: DOI 10.21227/n7km-nr64; title "Dataset for
+  Non-Invasive Anemia Screening Using Conjunctiva, Palm, and Nail-Bed Images"; authors R Girija, Manpreet Kaur, Dogga
+  Pavan Sekhar (Manav Rachna); date created 08/19/2026; last updated 11/11/2026; data format *.7z; file Dataset.7z
+  1018.69 MB; a "Dataset_zip" folder also listed. Abstract: 1,485 participants, 166 anaemic and 1,318 non-anaemic
+  (these sum to 1,484: the off-by-one is in the authors' abstract); Hb range 6.0-18.7 g/dL; "WHO definition Hb < 12
+  g/dL"; claims "participant metadata, and automated screening predictions". Metadata CSV columns stated: Patient ID,
+  Laboratory Hemoglobin (Hb), Class. Licence: Creative Commons Attribution
+- Why: B1/B5 need the licence and record on file, not only a statement
+- Supersedes: — · Superseded by: —
+- Evidence: PI screenshot `docs/evidence/girija_dataport_2026-12-09.png.png` (781,985 bytes; note the doubled
+  extension). It is LOCAL ONLY: `.gitignore:27 *.PNG` ignores it and the pre-commit guard blocks PNG everywhere, so it
+  is not committed. Every fact above was checked against the screenshot (a public web page, no patient imagery
+  beyond the depositors' own structure thumbnail). The page also says data came from "a voluntarily organized blood
+  donation camp" at Manav Rachna Educational Institutions, Faridabad, which fits the donor-cut class
+- Outcome: recorded. Conflicts with the disk audit, to settle in Phase 8.5: stated 1,485 participants vs 1,479 rows
+  (Phase 2); stated WHO Hb < 12 vs implemented class Hb < 12.5 (protocol B.2); claimed predictions vs none found
+  (Phase 2 audit section D)
+- Status history: 2026-12-09 ✅ Phase 8.3 addendum
+
+### D-063 ⏳ OPEN — Phase 8.5: check the claimed "automated screening predictions" and the "Dataset_zip" folder
+- Decided: 2026-12-09 · By: PI · Phase: 8.3 addendum
+- Earlier: Phase 2 found no prediction columns in the extracted files (`docs/phase_reports/phase2_dual_dataset_audit.md`
+  section D)
+- Now: check whether the deposit (archive or "Dataset_zip") holds the predictions the abstract claims and what
+  "Dataset_zip" contains. If per-participant probabilities exist, their calibration is assessable directly
+  (reproductions roadmap item)
+- Why: the abstract claims an artefact the disk copy lacks
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-09; D-062
+- Outcome: pending (depends partly on D-020)
+- Status history: 2026-12-09 ⏳ Phase 8.3 addendum
+
+### D-064 ✅ DONE — The unchecked further PDF is Liao 2026; checked
+- Decided: 2026-12-09 · By: PI (identification); Claude Code (check) · Phase: 8.3 addendum
+- Earlier: D-047: one further PDF unchecked, possibly the SEWA protocol copy
+- Now: it is Liao H-C et al., BioData Min 2026;19:74 (`<user Downloads>/Anemia Super 11/s13040-026-00588-4.pdf`, 17
+  pp). Read pp 1, 9, 10, 14, 15 (pypdf text). It contains no "Desai" or "SEWA" text. Added to the paper catalogue as
+  paper 12 (out of domain)
+- Why: closes D-047 and the last open item of D-013
+- Supersedes: — · Superseded by: —
+- Evidence: local PDF pp 1, 9-10, 14-15; PI decision in planning chat, 2026-12-09
+- Outcome: D-047 ✅; D-013 annotated
+- Status history: 2026-12-09 ✅ Phase 8.3 addendum
+
+### D-065 ✅ DONE — Liao 2026 recalibration: PARTIALLY SUPPORTED by the main text
+- Decided: 2026-12-09 · By: PI on Claude Code check · Phase: 8.3 addendum
+- Earlier: "recalibrated separately on each validation set" (Phase 6 and before), then "unconfirmed" (D-045)
+- Now: PARTIALLY SUPPORTED. p10: calibration "was further evaluated and optimized across the independent testing
+  cohorts. Following post-hoc recalibration..."; only post-recalibration Brier (0.06306 internal, 0.06326 external)
+  and scaled Brier (0.21283, 0.22516) are reported; pre-recalibration calibration is not reported. (The "21.28% and
+  22.52% reduction" on p10 is the scaled Brier itself, i.e. against a prevalence-only reference, not a before/after
+  comparison.) The recalibration data and whether a separate fit was made per set are in Supplementary Material 1,
+  unread
+- Why: the main text was read for exactly these statements
+- Supersedes: D-045 · Superseded by: —
+- Evidence: local PDF p10; settled by D-046
+- Outcome: wording corrected in CLAUDE.md ("Why this is novel", catalogue note), `docs/PROJECT_STATE.md` (sources
+  table, E3), dated lines appended in `docs/prior_art_v1.md` and `docs/source_verification_v1.md`; historical records
+  (changelog, adherence log, Phase 6 A7 row, Phase 8.2 report) left as written
+- Status history: 2026-12-09 ✅ Phase 8.3 addendum
+
+### D-066 ✅ DONE — How Liao 2026 is used: supporting evidence for Claim 1 (out of domain)
+- Decided: 2026-12-09 · By: PI · Phase: 8.3 addendum
+- Earlier: "the one anaemia imaging study that reports calibration"
+- Now: cited as supporting evidence for Claim 1 on three points: (a) calibration is reported only after post-hoc
+  recalibration on the evaluation cohorts (p10), which hides any transfer miscalibration; (b) the limitations section
+  (p15) states the net-benefit advantage "is conditional on the current cohort prevalence (~9%) and would expectedly
+  shrink in a lower-prevalence community screening setting"; (c) in the disease-free subgroup AUROC stays 0.81 while
+  PPV falls to 0.16 internal / 0.12 external (p9 Table 2, p14). Its "external" validation is a different branch
+  (Jingjhou) of the same hospital system (Tri-Service General Hospital) with near-identical prevalence (8.8% vs 9.0%,
+  p4 Table 1, p10), so it does not test prior shift. Anaemia is Hb ≤ 10 g/dL (p1, p5): an example of cutoff
+  heterogeneity for Claim 2's definition axis. Chest X-ray, not a surface photo: not part of the 26-study photo-based
+  audit
+- Why: positioning (A4) with the limits stated (A2)
+- Supersedes: — · Superseded by: —
+- Evidence: local PDF pp 1, 4, 5, 9, 10, 14, 15
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 8.3 addendum
+
+### D-067 ⏳ OPEN — Phase 8.5: locate the two unidentified dataset leads, or log them "not locatable"
+- Decided: 2026-12-09 · By: PI · Phase: 8.3 addendum
+- Earlier: registry lists both as "LEAD, UNVERIFIED"
+- Now: Phase 8.5 tries to locate by web search (a) the ~250-fingernail-image set with clinical Hb (~27% anaemic at
+  Hb < 12) and (b) the Kaggle set of 104 conjunctiva images from three Bangladeshi hospitals. A lead that cannot be
+  pinned to a stable identifier (DOI, repository URL or dataset page) goes into the exclusion log as "not locatable",
+  with the searches tried. Collings 2015 (Harvard Dataverse, CC0) is identifiable and is screened normally
+- Why: the scarcity claim rests on a complete exclusion log
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-09
+- Outcome: pending
+- Status history: 2026-12-09 ⏳ Phase 8.3 addendum
+
 ### Unsourced — PI to confirm
 
 Items that look like decisions but have no earlier source in the repository. They first appear in the Phase 8.3 prompt
@@ -756,6 +870,8 @@ Items that look like decisions but have no earlier source in the repository. The
   "retrospective dose-response fit" (ARCHIVE), not a fold-repeat.
 - Phase 8.5 "stated-vs-implemented label definition" and Claim 2 "Girija label discrepancy". The repo records the
   implemented class rule (Hb < 12.5 donor cut, protocol B.2) but no stated definition to compare it with.
+  2026-12-09 (Phase 8.3 addendum): a stated definition now exists: the DataPort abstract says "WHO definition, Hb <
+  12 g/dL" (D-062), against the implemented 12.5 cut. The item is now sourced; still awaiting PI confirmation as a task.
 - Claim 3 "within-participant repeats as noise floor". The repo plans within-person feature stability for SEWA's
   indoor/outdoor repeats (plan v1 section 5.3); no source names Girija's multiple nail images or any repeat as a noise
   floor.
@@ -910,7 +1026,13 @@ doi:10.1186/s13040-026-00588-4), so its main text is now verified from the PDF. 
 the model was further evaluated and optimized across the independent testing cohorts. Following post-hoc
 recalibration...", with curves in Supplementary Figure 1 and methods "in the Supplementary material". The wording is
 compatible with recalibration fitted on the testing cohorts but does not establish it. **OUTSTANDING: the supplement
-(Supplementary Material 1) has not been read.** The disputed claim stays unconfirmed, neither resolved nor withdrawn.
+(Supplementary Material 1) has not been read.**
+*Phase 8.3 addendum (D-065, D-066):* the claim is PARTIALLY SUPPORTED by the main text. Calibration was recalibrated
+post hoc and "evaluated and optimized across the independent testing cohorts"; only post-recalibration Brier (0.06306
+internal, 0.06326 external) and scaled Brier (0.21283, 0.22516) are reported, and no pre-recalibration calibration.
+What data the recalibration was fitted on, and whether each set got its own fit, is in the unread supplement (D-046).
+Its "external" set is another branch of the same hospital system at near-identical prevalence (8.8% vs 9.0%), so it
+does not test prior shift. Liao is paper 12 in the catalogue (out of domain) and supports Claim 1 (D-066).
 
 ## Foundational papers: the eleven (catalogue added 2026-12-09, Phase 8.2)
 
@@ -935,6 +1057,13 @@ web. The file names carry online-first years; where the issue year differs, the 
 | 10 | Meulenbeld A, Toivonen J, Vinkenoog M, Brits T, Swanevelder R, de Clippel D, Compernolle V, Karki S, Welvaert M, van den Hurk K, van Rosmalen J, Lesaffre E, Janssen M, Arvas M. Predicting haemoglobin deferral using machine learning models: can we use the same prediction model across countries? *Vox Sang.* 2024;119:758-763. doi:10.1111/vox.13643 | cross-country transport (short report) |
 | 11 | Ghahroudi MH, Mohammadzadeh N, Ghadiri Bidhendi H. Applications of machine learning in noninvasive anemia diagnosis: a systematic review based on Cross-Industry Standard Process for Data Mining. *Health Sci Rep.* 2026;9:e73219. doi:10.1002/hsr2.73219 | field review: calibration unused, analysis-domain bias |
 
+**Additional paper (added 2026-12-09, Phase 8.3 addendum; D-064, D-066).** Out of domain (chest X-ray, not
+photo-based): not part of the 26-study photo-based audit.
+
+| # | Citation (verified from local PDF) | Role in this project |
+|---|---|---|
+| 12 | Liao H-C, Tsai D-J, Chang S-Y, Lin C, Lin S-H, Fang W-H. Chest-X-ray based deep feature-driven framework for anemia detection insights from a large hospital cohort. *BioData Min.* 2026;19:74. doi:10.1186/s13040-026-00588-4 (licence CC BY-NC-ND 4.0, p1) | supporting evidence for Claim 1 (calibration shown only after recalibration on the evaluation cohorts; prevalence-conditional net benefit; PPV collapse at stable AUROC); Hb ≤ 10 g/dL cutoff (Claim 2 definition axis) |
+
 All eleven verified from the local PDF (11/11). Content claims checked against the PDFs this phase: Garcia-Casal (1968
 expert group, five studies, predominantly Caucasian, p2; venous HemoCue CI width < 3 g/L, capillary >= 12 g/L, device
 bias up to 4 g/L, p6; survey gap median 16 pp, range 1-31, BRINDA vs DHS, p7), Locks (n = 200; 51.1% vs 37.5%, p1, p2,
@@ -947,7 +1076,8 @@ PI's disk all along as one of the eleven. Both phases searched the web and never
 and that was the error. Garcia-Casal is now VERIFIED from the local PDF, and so are the U5 HemoCue and survey figures,
 which come from the same paper. Rule from now on: **check the local catalogue before the web.**
 
-**Other local PDFs (not among the eleven), recorded so they are not mistaken for sources:** Liao 2026 (verified above);
+**Other local PDFs (not among the eleven), recorded so they are not mistaken for sources:** Liao 2026 (now paper 12
+above, out of domain);
 Haggenmüller et al. 2023 *Commun Med* (doi:10.1038/s43856-023-00267-z; Sanguina fingernail app, Bihar); Chen et al.
 2018 *Med Biol Eng Comput* (doi:10.1007/s11517-018-1927-8; retinal OCT); a 2014 *J Am Geriatr Soc* item (Hammer,
 doi:10.1111/jgs.12623); Desai S et al., SEWA Rural **protocol**, medRxiv 10.1101/2025.04.10.25325591 (posted 10 Apr
@@ -1088,6 +1218,7 @@ project. It is not among them. It could not be found in PubMed or by exact-title
 not the source literature. It remains **DO NOT CITE** and must be removed from any framing that describes what this
 project re-examines. One further PDF, uploaded separately, has not yet been checked by the principal investigator; that
 check is outstanding.
+*2026-12-09, Phase 8.3 addendum:* the further PDF is Liao 2026 (PI); checked, no Desai text (D-064). Not outstanding.
 
 *Evidence found this phase, recorded under A7 without overriding the PI's statement:*
 - The earliest local occurrence of the Desai figures (MAE 1.12 g/dL; sensitivity and specificity 70%) is the
@@ -1140,7 +1271,7 @@ currently exist". Cite it in the limitations section.
 | Dataset | Status | Key facts |
 |---|---|---|
 | Eyes-Defy-Anemia (IEEE DataPort, doi:10.21227/t5s2-4j73, CC BY 4.0) | **INCLUDED WITH RESTRICTIONS** (R-ED1-5) | 218 participants (217 with lab Hb), one intact 12 MP eye photo each (Samsung S6 + magnifier + own LED), 3 hand masks; India 95 / Italy 123; WHO prevalence 41.9% (India 71.6%, Italy 18.9%); ages 19-88. Local `data/raw/eyes_defy/`. **Phase 3:** all 642 masks usable after repair; Italy 1-31 is a white-background mask batch AND an anaemia-rich recruitment batch (67.7% vs 2.2% in Italy 32-123). |
-| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **SCOPED (from 2026-12-09):** EXCLUDED for label-dependent analysis (Hb heap; criterion 1), INCLUDED for label-free analysis under B6 | **Licence now VERIFIED: Creative Commons Attribution, read by the PI from the live DataPort record (2026-12-09).** That closes the Phase 2 criterion-4 gap ("Access denied"). The deposit holds conjunctiva, both palms and up to 10 nail-bed images per participant; **only the eye (conjunctiva) images have been audited**, and palm and nail images need the Phase 2 audit (B1) before any use. Defects (unchanged): 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class; duplicates found in all three sites); conjunctiva = pre-cropped regions, no EXIF. Local `data/raw/girija/` untracked. |
+| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **SCOPED (from 2026-12-09):** EXCLUDED for label-dependent analysis (Hb heap; criterion 1), INCLUDED for label-free analysis under B6 | **Licence now VERIFIED: Creative Commons Attribution, read by the PI from the live DataPort record (2026-12-09).** Evidence: PI screenshot `docs/evidence/girija_dataport_2026-12-09.png.png` (local only; PNG is git-ignored and blocked by the guard) and record snapshot in D-062 (stated: 1,485 participants, WHO Hb < 12, "automated screening predictions"; all three conflict with the disk audit; to settle in Phase 8.5, D-063). That closes the Phase 2 criterion-4 gap ("Access denied"). The deposit holds conjunctiva, both palms and up to 10 nail-bed images per participant; **only the eye (conjunctiva) images have been audited**, and palm and nail images need the Phase 2 audit (B1) before any use. Defects (unchanged): 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class; duplicates found in all three sites); conjunctiva = pre-cropped regions, no EXIF. Local `data/raw/girija/` untracked. |
 | CP-AnemiC (Mendeley, doi:10.17632/m53vz6b7fx) | **EXCLUDED / DROPPED** (2026-12-05) | see below; still used in 2025 publications (see the CP-AnemiC section) |
 | SEWA Rural (Hugging Face, gated) | **PENDING** | requested 2026-12-05; maintainers emailed 2026-12-08. Protocol: medRxiv 10.1101/2025.04.10.25325591 |
 | NiADA (NRS Medical College, Cureus 2025) | **PENDING** (release not established) | 2,476 participants reported |
@@ -2268,6 +2399,19 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
   README.md or docs/; Eyes-Defy loaders already exclude `__MACOSX`, `.DS_Store` and `._*` files (D-018).
 - **Invalidated:** commit `19d7aa9`'s message ("validated and applied, claim 1b verdict"): validation failed, not
   applied, verdict not evaluated (D-017); "`test_decomposition.py` has 12 tests" (11).
+
+### 2026-12-09: Phase 8.3 addendum (Girija archive and record; Liao 2026; dataset leads; documentation only)
+
+- No data opened, no computation. Ledger: D-062 to D-067 added; D-045 ⛔ (superseded by D-065); D-047 ✅ (D-064);
+  D-013, D-020 and D-046 annotated with dated lines; the "Unsourced" label-definition item is now sourced (D-062).
+- **Girija archive:** `Dataset.7z` NOT found under `data/raw` (or the repo, or Downloads) despite the PI's statement;
+  D-020 stays 🔒. Disk-copy file dates (2026-07-03 to 2026-08-20) all precede the record's 11/11/2026 update.
+- **Girija record** (D-062): CC BY; abstract states 1,485 participants, WHO Hb < 12 and automated predictions, all at
+  odds with the disk audit (Phase 8.5, D-063). Screenshot kept local (PNG).
+- **Liao 2026** = the "further PDF"; catalogued as paper 12 (out of domain); recalibration claim now PARTIALLY
+  SUPPORTED (D-065); used as supporting evidence for Claim 1 (D-066).
+- **Invalidated:** "the further PDF may be the SEWA protocol copy" (it is Liao); "the Girija stated label definition is
+  unknown" (WHO Hb < 12, stated in the abstract).
 
 ## ARCHIVE — superseded plans (verbatim, do not act on)
 

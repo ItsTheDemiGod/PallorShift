@@ -170,7 +170,7 @@ Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative co
 | Hong et al., Biophotonics Discovery 2025 (PMC12176424) | Grayscale radiomics, AUC only; phones compared by Kruskal-Wallis (p = 0.368); shape features excluded; no colour-vs-radiomics comparison | the structural-robustness argument from principle (Claim 3 measures it) |
 | Ramos-Soto et al., Sci Rep 2025;15:44142 | ViT on Eyes-Defy, 98.47% accuracy, augment-then-split (217 → 651), no calibration | data scarcity statement (limitations); an example of the leakage design |
 | Ghahroudi et al., Health Sci Rep 2026;9:e73219 | 58 records; calibration not utilised; 46% (28/61) high RoB in the analysis domain | the field gap |
-| Liao et al., BioData Min 2026;19:74 | Chest X-ray, n = 305,793; post-hoc recalibration evaluated on testing cohorts (supplement unread) | the one anaemia imaging study that reports calibration |
+| Liao et al., BioData Min 2026;19:74 (paper 12; out of domain) | Chest X-ray, n = 305,793; calibration reported only after post-hoc recalibration "across the independent testing cohorts" (Brier 0.06306 / 0.06326; no pre-recalibration figures; fit data in the unread supplement); "external" = another branch, prevalence 8.8% vs 9.0%; Hb ≤ 10 g/dL | supporting evidence for Claim 1 (CLAUDE.md D-065, D-066) |
 | Jung et al. 2017 Thm 4.1; Vergouwe 2010; Nieboer 2016; Spisak 2022 | AUROC under score noise; case-mix vs coefficients; partial confounder test | cited, not claimed (Claim 1b; Claim 2 method) |
 | Locks 2024; Garcia-Casal 2023; Brehm 2024 | Instrument-driven prevalence shift; WHO cutoff history; HemoCue error | Claim 2 background and the instrument simulation |
 | Eyes-Defy depositors (Dimauro et al.) | the dataset | required data citation |
@@ -188,9 +188,9 @@ against Claim 1's strong form (CLAUDE.md D-016).
 
 | # | Error / open item | Status |
 |---|---|---|
-| E1 | **Desai et al. 2026** was presented in CLAUDE.md as a published robustness claim this project re-examines. It is absent from the eleven PDFs, PubMed, exact-title search and a medRxiv-targeted web search. PI assessment: probable origin is Claude. The figures first appear locally in a secondary "literature analysis" document (8 Dec 2026). The only real Desai item is the 2025 SEWA protocol (no results). | Removed from the framing; DO NOT CITE. **Outstanding:** the PI's check of one further PDF |
+| E1 | **Desai et al. 2026** was presented in CLAUDE.md as a published robustness claim this project re-examines. It is absent from the eleven PDFs, PubMed, exact-title search and a medRxiv-targeted web search. PI assessment: probable origin is Claude. The figures first appear locally in a secondary "literature analysis" document (8 Dec 2026). The only real Desai item is the 2025 SEWA protocol (no results). | Removed from the framing; DO NOT CITE. The further PDF is Liao 2026, checked (Phase 8.3 addendum, D-064): nothing outstanding |
 | E2 | Garcia-Casal 2023 marked UNVERIFIED in Phases 6 and 7.1 while it sat on disk as one of the eleven (web searched before local) | CORRECTED Phase 8.2 |
-| E3 | Liao 2026 "recalibrated separately on each validation set" stated without support | Downgraded in Phase 6; main text checked Phase 8.2; **supplement unread (outstanding)** |
+| E3 | Liao 2026 "recalibrated separately on each validation set" stated without support | Downgraded in Phase 6; main text checked Phase 8.2; PARTIALLY SUPPORTED by the main text (Phase 8.3 addendum, D-065); **supplement unread (outstanding, D-046)** |
 | E4 | Phase 4 stored censored probabilities (clip 1e-12): Girija baseline (a, b) reported as (0.35, 1.24), truly (0.003, 1.02); strong-perturbation slopes biased | CORRECTED Phase 8 / 8.1 (AUROC verdicts unaffected) |
 | E5 | Phase 5's "size 0.19" for the fixed-model block test was one source draw; the average is 0.07-0.09 | CORRECTED Phase 5b |
 | E6 | Phase 2's "30 misaligned Eyes-Defy masks" was an artefact of the check itself | CORRECTED Phase 3 |
