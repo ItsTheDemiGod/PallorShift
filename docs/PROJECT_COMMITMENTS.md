@@ -1,0 +1,124 @@
+# PROJECT_COMMITMENTS.md
+
+Standing commitments for PallorShift. Every phase must verify adherence and
+report any breach in its phase report. These are not aspirations; a phase that
+violates one without declaring it is defective.
+
+## Part A — Research conduct
+
+**A1. No claim without power.**
+Every reported result carries its achieved power, confidence interval, or both.
+Anything underpowered is reported as INCONCLUSIVE with the minimum detectable
+effect stated. An underpowered null is never reported as evidence of no effect.
+
+**A2. No result without its limitation adjacent to it.**
+Limitations are stated where the result is stated, not quarantined in a closing
+section where reviewers discount them.
+
+**A3. No quiet drift.**
+If the project moves away from what was agreed, it is named explicitly and
+unprompted in the phase report. The user should never have to catch a change of
+direction.
+
+**A4. Prior art is checked before a claim is written, not after.**
+Every claim gets a literature search before it enters the manuscript. Two
+competing works (Hong et al.; Islomova et al.) surfaced late in this project by
+luck. That must not recur.
+
+**A5. Negative results are reported as findings.**
+A null, a failed experiment, or a result that weakens a favoured claim is
+written up at the same weight as a positive. A paper about measurement honesty
+cannot be selective about which of its own results it believes.
+
+**A6. The pipeline is derived, not assumed.**
+The final recommended screening pipeline reports what the evidence supports,
+including a recommendation that contradicts the original hypothesis.
+
+**A7. Our own errors are reported, not quietly fixed.**
+Where a later phase finds an earlier phase was wrong — as Phase 3 found Phase
+2's mask-misalignment flag was a fault in its own check — the correction is
+stated plainly in the report and in CLAUDE.md, with what was wrong and why.
+
+## Part B — Dataset correctness policy
+
+The audited public datasets in this field contain serious defects. The policy is
+to repair what can legitimately be repaired, use what survives, exclude what
+cannot be repaired from the uses it cannot support, and document everything.
+Excluding a dataset is a last resort, not a first response.
+
+**B1. Audit before build, always.**
+No feature extraction, model fitting or analysis on any dataset before it has
+passed the audit in docs\dataset_inclusion_protocol_v1.md. Two of the first
+three datasets audited shared photographs across participants with conflicting
+haemoglobin; one shipped a label that was a blood-donor deferral decision. The
+audit is cheap and has caught something every time.
+
+**B2. Classify every defect as repairable or not, explicitly.**
+REPAIRABLE: duplicates, corrupt files, zero-byte files, crop padding, wrong or
+ambiguous label definitions derivable from a recorded continuous value,
+misaligned or missing masks, format and encoding faults, unverified licences.
+NOT REPAIRABLE: values that were never measured; missing variables that cannot
+be inferred; identity assignments that no longer exist.
+
+**B3. Repair the repairable, then re-test.**
+Every repair produces new files in data\interim\ or data\processed\. data\raw\
+is immutable. Every repair is recorded in docs\repair_log.md with the decision,
+its rationale, how many participants or images it affected, and how to reverse
+it. After repair, the affected analyses are re-run and the before-and-after
+difference reported.
+
+**B4. Never impute the outcome variable.**
+No imputation, correction or model-based reconstruction of haemoglobin or the
+anaemia label. Label-noise correction methods repair labels that are WRONG; they
+cannot recover values that were never measured. Imputing the outcome and then
+evaluating against it is circular.
+
+**B5. Selection on the outcome must be declared and quantified.**
+Where a subset is retained on the basis of its outcome value — for example,
+excluding a heaped haemoglobin value — the resulting distortion to prevalence
+and distribution is reported, and the analysis is presented as conditional on
+that selection.
+
+**B6. A dataset excluded from analysis may still serve as evidence.**
+Girija is excluded as an analysis dataset and retained as a diagnostic one. A
+dataset too broken to support a claim about screening can still support a claim
+about the state of the field's data. State the role explicitly; never let a
+diagnostic result be read as a screening result.
+
+**B7. Report the defect's cost, not only its existence.**
+Where a defect can be quantified, quantify it: augmentation leakage inflated
+AUROC by +0.069 and improved the apparent calibration slope from 0.54 to 0.91.
+"The dataset has duplicates" is an observation; "the duplicates buy you this much
+false performance" is a finding.
+
+**B8. Masking is mandatory for any cropped dataset.**
+Colour features are computed within a validated tissue mask, never over padding
+or background. Fill-only features reached AUROC 0.654 on Girija. Colour is read
+from the source photograph, never from mask cut-outs, which can differ from the
+original by tens of grey levels.
+
+**B9. Limitations are stated and the findings still lead.**
+Every dataset limitation is declared. The paper's emphasis remains on what was
+found. A limitation is not a retraction.
+
+## Part C — Scope
+
+**C1. The three claims do not change without explicit agreement.**
+Claim 1: calibration transfers worse than discrimination, and the field's
+metrics are structurally blind to it.
+Claim 2: the label instrument is part of the domain.
+Claim 3: chromatic features carry the shift; structural features carry the
+physiology.
+
+**C2. Geography.**
+India-specific framing was the original intent and was released on 2026-12-09
+because sufficient Indian data is not publicly available. Datasets from any
+country are in scope. India-relevant material is retained where it is genuine.
+
+**C3. The deliverable.**
+A journal paper testing the three claims, and a novel screening pipeline derived
+from the findings.
+
+## Adherence log
+Each phase appends: phase name, date, commitments verified, any breach and its
+resolution.

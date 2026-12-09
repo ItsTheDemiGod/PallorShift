@@ -687,6 +687,7 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - CLAUDE.md must be updated at the end of every phase with what was done, what was found, what changed, and anything that
   invalidates an earlier assumption. Phase reports go in `docs/phase_reports/`.
 - Keep a dated changelog section at the bottom of CLAUDE.md.
+- **Standing commitments (from 2026-12-09):** `docs/PROJECT_COMMITMENTS.md` (A1-A7 research conduct, B1-B9 dataset correctness, C1-C3 scope). **Every phase report must end with an adherence section** that checks each commitment and declares any breach with its resolution; the phase also appends an entry to the commitments document's adherence log. A phase that breaches a commitment without declaring it is defective.
 - Random seed 42 everywhere. Record library versions for anything that affects numerical results.
 - Git: remote `origin` = `https://github.com/ItsTheDemiGod/PallorShift.git` (added Phase 0.1 at the author's request).
   Everything pushed there is effectively public and permanent: the pre-commit guard must be installed before committing.
