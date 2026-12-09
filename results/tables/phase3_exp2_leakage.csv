@@ -1,0 +1,91 @@
+scope,name,metric,value,ci_low,ci_high,n_rows,n_participants
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,auroc,0.80085,0.77121,0.82675,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,accuracy,0.85888,0.85079,0.86732,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,sensitivity,0.21947,0.1751,0.26384,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,specificity,0.97397,0.96745,0.97999,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,calibration_intercept,-0.11984,-0.29045,0.06092,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,calibration_slope,0.91052,0.78988,1.0373,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,ici,0.01322,0.00856,0.02315,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,mean_predicted,0.15255,0.14597,0.15898,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split,prevalence,0.15255,0.15223,0.15292,11380.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,auroc,0.74249,0.71155,0.77223,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,accuracy,0.84745,0.83821,0.85669,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,sensitivity,0.18664,0.14055,0.23041,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,specificity,0.9664,0.95859,0.97382,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,calibration_intercept,-0.57369,-0.77193,-0.38547,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,calibration_slope,0.59273,0.46737,0.71596,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,ici,0.02685,0.01905,0.04078,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,mean_predicted,0.15233,0.14525,0.15929,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug,prevalence,0.15255,0.15223,0.15292,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,auroc,0.73186,0.69784,0.76175,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,accuracy,0.84815,0.83972,0.85694,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,sensitivity,0.18894,0.14747,0.23041,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,specificity,0.96682,0.95971,0.97389,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,calibration_intercept,-0.65177,-0.85884,-0.45503,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,calibration_slope,0.53784,0.40978,0.6629,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,ici,0.03118,0.02276,0.04502,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,mean_predicted,0.15122,0.14424,0.15798,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups,prevalence,0.15255,0.15223,0.15292,2845.0,1428.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,auroc,0.73108,0.69676,0.76194,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,accuracy,0.83719,0.82698,0.84754,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,sensitivity,0.17606,0.13442,0.22069,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,specificity,0.95991,0.95141,0.96811,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,calibration_intercept,-0.70827,-0.90381,-0.51359,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,calibration_slope,0.49685,0.37676,0.62025,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,ici,0.03731,0.02657,0.05124,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,mean_predicted,0.15719,0.14952,0.16438,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,C_participant_split_dedup,prevalence,0.15656,0.15339,0.15953,2721.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,auroc,0.05836,0.04896,0.06872,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,accuracy,0.01142,0.00685,0.01625,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,sensitivity,0.03283,0.01266,0.05645,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,specificity,0.00757,0.00373,0.01192,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,calibration_intercept,0.45385,0.35135,0.58406,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,calibration_slope,0.31779,0.25293,0.40254,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,ici,-0.01363,-0.0254,0.00032,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,mean_predicted,0.00022,-0.0016,0.00206,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus A0_image_split_train_aug,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,auroc,0.06899,0.058,0.08087,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,accuracy,0.01072,0.00562,0.01583,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,sensitivity,0.03053,0.01037,0.04955,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,specificity,0.00715,0.00291,0.01185,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,calibration_intercept,0.53193,0.42304,0.66082,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,calibration_slope,0.37268,0.30307,0.45337,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,ici,-0.01795,-0.03038,-0.00285,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,mean_predicted,0.00134,-0.00077,0.00365,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus B_participant_split_dups,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,auroc,0.06977,0.05624,0.08549,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,accuracy,0.02168,0.01523,0.02847,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,sensitivity,0.04341,0.0176,0.06935,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,specificity,0.01406,0.00829,0.01966,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,calibration_intercept,0.58844,0.47393,0.72533,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,calibration_slope,0.41367,0.33311,0.4938,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,ici,-0.02409,-0.03633,-0.00696,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,mean_predicted,-0.00464,-0.00756,-0.00149,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A_augment_then_split minus C_participant_split_dedup,prevalence,-0.00401,-0.00692,-0.00085,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,auroc,0.01063,0.0004,0.02103,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,accuracy,-0.0007,-0.00702,0.00527,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,sensitivity,-0.0023,-0.02765,0.02074,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,specificity,-0.00041,-0.00581,0.00498,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,calibration_intercept,0.07808,0.02001,0.14104,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,calibration_slope,0.05489,0.02038,0.09248,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,ici,-0.00433,-0.00886,0.00062,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,mean_predicted,0.00111,-0.00157,0.00379,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus B_participant_split_dups,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,auroc,0.01141,-0.00093,0.02579,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,accuracy,0.01026,0.00245,0.01704,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,sensitivity,0.01058,-0.02141,0.03834,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,specificity,0.00649,0.00016,0.01254,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,calibration_intercept,0.13458,0.04396,0.22911,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,calibration_slope,0.09588,0.03848,0.15233,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,ici,-0.01046,-0.01619,-0.00332,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,mean_predicted,-0.00486,-0.00824,-0.00124,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,A0_image_split_train_aug minus C_participant_split_dedup,prevalence,-0.00401,-0.00692,-0.00085,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,auroc,0.00078,-0.01195,0.01455,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,accuracy,0.01096,0.00325,0.01765,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,sensitivity,0.01288,-0.01558,0.04111,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,specificity,0.00691,0.00023,0.01299,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,calibration_intercept,0.0565,-0.02844,0.14282,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,calibration_slope,0.04099,-0.01247,0.08926,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,ici,-0.00613,-0.01129,0.00143,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,mean_predicted,-0.00598,-0.00945,-0.00259,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,B_participant_split_dups minus C_participant_split_dedup,prevalence,-0.00401,-0.00692,-0.00085,,

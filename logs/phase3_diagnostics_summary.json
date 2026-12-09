@@ -1,0 +1,81 @@
+{
+ "scope": "DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim",
+ "exp1": {
+  "permutation": {
+   "tissue_only": {
+    "observed_auroc": 0.7304989229973655,
+    "null_mean": 0.49433277752668076,
+    "null_p95": 0.5358395530744455,
+    "permutation_p": 0.004975124378109453,
+    "n_perm": 200
+   },
+   "fill_only": {
+    "observed_auroc": 0.6541538912573446,
+    "null_mean": 0.500308991852241,
+    "null_p95": 0.5439150369112623,
+    "permutation_p": 0.004975124378109453,
+    "n_perm": 200
+   },
+   "fill_geometry_only": {
+    "observed_auroc": 0.6085003807173774,
+    "null_mean": 0.4927432824760066,
+    "null_p95": 0.539253692144192,
+    "permutation_p": 0.004975124378109453,
+    "n_perm": 200
+   },
+   "fill_values_only": {
+    "observed_auroc": 0.6473335532128882,
+    "null_mean": 0.5019428191002039,
+    "null_p95": 0.5483406219333926,
+    "permutation_p": 0.004975124378109453,
+    "n_perm": 200
+   }
+  },
+  "fill_area": {
+   "fill_area_frac_mean": 0.47025875490268493,
+   "fill_area_frac_median": 0.5180623341095678,
+   "fill_area_frac_iqr": [
+    0.3877476389723263,
+    0.5882413279640644
+   ],
+   "images_without_fill": 51,
+   "n": 1366,
+   "cases": 213,
+   "nonzero_fill_share_within_8px_of_tissue_median": 0.8215249662618084,
+   "nonzero_share_of_far_fill_pixels_median": 0.014221735101691134,
+   "nonzero_share_of_far_fill_pixels_p95": 0.033846980650550175
+  },
+  "n_tissue_features": 191,
+  "n_fill_features": 202
+ },
+ "exp2": {
+  "augmentations": [
+   "identity",
+   "hflip",
+   "vflip",
+   "rot15"
+  ],
+  "rows_augmented": 11380,
+  "images": 2845,
+  "participants_with_dups": 1428,
+  "participants_dedup": 1366,
+  "share_of_augmented_rows_feature_identical_to_original": {
+   "hflip": 1.0,
+   "vflip": 1.0,
+   "rot15": 0.0
+  },
+  "expansion_factor": 4
+ },
+ "exp3_cliff": {
+  "prev_at_hb_lt_13_0": 0.2020497803806735,
+  "prev_at_hb_lt_13_1": 0.8989751098096632,
+  "jump_pp": 69.69253294289896,
+  "share_exactly_13_0": 0.6969253294289898,
+  "prev_at_12_0": 0.11859443631039532,
+  "prev_at_12_5": 0.15592972181551976,
+  "n": 1366,
+  "largest_other_jump_pp": 3.6603221083455346
+ },
+ "n_boot": 1000,
+ "n_perm": 200
+}

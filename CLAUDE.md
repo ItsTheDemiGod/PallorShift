@@ -102,6 +102,51 @@ children" (PMC12176424).** Recorded as read; change nothing here without re-read
   advantage over colour is argued from principle, not shown experimentally. Their stated ongoing work plans to combine
   colour with radiomic features, develop colour correction and white balancing, and expand the haemoglobin range.
 
+## Related work and positioning (Phase 3, 2026-12-09; read from the public records, not the manuscript)
+
+**Islomova, Nishanova and Qodirov, "Beyond Pooled Accuracy: Hospital-Level Validation of Smartphone Image-Based
+Anaemia Screening in Pregnant Women" / "Does smartphone AI see anaemia or the hospital? Validation in pregnant women in
+Uzbekistan" (manuscript under review).** Analysis plan and code: Zenodo 10.5281/zenodo.24528767 (v2, 25 Nov 2026;
+code zip, two-hospital plan v2 with amendments 9.1-9.13, Eyes-Defy plan, code and output) and 10.5281/zenodo.24628403
+(v3, 28 Nov 2026; four further two-hospital scripts). MIT code, CC BY 4.0 plan. Read in full on 2026-12-09, including
+the zip; the manuscript itself is not public. Detail: `docs/phase_reports/phase3_repairs_and_diagnostics.md` section 0.
+- **Study:** two Tashkent hospitals, pregnant women (site 1 n = 150, site 2 n = 74); models M0 (site only) to M4
+  (history + colour) predicting Hb; primary metric AUROC (pooled, within each site), plus site-recognition AUROC and
+  train-on-one-site/test-on-the-other as a supplementary analysis.
+- **Metrics:** AUROC throughout; PR-AUC, sensitivity, specificity, PPV, NPV; Hb-regression MAE, RMSE, bias and limits
+  of agreement. **Calibration of a risk score is not assessed in any form, in any file.** ("Kalibrovka" in their files
+  means the colour calibration sheet.)
+- **Null simulation (`69_simulyatsiya.py`):** 25 Gaussian features; site shifts feature 1 (site-recognition AUROC
+  0.60-0.95), anaemia shifts feature 2 (true within-site AUROC 0.50-0.70), independently; prevalence gap 0-0.5. It
+  measures pooled minus mean within-site AUROC, with and without per-site standardisation. Discrimination only.
+- **Eyes-Defy use:** both cohorts, palpebral-mask colour features read FROM THE CUT-OUT PIXELS, WHO sex-specific
+  label, repeated stratified 5-fold CV pooled and within site; no train-on-one-country/test-on-the-other. Site
+  recognised from colour at AUROC 0.998; site label alone predicts anaemia at 0.766; pooled 0.867 vs within-Italy
+  0.915 and within-India 0.651. Post hoc (labelled): Italy 1-31 is a separate batch holding 21 of 23 Italian anaemic
+  patients (this project confirmed it independently in Phase 3).
+- **Commitments:** pre-specified interpretation rules (site AUROC ≥ 0.80 and pooled clearly above within-site means
+  the site-shortcut mechanism is confirmed); everything else in their code is labelled exploratory/post hoc. Their
+  Eyes-Defy plan is dated 24 Nov 2026 but was deposited after the analysis (they say its date cannot be verified).
+
+**Positioning, stated honestly.**
+- **They show** that pooled multi-site AUROC is inflated by site signatures plus prevalence differences and conceals
+  near-chance within-site discrimination. That is the "pooled accuracy conceals site-level failure" point, and it is
+  theirs, on real data. This project's Phase 5 observation that pooled evaluation hides per-stratum failure by
+  aggregation is the same genre (for calibration), and must cite them.
+- **This project's Claim 1 is different and, in one specific sense, stronger:** discrimination metrics are
+  structurally blind to calibration failure EVEN WHEN COMPUTED PER SITE, because AUROC is invariant to any strictly
+  increasing transformation of the scores (Phase 4: bit-identical AUROC under monotone distortion while ECE rose to
+  0.205). A per-site AUROC analysis like theirs cannot see an intercept or slope failure under transfer, which is what
+  determines triage at a threshold. They report no calibration, so nothing they show contradicts or pre-empts Claim 1.
+- **But the stronger statement is, today, mathematical and synthetic.** This project has NO calibration result on
+  real data yet. Until the India ↔ Italy pilot (or LODO) is run, the overlap is: same public dataset, same
+  colour-feature family, same India/Italy split, and the same Italy batch problem, found by them first.
+- **Not novel here:** dataset-artefact shortcut demonstrations (theirs: site and batch; this project's Phase 3: crop
+  fill) and the Italy 1-31 batch. **Novel here:** calibration under transfer, the attribution decomposition
+  (prior/intercept vs slope vs residual), the label-definition audit (Claim 2), and the protocol-leakage measurement.
+- Any manuscript must cite them for the site-shortcut and batch findings, and differentiate on calibration and
+  transfer.
+
 ## The specific published claims this project re-examines
 
 There are now TWO published device/lighting robustness claims resting on discrimination-type tests with no calibration
@@ -135,8 +180,8 @@ chromatic channel carries the fragility, using the dataset those authors release
 
 | Dataset | Status | Key facts |
 |---|---|---|
-| Eyes-Defy-Anemia (IEEE DataPort, doi:10.21227/t5s2-4j73, CC BY 4.0) | **INCLUDED WITH RESTRICTIONS** (R-ED1-5) | 218 participants (217 with lab Hb), one intact 12 MP eye photo each (Samsung S6 + magnifier + own LED), 3 hand masks; India 95 / Italy 123; WHO prevalence 41.9% (India 71.6%, Italy 18.9%); ages 19-88. Local `data/raw/eyes_defy/`. |
-| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **EXCLUDED** (criteria 1, 3; 4 unverified) | 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class); conjunctiva = pre-cropped regions, no EXIF; record page "Access denied". Local `data/raw/girija/` kept untracked as audit evidence only. |
+| Eyes-Defy-Anemia (IEEE DataPort, doi:10.21227/t5s2-4j73, CC BY 4.0) | **INCLUDED WITH RESTRICTIONS** (R-ED1-5) | 218 participants (217 with lab Hb), one intact 12 MP eye photo each (Samsung S6 + magnifier + own LED), 3 hand masks; India 95 / Italy 123; WHO prevalence 41.9% (India 71.6%, Italy 18.9%); ages 19-88. Local `data/raw/eyes_defy/`. **Phase 3:** all 642 masks usable after repair; Italy 1-31 is a white-background mask batch AND an anaemia-rich recruitment batch (67.7% vs 2.2% in Italy 32-123). |
+| Girija, Kaur, Sekhar (IEEE DataPort, doi:10.21227/n7km-nr64) | **EXCLUDED** (criteria 1, 3; 4 unverified); repaired and used ONLY for the Phase 3 diagnostics | 1,479 rows (not 1,485); metadata = id, Hb, class only; 71% of Hb exactly 13.0; class = Hb < 12.5 donor cut; 72 participants share byte-identical photos (25 groups with conflicting class); conjunctiva = pre-cropped regions, no EXIF; record page "Access denied". Local `data/raw/girija/` kept untracked as audit evidence only. |
 | CP-AnemiC (Mendeley) | **EXCLUDED / DROPPED** (2026-12-05) | see below |
 | SEWA Rural (Hugging Face, gated) | **PENDING** | requested 2026-12-05; maintainers emailed 2026-12-08 |
 | NiADA (NRS Medical College, Cureus 2025) | **PENDING** (release not established) | 2,476 participants reported |
@@ -326,8 +371,13 @@ src/pallorshift/utils/hardware.py       describe_hardware()
 src/pallorshift/utils/figures.py        save_figure(): the only way to save a figure
 src/pallorshift/data/hb_audit.py        describe_hb(), near_threshold(), granularity(): aggregate Hb audit (reuse for SEWA)
 scripts/phase1_cp_anemic_audit.py, scripts/phase1b_cp_anemic_hb_audit.py   CP-AnemiC audit record (dataset dropped)
-src/pallorshift/features/chromatic.py   Phase 2 (stub)
-src/pallorshift/features/structural.py  Phase 3 (stub)
+src/pallorshift/features/chromatic.py   Phase 3: chromatic feature extractor (see "Chromatic features")
+src/pallorshift/features/structural.py  structural phase (stub)
+src/pallorshift/data/repairs.py         Phase 3: recorded, reversible repairs (see "Repairs")
+scripts/phase3_repairs.py               Phase 3 Task 2 + feature extraction (Eyes-Defy, Girija)
+scripts/phase3_girija_diagnostics.py    Phase 3 Tasks 4-6 (Girija diagnostics; not screening claims)
+docs/repair_log.md                      every repair decision, its rationale, counts, reversal
+docs/phase_reports/phase3_repairs_and_diagnostics.md   Phase 3 record
 src/pallorshift/models/                 Phase 2+ (stub)
 src/pallorshift/evaluation/synthetic.py      Phase 4: generators with known calibration ground truth
 src/pallorshift/evaluation/calibration.py    Phase 4: calibration + discrimination metrics (MetricResult)
@@ -360,8 +410,9 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 
 | # | Risk | Status | Mitigation |
 |---|---|---|---|
+| R7 (2026-12-09, Phase 3) | **Eyes-Defy Italy is two batches.** Italy 1-31 (white-background masks; median age 70; 21/31 WHO-anaemic) vs Italy 32-123 (transparent masks; median age 45; 2/91 anaemic). Within Italy, label ≈ batch; any batch-specific property (mask format, capture days, age) is a shortcut. Found first by Islomova et al. (post hoc). | Open | Colour is read from the PHOTO inside the repaired mask, never from cut-out pixels. `italy_batch` recorded in the repaired table. India ↔ Italy pilot reported with the batch stated, plus a sensitivity excluding Italy 1-31 (Italy then has 2 cases: not analysable as a held-out set, and said so). |
 | R6 (2026-12-08, Phase 2) | **Public anaemia image datasets fail integrity audits.** Two of the three audited (CP-AnemiC, Girija) share photographs across participant IDs with conflicting labels; Girija's Hb is heaped (71% exactly 13.0) and its class is a donor cut. | Open | Every dataset gets the full Phase 2 audit (exact + dihedral near-duplicate check, cross-participant label conflicts, Hb granularity, label rule recovery) before use, per the inclusion protocol. |
-| R5 (2026-12-08, Phase 2) | **Harmonisation artefacts masquerading as chromatic fragility.** Datasets differ in framing (whole eye vs pre-cropped with 42% black fill), pixel scale (~60x), capture hardware (magnifier + LED vs unknown), EXIF (present vs stripped), mask rules. Unmasked colour statistics would measure crop fill (which differs by class in Girija), not biology. JPEG re-encoding/resampling is NOT a material driver (≤ 0.04 between-image SD). | Open | Fixed standardised preprocessing (plan v2 section 6) before features: masked tissue pixels only, common pixel scale, CIELAB + illumination-invariant ratios; sensitivity analyses (i)-(vi). Every cross-dataset Claim 3 result reported with them. |
+| R5 (2026-12-08, Phase 2) | **Harmonisation artefacts masquerading as chromatic fragility.** Datasets differ in framing (whole eye vs pre-cropped with 42% black fill), pixel scale (~60x), capture hardware (magnifier + LED vs unknown), EXIF (present vs stripped), mask rules. Unmasked colour statistics would measure crop fill (which differs by class in Girija), not biology. JPEG re-encoding/resampling is NOT a material driver (≤ 0.04 between-image SD). | Open | Fixed standardised preprocessing (plan v2 section 6) before features: masked tissue pixels only, common pixel scale, CIELAB + illumination-invariant ratios; sensitivity analyses (i)-(vi). Every cross-dataset Claim 3 result reported with them. **Phase 3 evidence:** on Girija, fill-only features (no tissue pixel) reach AUROC 0.654 [0.614, 0.693]; crop geometry alone 0.609. Masking is mandatory, not optional. |
 | R4 (2026-12-06, Phase 5b; updated 2026-12-08) | **Phase 2 update: at the REAL dataset sizes Claim 3 is untestable** (power at slope 0.7: 0.080 with Eyes-Defy held out, 0.268 with Girija held out, ≤ 0.014 for India/Italy; Null B size 0.002-0.016). Claim 1 is powered: slope 0.7 detected at 0.73 (Eyes-Defy, 217) and 0.99 (a 1,428 set). Original SEWA statement follows. **Claim 3 is likely to be underpowered in SEWA.** The test of record reaches 0.75-0.79 power at slope 0.7 at SEWA's largest strata (1,681-1,900) and at most 0.23 at slope 0.85. A null result is the most probable single outcome for moderate effects. | Open | Pre-registered in `docs/analysis_plan_v1.md`: power re-simulated per stratum (test only at ≥ 0.70 for slope 0.7); non-significance is reported as INCONCLUSIVE with achieved power and minimum detectable effect; the contingency contribution is the minimum detectable effect plus the required study size (about 8,100 per held-out stratum, about 24,000 per three-level axis, for slope 0.85). The label-free within-person feature-stability analysis (plan section 5.3) is the secondary, outcome-free route. |
 | R3 (2026-12-05, Phase 5) | **Hb instrument confounded with stratum.** If capillary/venous HemoCue availability or type differs by device, collection place, field group, pregnancy or age, then capture-context shift and label-instrument shift are confounded and the Claim 3 comparison is contaminated at source. | Open | **Day one of SEWA access, before any modelling,** run `shift.confounding_check(df, stratum_cols, instrument_cols)` with stratum_cols = `survey_device_modal`, `survey_data_collection_place` (missing = field group), `survey_light_intensity` (quartile-banded), `survey_skin_tone_l` and `survey_skin_tone_b` (banded), `survey_gender`, `survey_pregnancy_status`, an age band from `survey_age`, and the indoor/outdoor repeat-capture flag; and instrument_cols = availability of `survey_hemocue_capillary_blood`, `survey_hemocue_venus_blood` and `cbc_hgb_g_dl` (missing = not measured), plus the paired differences capillary − lab and venous − lab (numeric: Kruskal-Wallis across strata). Publish only the aggregate summary (cells < 10 suppressed). Any pair flagged CONFOUNDED (p < 0.05 and Cramer's V >= 0.1) blocks attribution on that axis until the R2 bound is computed. |
 | R2 (2026-12-05, Phase 4) | **Label-instrument error masquerades as model degradation.** On synthetic data, label measurement noise alone (sd 0.8, bias +0.5 on the label threshold) lowered AUROC from 0.801 to 0.776 and moved the calibration slope to 0.89 and the intercept to +0.45 with the model unchanged. In SEWA, strata measured with different Hb instruments (capillary vs venous HemoCue vs lab) would show apparent "shift" that is really label noise. | Open | Phase 5 evaluates against the lab-analyser label (`cbc_hgb_g_dl`) wherever it exists and never mixes instruments across the domains being compared. The Phase 6 label-instrument decomposition must be run before any degradation is attributed to covariate shift. `make_shift_pair(label_noise_sd, label_bias)` lets Phase 5 calibrate the expected size of this artefact. **Phase 5:** `shift.label_noise_attribution` (gold mode, lab Hb as gold) bounds it; synthetic capillary-like noise (bias +0.4, sd 0.8) alone cost 0.026 AUROC, +0.27 intercept and −0.13 slope. |
@@ -530,6 +581,60 @@ sources), a second defect. Replaced for Claim 3 by the bootstrap-refit test (nex
 4. Claim 3 block comparison with the test of record (bootstrap refit, Phase 5b), on strata passing the power rule.
 5. Net benefit alongside AUROC, restricted to adequately powered strata.
 
+## Repairs (Phase 3; `src/pallorshift/data/repairs.py`; record `docs/repair_log.md`)
+
+Repairs FLAG, never delete: repaired tables keep every row plus `excl_<repair>` columns and `repair_reason`;
+`analysis_set(table, [repairs])` applies flags; `reverse(table)` restores the input exactly. data/raw is never written.
+- `decode_tolerant(raw)` / `verify_decode(raw)` (vs OpenCV; 16-bit compared at 8 bits): 644/644 Eyes-Defy masks
+  pixel-identical. `mask_kind(name)` tolerates the release's misspellings and `(1)` copies.
+- `cutout_tissue(mask_img)` (alpha, or flattened white/black background; eroded `ERODE_PX` = 3), `photo_at(photo,
+  size)`, `alignment(...)` (eroded-interior r; correlation-maximising shift ±6 px), `mask_usable` (r ≥ 0.9 at (0, 0)),
+  `eyes_defy_folder_masks`, `load_eyes_defy_mask` (raises if missing). Masks: `data/interim/phase3_masks_eyes_defy/`.
+- `cross_participant_duplicate_ids(images)`, `girija_labels(hb)` (12.0/12.5/13.0), `prevalence_curve(hb)`,
+  `crop_fill(rgb)` (border-connected max(RGB) ≤ `FILL_MAX` = 10), `girija_tissue_mask(rgb)` (eroded 2 px),
+  `fill_geometry(fill)`, `validate_fill_mask(rgb)`.
+- **Decisions:** Eyes-Defy: 0 masks excluded (the Phase 2 "30 misaligned" were an edge-blending artefact of the
+  Italy 1-31 white-background batch; eroded r ≥ 0.985 everywhere); 1 participant without Hb excluded from
+  label-dependent analyses. Girija: 19 zero-byte files dropped; 72 IDs in cross-participant duplicate groups dropped
+  (conjunctiva set 1,428 → 1,366; Hb < 12.5 prevalence 15.20% → 15.59%, +0.39 pp, unlike CP-AnemiC's −16.8).
+- Processed tables (git-ignored): `eyes_defy_repaired_participants.csv`, `girija_repaired_participants.csv`,
+  `phase3_eyes_defy_masks.csv`, `phase3_eyes_defy_chromatic_<kind>.csv`, `phase3_girija_conjunctiva_images.csv`.
+
+## Chromatic features (Phase 3; `src/pallorshift/features/chromatic.py`)
+
+- `extract(rgb_uint8, mask_bool, bins=16, red_threshold=20, exclude_extremes=True, min_pixels=50) -> dict`. Raises
+  on a None, mis-shaped, non-boolean or too-small mask (never a whole-image fallback). Excludes exactly-black and
+  clipped (any channel 255) pixels unless `exclude_extremes=False`.
+- 191 model features + `chr_n_pixels`: `chr_{rgb,hsv,lab}_<channel>_<stat>` (mean, sd, median, skew, kurt, p05,
+  p25, p75, p95; HSV hue shifted by 0.5 as `hshift`), `chr_idx_*` (r/g/b chroma, erythema = log10 R − log10 G,
+  a_over_L, chroma_ab, hue_ab, red_frac), `chr_hist_<ch>_bKKofNN` (channels r, g, b, L, a, bb) and `chr_ent_<ch>`.
+- `extract_many(items)` tidy frame; `feature_families(columns)` (rgb_stats, hsv_stats, lab_stats, index, histogram,
+  entropy, meta; NaN for non-chromatic); `chromatic_columns(columns, families=None)` (model inputs, meta excluded).
+- Eyes-Defy: colour is read from the EXIF-oriented PHOTO box-resampled to the mask size, inside the repaired mask
+  (never from the cut-out). Tests: analytic values on constant and two-colour images (bit-exact for integer-valued
+  statistics; 1e-12 relative for ratio means).
+- Feature definitions are fixed but NOT yet frozen as amendment v2.1 (plan v2 section 3 requires that before any
+  outcome-linked fit on an included dataset). No model has been fitted on Eyes-Defy.
+
+## Phase 3 findings (Girija diagnostics: about a dataset and about protocols, NOT about screening accuracy)
+
+Record: `docs/phase_reports/phase3_repairs_and_diagnostics.md`. Model: standardised logistic regression; CIs
+participant-cluster bootstrap (B = 1,000); chance = refit permutation null (200).
+- **Shortcut (Exp. 1):** n = 1,366, Hb < 12.5. Tissue-only AUROC 0.730 [0.694, 0.768]; **fill-only (no tissue
+  pixel) 0.654 [0.614, 0.693]**, permutation p = 0.005 (null 95th percentile 0.544); fill geometry alone 0.609
+  [0.568, 0.653]; fill pixel values 0.647, but 82% of non-zero fill pixels lie within 8 px of tissue (JPEG chroma
+  bleed), so the geometry figure is the artefact-only lower bound. Anaemic crops are larger (width AUROC 0.62) with
+  more fill (0.59).
+- **Leakage (Exp. 2):** augment-then-split 0.801 vs participant split 0.732: **augmentation leakage +0.069 [0.058,
+  0.081] AUROC** (pre-split augmentation +0.058; eye-pair +0.011). **Duplicate leakage +0.001 [−0.012, 0.015]: none
+  detectable** (only 62 of 1,428 participants). Leakage also faked calibration (slope 0.91 vs 0.54). Accuracy
+  (0.84-0.86) never left the no-information rate (0.847). Flips leave colour features exactly unchanged. A linear model
+  is a lower bound; a CNN would memorise more.
+- **Label (Exp. 3):** prevalence Hb < 13.0 = 20.2%, Hb < 13.1 = **89.9% (+69.7 pp in one 0.1 g/dL step)**; next
+  largest step 3.7 pp. Same model, labels 12.0/12.5/13.0: AUROC 0.697/0.730/0.710; accuracy 0.861/0.829/0.782;
+  sensitivity 0.086/0.174/0.232; joint intercept −1.13/−0.78/−0.69. Label choice moves accuracy by 8 points and
+  sensitivity nearly 3-fold while AUROC moves ≤ 0.03 (Claim 2: the label definition is part of the domain).
+
 ## Phase roadmap
 
 **Reordered 2026-12-05 (Phase 1b).** Phases 4 and 5 (the calibration framework and the shift-evaluation protocols) are
@@ -549,12 +654,18 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Phase 2 (DONE 2026-12-08): multi-dataset redesign, inclusion protocol, dual-dataset audit.** Eyes-Defy INCLUDED
   WITH RESTRICTIONS; Girija EXCLUDED. Plan v2 written. Record: `docs/phase_reports/phase2_dual_dataset_audit.md`.
   (Feature extraction, formerly "Phase 2", now follows as Phase 2b/3.)
-- **NEXT:** (a) the author resolves the Girija record (licence page "Access denied") and may write to the depositors
+- **Phase 3 (DONE 2026-12-09): repairs, chromatic extractor, Girija diagnostics; competing study read.** (The phase
+  prompt numbered this "Phase 3"; the structural-feature phase listed below as "Phase 3" keeps its content and is now
+  called the structural phase.) Phase 5c (efficiency) was planned but never run and remains PARKED; no report exists.
+- **NEXT (after Phase 3):** (a) amendment v2.1: freeze the harmonisation pipeline and the chromatic definitions above,
+  add the R7 batch rule and the Islomova citation; (b) then the India ↔ Italy Claim 1 calibration pilot on Eyes-Defy,
+  with the batch sensitivity analysis; (c) keep pursuing SEWA and NiADA; (d) the structural extractor.
+- **Superseded NEXT (2026-12-08):** (a) the author resolves the Girija record (licence page "Access denied") and may write to the depositors
   about the Hb heap and the duplicates; (b) keep pursuing SEWA and screen NiADA; (c) amendment v2.1: freeze the
   harmonisation pipeline (plan v2 section 6) and label-blind chromatic + structural feature definitions, then extract
   features for Eyes-Defy. The interim India ↔ Italy transfer is a Claim 1 pilot; Claim 3 is not testable at current sizes.
 - **Phase 2b (after v2.1):** chromatic feature extraction module and baseline chromatic models.
-- **Phase 3 (after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
+- **Structural phase (formerly "Phase 3"; after SEWA access):** structural and morphological feature extraction module. Candidate features include conjunctival and nailfold
   vessel density and tortuosity, nail curvature as a koilonychia proxy, tongue papillary texture as an atrophic-glossitis
   proxy, and scleral structure. To be specified in that phase.
 - **Phase 4 (DONE 2026-12-05, synthetic; see "Calibration framework" above):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
@@ -756,4 +867,26 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   "Girija's metadata may provide internal strata" (it has none); "Girija's automated predictions allow a third-party
   calibration check" (none exist); "the 1,900-at-prevalence-0.3 Claim 3 power transfers" (it does not).
 - Not done: `docs/phase_reports/phase5c_efficiency.md`, listed in the phase prompt, does not exist in the repository;
-  nothing from it was used. Montages were saved privately but not viewed (hard constraint 2).
+  nothing from it was used. (Phase 5c was planned but never run; it is parked. Confirmed Phase 3.) Montages were saved privately but not viewed (hard constraint 2).
+
+### 2026-12-09: Phase 3 (repairs, chromatic feature extractor, three Girija diagnostics)
+
+- **Task 1:** read Islomova, Nishanova and Qodirov's public records (Zenodo 24528767 incl. the code zip, and
+  24628403). AUROC-centred; no calibration anywhere; null simulation is discrimination-only; Eyes-Defy used with
+  pooled vs within-site CV, no transfer. New section "Related work and positioning": Claim 1's calibration statement
+  is not pre-empted, but it is so far synthetic; the site/batch shortcut and the Italy 1-31 batch are theirs first.
+- **Task 2:** `src/pallorshift/data/repairs.py`, `scripts/phase3_repairs.py`, `docs/repair_log.md`. Raw fingerprint
+  unchanged. Eyes-Defy: 187 iCCP files decoded, 644/644 pixel-identical to OpenCV (3 masks are 16-bit); 0 masks
+  excluded (the Phase 2 "30 misaligned" are an edge-blending artefact of the Italy 1-31 white-background batch);
+  1 missing Hb. Girija: 19 zero-byte files; 72 duplicate IDs dropped (1,428 → 1,366 with conjunctiva; prevalence
+  +0.39 pp); fill mask validated on all 2,845 images; labels at 12.0/12.5/13.0.
+- **Task 3:** `src/pallorshift/features/chromatic.py` (191 features; mask required; family map). Extracted for
+  Eyes-Defy (3 mask kinds, photo pixels) and Girija (tissue and fill). No model on Eyes-Defy.
+- **Tasks 4-6** (`scripts/phase3_girija_diagnostics.py`; tables `results/tables/phase3_exp*.csv`; figures
+  `phase3_girija_prevalence_cliff`, `phase3_girija_diagnostics`): see "Phase 3 findings".
+- Tests: `tests/test_chromatic.py` (8, incl. 4 parametrised mask cases) and `tests/test_repairs.py` (9).
+- **Invalidated:** "30 Eyes-Defy participants have misaligned masks" (metric artefact; all align); "Girija
+  deduplication will bias prevalence like CP-AnemiC" (+0.39 pp); "within Italy, Eyes-Defy labels are independent of
+  capture batch" (they are not: R7); "Eyes-Defy cut-out pixels can stand in for the photo" (one participant's 16-bit
+  cut-outs are ~67 grey levels off).
+- New risk R7; R5 updated with the shortcut evidence. Phase 5c remains parked.

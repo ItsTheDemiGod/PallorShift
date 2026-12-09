@@ -1,0 +1,91 @@
+scope,name,metric,value,ci_low,ci_high,n_rows,n_participants
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,auroc,0.7305,0.69377,0.76789,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,accuracy,0.8287,0.81552,0.84261,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,sensitivity,0.17371,0.12676,0.22535,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,specificity,0.9497,0.93753,0.96186,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,calibration_intercept,-0.7776,-0.96184,-0.54848,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,calibration_slope,0.44436,0.33905,0.57885,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,ici,0.04402,0.03466,0.05926,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,mean_predicted,0.15669,0.14719,0.16565,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only,prevalence,0.15593,0.15593,0.15593,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,auroc,0.65415,0.61375,0.69321,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,accuracy,0.84041,0.83309,0.84773,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,sensitivity,0.05164,0.02817,0.08451,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,specificity,0.98612,0.97918,0.99222,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,calibration_intercept,-1.01988,-1.40963,-0.54585,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,calibration_slope,0.35503,0.14058,0.64357,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,ici,0.02222,0.01535,0.03687,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,mean_predicted,0.15387,0.14786,0.1598,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only,prevalence,0.15593,0.15593,0.15593,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,auroc,0.6085,0.56842,0.65307,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,accuracy,0.84407,0.84407,0.84407,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,sensitivity,0.0,0.0,0.0,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,specificity,1.0,1.0,1.0,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,calibration_intercept,-0.31001,-0.91628,0.35238,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,calibration_slope,0.80949,0.44907,1.21606,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,ici,0.01397,0.0109,0.03457,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,mean_predicted,0.15556,0.15254,0.15844,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only,prevalence,0.15593,0.15593,0.15593,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,auroc,0.64733,0.60808,0.68448,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,accuracy,0.83895,0.83163,0.84627,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,sensitivity,0.04695,0.02347,0.07512,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,specificity,0.98526,0.97832,0.99219,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,calibration_intercept,-1.07385,-1.47361,-0.55424,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,calibration_slope,0.32989,0.10879,0.64012,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,ici,0.02131,0.01579,0.03465,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,mean_predicted,0.15463,0.14914,0.16024,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_values_only,prevalence,0.15593,0.15593,0.15593,1366.0,1366.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,auroc,0.07635,0.02528,0.12284,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,accuracy,-0.01171,-0.02635,0.00293,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,sensitivity,0.12207,0.07042,0.17371,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,specificity,-0.03643,-0.0503,-0.02253,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,calibration_intercept,0.24228,-0.22638,0.69268,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,calibration_slope,0.08934,-0.18593,0.34203,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,ici,0.0218,0.00629,0.0357,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,mean_predicted,0.00282,-0.00785,0.01251,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_only,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,auroc,0.122,0.0711,0.17332,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,accuracy,-0.01537,-0.02855,-0.00146,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,sensitivity,0.17371,0.12676,0.22535,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,specificity,-0.0503,-0.06247,-0.03814,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,calibration_intercept,-0.46759,-1.09035,0.14664,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,calibration_slope,-0.36513,-0.74708,-0.00188,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,ici,0.03004,0.00788,0.04178,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,mean_predicted,0.00113,-0.00827,0.01019,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_geometry_only,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,auroc,0.08317,0.03548,0.12912,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,accuracy,-0.01025,-0.02418,0.00439,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,sensitivity,0.12676,0.07512,0.1784,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,specificity,-0.03556,-0.04944,-0.02168,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,calibration_intercept,0.29626,-0.18544,0.75057,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,calibration_slope,0.11448,-0.17744,0.37244,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,ici,0.02271,0.00736,0.03654,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,mean_predicted,0.00206,-0.00823,0.01173,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,tissue_only minus fill_values_only,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,auroc,0.04565,0.01089,0.0813,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,accuracy,-0.00366,-0.01098,0.00366,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,sensitivity,0.05164,0.02817,0.08451,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,specificity,-0.01388,-0.02082,-0.00778,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,calibration_intercept,-0.70987,-1.24858,-0.15743,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,calibration_slope,-0.45447,-0.79373,-0.11509,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,ici,0.00825,-0.01324,0.01934,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,mean_predicted,-0.00169,-0.00669,0.00334,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_geometry_only,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,auroc,0.00682,-0.00946,0.02453,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,accuracy,0.00146,-0.00366,0.00659,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,sensitivity,0.00469,-0.01408,0.02347,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,specificity,0.00087,-0.00347,0.0052,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,calibration_intercept,0.05398,-0.05053,0.1489,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,calibration_slope,0.02514,-0.03543,0.08149,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,ici,0.00091,-0.00622,0.00751,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,mean_predicted,-0.00076,-0.00303,0.00148,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_only minus fill_values_only,prevalence,0.0,0.0,0.0,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,auroc,-0.03883,-0.08305,0.00476,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,accuracy,0.00512,-0.0022,0.01245,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,sensitivity,-0.04695,-0.07512,-0.02347,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,specificity,0.01474,0.00781,0.02168,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,calibration_intercept,0.76384,0.13648,1.37528,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,calibration_slope,0.47961,0.10305,0.85721,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,ici,-0.00734,-0.01736,0.01346,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,mean_predicted,0.00093,-0.00472,0.00665,,
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_geometry_only minus fill_values_only,prevalence,0.0,0.0,0.0,,

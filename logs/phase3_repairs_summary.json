@@ -1,0 +1,174 @@
+{
+ "eyes_defy": {
+  "mask_files_total": 644,
+  "mask_files_decode_defect": 187,
+  "mask_files_pixel_identical_to_opencv": 644,
+  "mask_files_not_identical": 0,
+  "mask_png_bit_depths": {
+   "8": 641,
+   "16": 3
+  },
+  "redundant_copies": 2,
+  "redundant_copies_byte_identical": 2,
+  "masks_used_by_kind": {
+   "palpebral": 218,
+   "forniceal": 212,
+   "forniceal_palpebral": 212
+  },
+  "masks_usable_by_kind": {
+   "palpebral": 218,
+   "forniceal": 212,
+   "forniceal_palpebral": 212
+  },
+  "masks_unusable": [],
+  "bg_rule_by_batch": {
+   "India|alpha": 285,
+   "Italy_1_31|flattened_white_or_black": 91,
+   "Italy_32_123|alpha": 266
+  },
+  "phase2_misaligned_participants": 30,
+  "phase2_misaligned_now_usable_all_kinds": 30,
+  "phase3_align_r_eroded": {
+   "forniceal": [
+    0.9894463443091978,
+    0.9998655990569307
+   ],
+   "forniceal_palpebral": [
+    0.9851994458304987,
+    0.9998993982132958
+   ],
+   "palpebral": [
+    0.989074915014761,
+    0.9999103153115836
+   ]
+  },
+  "phase3_best_shift_nonzero": 0,
+  "phase3_align_r_phase2_misaligned_min": 0.9902438468867151,
+  "missing_hb": 1,
+  "participants_with_usable_palpebral": 218,
+  "participants_with_all_three_usable": 212,
+  "feature_rows_by_kind": {
+   "palpebral": 218,
+   "forniceal": 212,
+   "forniceal_palpebral": 212
+  },
+  "n_chromatic_features": 191,
+  "italy_batch_label_audit": {
+   "India": {
+    "n": 95,
+    "who_anaemic": 68,
+    "prevalence": 0.716,
+    "age_median": 31.0,
+    "female": 46
+   },
+   "Italy_1_31": {
+    "n": 31,
+    "who_anaemic": 21,
+    "prevalence": 0.677,
+    "age_median": 70.0,
+    "female": 18
+   },
+   "Italy_32_123": {
+    "n": 91,
+    "who_anaemic": 2,
+    "prevalence": 0.022,
+    "age_median": 45.0,
+    "female": 22
+   }
+  }
+ },
+ "girija": {
+  "participants_in_csv": 1479,
+  "zero_byte_conjunctiva_files": 19,
+  "participants_with_zero_byte_file": 15,
+  "participants_left_without_conjunctiva_by_zero_bytes": 4,
+  "participants_without_conjunctiva_total": 51,
+  "cross_participant_byte_identical_groups_all_sites": 363,
+  "dedup_ids": 72,
+  "dedup_ids_with_conjunctiva": 62,
+  "prevalence_all_1479": {
+   "y_hb_lt_12_0": {
+    "n": 1479,
+    "cases": 166,
+    "prevalence": 0.1122
+   },
+   "y_hb_lt_12_5": {
+    "n": 1479,
+    "cases": 219,
+    "prevalence": 0.1481
+   },
+   "y_hb_lt_13_0": {
+    "n": 1479,
+    "cases": 286,
+    "prevalence": 0.1934
+   }
+  },
+  "prevalence_with_conjunctiva_before_dedup": {
+   "y_hb_lt_12_0": {
+    "n": 1428,
+    "cases": 165,
+    "prevalence": 0.1155
+   },
+   "y_hb_lt_12_5": {
+    "n": 1428,
+    "cases": 217,
+    "prevalence": 0.152
+   },
+   "y_hb_lt_13_0": {
+    "n": 1428,
+    "cases": 284,
+    "prevalence": 0.1989
+   }
+  },
+  "prevalence_after_dedup_final": {
+   "y_hb_lt_12_0": {
+    "n": 1366,
+    "cases": 162,
+    "prevalence": 0.1186
+   },
+   "y_hb_lt_12_5": {
+    "n": 1366,
+    "cases": 213,
+    "prevalence": 0.1559
+   },
+   "y_hb_lt_13_0": {
+    "n": 1366,
+    "cases": 276,
+    "prevalence": 0.202
+   }
+  },
+  "prevalence_of_the_dedup_ids": {
+   "y_hb_lt_12_0": {
+    "n": 72,
+    "cases": 3,
+    "prevalence": 0.0417
+   },
+   "y_hb_lt_12_5": {
+    "n": 72,
+    "cases": 4,
+    "prevalence": 0.0556
+   },
+   "y_hb_lt_13_0": {
+    "n": 72,
+    "cases": 8,
+    "prevalence": 0.1111
+   }
+  },
+  "final_n": 1366,
+  "hb_heap_13_after_dedup": 0.6969,
+  "images_processed": 2845,
+  "tissue_feature_errors": 0,
+  "fill_feature_errors": 122,
+  "fill_threshold_sensitivity_median_abs_change_t5_t20": 0.007883286714958526,
+  "fill_threshold_sensitivity_p95_abs_change_t5_t20": 0.01229021456402791,
+  "images_with_no_fill": 115,
+  "fill_mode_is_000_share": 0.9974358974358974
+ },
+ "raw_unchanged": true,
+ "constants": {
+  "ERODE_PX": 3,
+  "ALIGN_R": 0.9,
+  "FILL_MAX": 10,
+  "FILL_ERODE_PX": 2
+ }
+}

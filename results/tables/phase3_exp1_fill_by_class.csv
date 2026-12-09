@@ -1,0 +1,15 @@
+scope,characteristic,group,n_anaemic,n_non_anaemic,median_anaemic,median_non_anaemic,mean_anaemic,mean_non_anaemic,prob_superiority_auc,auc_ci_low,auc_ci_high,cliffs_delta,mannwhitney_p
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_area_frac,fill,213,1153,0.55247,0.51163,0.50749,0.46338,0.59106,0.54377,0.63114,0.18212,2e-05
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_n_components,fill,213,1153,3.0,3.0,2.61033,2.54987,0.51154,0.47473,0.54775,0.02308,0.52102
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_boundary_len,fill,213,1153,3.11626,2.9592,2.91996,2.67891,0.59963,0.55039,0.6389,0.19926,0.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_edge_top,fill,213,1153,0.63347,0.5678,0.57702,0.4981,0.58894,0.54572,0.62615,0.17788,4e-05
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_edge_bottom,fill,213,1153,0.688,0.63284,0.66539,0.61719,0.56826,0.52445,0.60752,0.13652,0.00153
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_edge_left,fill,213,1153,0.56164,0.55758,0.52728,0.51013,0.5245,0.48117,0.56614,0.049,0.2553
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_edge_right,fill,213,1153,0.69976,0.66512,0.6811,0.62982,0.6027,0.55773,0.64576,0.2054,0.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,nonfill_solidity,fill,213,1153,0.61428,0.63539,0.63311,0.66738,0.42543,0.38429,0.46819,-0.14913,0.00054
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_mean_intensity,fill,208,1107,0.06345,0.06857,0.07436,0.09857,0.42977,0.39032,0.46786,-0.14047,0.00129
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_frac_exact0,fill,208,1107,0.93275,0.92727,0.92237,0.90944,0.55552,0.51745,0.59479,0.11103,0.01097
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_max_intensity,fill,208,1107,10.0,10.0,9.97596,9.96567,0.50318,0.49317,0.51129,0.00636,0.54606
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,fill_mode_is_000,fill,208,1107,1.0,1.0,1.0,0.99548,0.50226,0.50045,0.50452,0.00452,0.33214
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,width,crop property,213,1153,578.0,505.0,591.61502,518.92454,0.62085,0.57529,0.65985,0.2417,0.0
+DIAGNOSTIC about the Girija dataset (excluded); not a screening-accuracy claim,height,crop property,213,1153,291.0,273.0,293.25822,266.08066,0.59948,0.55433,0.64051,0.19896,0.0
