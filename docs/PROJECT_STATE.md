@@ -1,7 +1,8 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-09, Phase 8.2 (record consolidation).** Read this at the start of every session, after
-`CLAUDE.md`. Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
+**Last updated: 2026-12-09, Phase 8.3 (decision ledger and record hygiene).** Read this at the start of every session,
+after `CLAUDE.md`, whose top sections (STATUS BOARD, PHASE CHECKLIST, DECISION LEDGER) are the current state of every
+decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
 
 ---
@@ -26,7 +27,7 @@ corrupt colour. Structural and morphological features should carry the physiolog
 
 - One phase per Claude Code session. Sessions are cleared, so CLAUDE.md is the project's entire memory. Each phase
   writes a report in `docs/phase_reports/`, updates CLAUDE.md (with a dated changelog) and updates this file.
-- `docs/PROJECT_COMMITMENTS.md` (23 items) governs every phase, and every phase report ends with an adherence section:
+- `docs/PROJECT_COMMITMENTS.md` (24 items; A9 added in Phase 8.3) governs every phase, and every phase report ends with an adherence section:
   - **A1** no claim without power (underpowered = INCONCLUSIVE + MDE);
   - **A2** limitation adjacent to the result;
   - **A3** no quiet drift;
@@ -35,6 +36,8 @@ corrupt colour. Structural and morphological features should carry the physiolog
   - **A6** pipeline derived, not assumed;
   - **A7** own errors reported;
   - **A8** scope = the three claims (side questions are parked);
+  - **A9** decision ledger: every decision and change of position recorded in CLAUDE.md, never deleted or silently
+    edited;
   - **B1-B12** dataset correctness: audit before build; repair the repairable; never impute the outcome; a dataset
     excluded from analysis may still be evidence (B6); report each defect's cost; masking mandatory; proceed on
     available data (B10); limitations adjacent (B11); a limitation never substitutes for an unsupported result (B12);
@@ -171,6 +174,11 @@ Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative co
 | Jung et al. 2017 Thm 4.1; Vergouwe 2010; Nieboer 2016; Spisak 2022 | AUROC under score noise; case-mix vs coefficients; partial confounder test | cited, not claimed (Claim 1b; Claim 2 method) |
 | Locks 2024; Garcia-Casal 2023; Brehm 2024 | Instrument-driven prevalence shift; WHO cutoff history; HemoCue error | Claim 2 background and the instrument simulation |
 | Eyes-Defy depositors (Dimauro et al.) | the dataset | required data citation |
+| Wemyss et al. 2025 (Physiol Meas; EMBC "Pitfalls in Using Pallor of the Eye…") | **NOT READ** (metadata only); competing/adjacent work | must be read before any Claim 3 text is written (CLAUDE.md D-016) |
+
+**Contrary evidence (not competing work):** Rahat et al., Discover AI 2026;6:1549 (doi:10.1007/s44163-026-02520-5):
+retinal classifiers under shift, external AUC 0.997 → 0.665, so ranking broke together with calibration. Evidence
+against Claim 1's strong form (CLAUDE.md D-016).
 
 **Not citable:** Desai et al. 2026 (DO NOT CITE; section 7).
 
@@ -199,6 +207,9 @@ Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative co
 ---
 
 ## 8. Agreed sequence of remaining work
+
+The PHASE CHECKLIST in CLAUDE.md is the current version of this list (Phase 8.3); the text below is the Phase 8.2
+wording.
 
 1. **Phase 8.5:** screen the three dataset leads with the Phase 2 protocol; run the full B1 audit on Girija's palm and
    nail images (label-free use only).

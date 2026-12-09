@@ -6,6 +6,7 @@ violates one without declaring it is defective.
 
 Revisions: Amendment 1 — 2026-12-09 — added A8, B10, B11, B12 (scope discipline and
 data-availability policy), on instruction of the principal investigator.
+Amendment 2 — 2026-12-09 — added A9 (decision ledger), on instruction of the principal investigator.
 
 ## Part A — Research conduct
 
@@ -50,6 +51,14 @@ appears, it is recorded in CLAUDE.md under a "Parked questions" section and
 left there. This rule does not narrow the three claims themselves: the
 chromatic-versus-structural feature comparison is Claim 3 and remains in
 scope.
+
+**A9 — Decision ledger (added by the PI, 2026-12-09).**
+Every decision, its outcome and every change of position is recorded in the
+CLAUDE.md Decision Ledger. Entries are never deleted or silently edited: a
+changed position gets a new entry, and the old one is marked SUPERSEDED with a
+pointer. Each phase adds its decisions at its start and updates their status at
+its end, before its commit. A phase is not complete until the ledger, phase
+checklist and status board are current.
 
 ## Part B — Dataset correctness policy
 
@@ -245,3 +254,15 @@ resolution.
   et al. 2026 absent from the foundational PDFs and unverifiable (PI: probable origin Claude); Locks venous timing;
   Ghahroudi 58-vs-61; CP-AnemiC "after withdrawal" not shown. Detail:
   `docs/phase_reports/phase8_2_record_consolidation.md`.
+
+### Phase 8.3 (decision ledger and record hygiene), 2026-12-09
+- Verified: A1 (n/a), A2, A4 (no new claim; Wemyss 2025 recorded as unread competing work), A5 (failed items marked
+  ❌ in the ledger at full weight), A6 (n/a), A8, B1-B12 (no dataset touched; raw folder listed read-only for D-018),
+  C1-C3.
+- **A9 added** (this amendment) and discharged for this phase: ledger, status board and phase checklist created.
+- **A3, declared:** roadmap blocks moved verbatim to the CLAUDE.md ARCHIVE; docstrings of three stub modules
+  rewritten (no logic). Venue (D-014) recorded as a PI decision from the planning chat, although `prior_art_v1.md` S7
+  still reads "recorded, not decided".
+- **A7, declared:** commit 19d7aa9's message overstates Phase 8.1 (D-017); the CLAUDE.md test count for
+  `test_decomposition.py` was 12, collected 11; `dataset_inclusion_protocol_v1.md` R-ED5 still carried the withdrawn
+  "30 misaligned masks" flag (correction line appended). Detail: `docs/phase_reports/phase8_3_decision_ledger.md`.

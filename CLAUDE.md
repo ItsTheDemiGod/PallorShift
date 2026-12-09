@@ -1,5 +1,768 @@
 # CLAUDE.md: PallorShift project memory
 
+## STATUS BOARD (update every phase)
+
+- **Current phase:** 8.3, decision ledger and record hygiene: ✅ COMPLETE (2026-12-09).
+- **Last commit:** the Phase 8.3 commit "docs: phase 8.3 decision ledger, status board, phase checklist, record hygiene
+  (A9)" (its hash is in `git log`; a commit cannot contain its own hash). Before it: `e8fd3be` "docs: phase 8.2 record
+  consolidation, paper catalogue, dataset registry, project state handoff".
+- **Next action:** Phase 8.5 (see PHASE CHECKLIST): audit Girija palm and nail-bed folders; screen the three dataset
+  leads; complete the exclusion log.
+- **Open PI decisions:** D-012 (Claim 1b: v3 registration or negative write-up); D-047 (check of the one further
+  uploaded PDF, Desai); D-053 (review of the precision-aware reproduction check, Phase 8.1).
+- **Open follow-ups (not PI decisions):** D-005 (Locks simulation, not yet run); D-046 (Liao supplement unread); D-057
+  (outstanding repairs).
+- **Blocked items:** D-020 (Girija archive-vs-disk count: `Dataset.7z` not on disk).
+- **Last updated:** 2026-12-09, Phase 8.3.
+
+## LEDGER PROTOCOL
+
+- Status marks: ⏳ OPEN · 🔄 IN PROGRESS · ✅ DONE · ❌ FAILED (attempted, did not work — a result, reported at full
+  weight per A5) · 🚫 REJECTED (considered and decided against) · ⛔ SUPERSEDED (replaced by a later decision) · 🔒
+  BLOCKED (waiting on something external).
+- Entries are never deleted. Wording of a closed entry is never edited; corrections are appended as a dated line.
+- A change of position is a NEW entry whose "Supersedes" names the old one; the old one gets ⛔ and "Superseded by".
+- Each phase: at start, add new decisions as ⏳/🔄; at end, update statuses, tick the phase checklist, update the status
+  board, then commit.
+- Every entry needs an Evidence line (file:line, commit hash, or "PI decision in planning chat, <date>"). No entry
+  without a source.
+
+(Governing commitment: A9, `docs/PROJECT_COMMITMENTS.md`. CLAUDE.md line numbers in Evidence lines refer to this file
+as committed in Phase 8.3; later phases that insert text above them shift them, so each Evidence line also names the
+section or quotes the anchor where that matters.)
+
+## PHASE CHECKLIST
+
+- [x] ✅ Phase 0 — scaffolding, environment, CUDA matmul verified (`9996776`)
+- [x] ✅ Phase 0.1 — privacy hardening, pre-commit guard, requirements split, GitHub remote (`024ca84`)
+- [x] ✅ Phase 1 + 1b — CP-AnemiC audited and DROPPED (D-008) (`4fea4a0`)
+- [x] ✅ Phase 4 (calibration framework) — metrics verified on synthetic data; joint (a, b) primary (D-033) (`fac54cf`)
+- [x] ✅ Phase 5 — shift framework verified on synthetic data (`83c7011`)
+- [x] ✅ Phase 5b — Claim 3 test corrected, test of record selected (D-024), analysis plan v1 (`63bbf80`)
+- [x] ✅ Phase 2 — inclusion protocol pre-registered (`7a00aeb`); dual-dataset audit: Eyes-Defy included with
+  restrictions, Girija excluded (D-029); plan v2, multi-dataset reframing (D-031) (`8fc1838`)
+- [x] ✅ Phase 3 — repairs, chromatic extractor, Girija diagnostics (`3a8b87e`)
+- [x] ✅ Phase 4 (perturbation) — commitments and amendment v2.1 frozen before the first fit (`01acce1`); perturbation
+  experiment and India → Italy pilot (`167e706`)
+  - ❌ pre-registered prediction "colour shifts leave ranking intact" FAILED (D-010)
+- [x] ✅ Commitments Amendment 1 — A8, B10-B12 (`7c25940`)
+- [x] ✅ Phase 6 — prior art search; F1-F10 verdicts (D-036); Claim 1b added (D-001) (`ff280ec`)
+- [x] ✅ Phase 7 — targeted prior art on the decomposition; Claim 1b registered (D-038) (`43c1142`)
+- [x] ✅ Phase 7.1 — source verification; Jung Thm 4.1 applies with conditions; γ_eff erratum (D-025) (`7d854c6`)
+- [x] ✅ Phase 8 — decomposition module; formula gate PASSED; C1-C9 on Phase 4 data: C1, C3, C4, C5, C9 fail
+  (`3085a91`)
+- [x] ❌ Phase 8.1 — FAILED: generalised decomposition failed its registered synthetic validation; not applied to real
+  data; verdict NOT EVALUATED (D-011, D-017) (registration `47453ca`; results `19d7aa9`)
+- [x] ✅ Phase 8.2 — record consolidation, paper catalogue, dataset registry, PROJECT_STATE handoff (`e8fd3be`)
+- [x] ✅ Phase 8.3 — decision ledger, status board, phase checklist, record hygiene (D-021) (Phase 8.3 commit)
+- [ ] ⏳ Phase 8.5 — audit Girija palm and nail-bed folders; archive-vs-disk counts; stated-vs-implemented label
+  definition; screen the three dataset leads (250-fingernail set, Collings 2015 Dataverse, Kaggle Bangladesh 104)
+  through the inclusion protocol; complete the exclusion log
+- [ ] ⏳ Claim 3 — structural extractor with three-tier invariance stratification; label-free stability comparison across
+  conjunctiva / palm / nail bed; within-participant repeats as noise floor
+- [ ] ⏳ Claim 2 testable halves — definition axis; Spisak partial confounder test (mlconfound); Girija label
+  discrepancy; CP-AnemiC audit write-up; Locks 2024 instrument simulation (labelled simulation)
+- [ ] ⏳ Claim 1b — v3 registration or negative write-up (PI decision D-012)
+- [ ] ⏳ Reproduction of published pipelines on Eyes-Defy (pre-stated AUROC tolerance gate; all attempts reported)
+- [ ] ⏳ ECE evidential bounds
+- [ ] ⏳ Synthesis, figures, manuscript
+- [ ] ⏳ Deliverable phase 2 — screening pipeline derived from results
+- [ ] ⏳ Outstanding repairs: fold-repeat Phase 4 dose-response; recompute bootstrap CIs, ICI, benefit-forgone on
+  censoring-repaired numbers; re-run Phase 8 C3–C5 on uncensored rows (D-057)
+
+## DECISION LEDGER
+
+Mapping to the Phase 8.2 decision labels (section "Decisions recorded 2026-12-09", kept unchanged): D1 = D-002,
+D2 = D-006, D3 = D-003 and D-005, D4 = D-012, D5 = D-048. Entries D-001 to D-021 were seeded by the PI in the Phase 8.3
+prompt and verified against the repository; D-022 onward were backfilled from the repository in Phase 8.3.
+
+### D-001 ✅ DONE — Claim 1b ADDED alongside Claim 1, not substituted
+- Decided: 2026-12-09 · By: PI · Phase: 6
+- Earlier: Phase 4 (perturbation) proposed a narrower score-monotone Claim 1 for the PI's decision (not adopted)
+- Now: Claim 1 stands as pre-registered and is reported as tested (prior-shift axis confirmed, strong-chromatic-shift
+  prediction failed); Claim 1b (regime boundary) is added, registered as data-derived
+- Why: changing Claim 1 after its prediction failed would be post hoc; the regime boundary is a separate, testable claim
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:796; commit `ff280ec`
+- Outcome: Claim 1b registered in Phase 7 (D-038); untested
+- Status history: 2026-12-09 ✅ Phase 6
+
+### D-002 ✅ DONE — Claim 3 moved ahead of further Claim 1b work; agreed sequence as in the Phase Checklist
+- Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D1)
+- Earlier: Phases 7-13 sequence with Claim 1b (Phases 8-10) before the structural extractor (Phase 11) (D-039)
+- Now: Phase 8.5, then Claim 3, then Claim 2's testable halves, then Claim 1b (D-012), then reproduction, ECE bounds,
+  synthesis, pipeline
+- Why: Claim 3 is the only clean novelty (F10) and the best-resourced experiment; Claim 1b failed its validation
+- Supersedes: D-039 (in part) · Superseded by: —
+- Evidence: CLAUDE.md:1838; CLAUDE.md:1817; commit `e8fd3be`
+- Outcome: sequence adopted; Phase 8.5 is next
+- Status history: 2026-12-09 ✅ Phase 8.2
+
+### D-003 ✅ DONE — Claim 2 split into three axes: definition (testable now), covariate (testable now), instrument (needs SEWA, or Locks 2024 simulation)
+- Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D3)
+- Earlier: Claim 2 as one label-instrument decomposition on SEWA's paired Hb measurements (archived roadmap entry
+  "SEWA label-instrument decomposition")
+- Now: three axes, two testable on current data
+- Why: SEWA is pending; B10 forbids waiting on it
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1844; commit `e8fd3be`
+- Outcome: definition axis partly shown (Phase 3 Exp. 3); covariate and instrument axes not yet run
+- Status history: 2026-12-09 ✅ Phase 8.2
+
+### D-004 ✅ DONE — Spisak's partial confounder test (GigaScience 2022, mlconfound) is the method of record for Claim 2's covariate axis
+- Decided: 2026-12-09 · By: PI on Claude Code finding · Phase: 7 (recorded as correction 4 in Phase 7.1)
+- Earlier: idea 5b proposed a new statistic for "share of score variance due to site"
+- Now: Spisak's test, H0 ŷ ⊥ c | y; its R² reported as Spisak's test statistic, never as "share of score variance due
+  to site". No invented statistic
+- Why: prior art (Phase 7 verdict ADJACENT bordering TAKEN) already provides a valid test
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:848; commits `43c1142`, `7d854c6`
+- Outcome: not yet run (Claim 2 phase)
+- Status history: 2026-12-09 ✅ Phase 7.1
+
+### D-005 ⏳ OPEN — Locks 2024 paired capillary/venous shift (51.1% vs 37.5%) propagated as a labelled simulation for the instrument axis
+- Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D3)
+- Earlier: —
+- Now: simulation route approved; it MUST be labelled a simulation grounded in published measurement, never this
+  project's own measurement
+- Why: the instrument axis cannot be measured without SEWA's paired Hb
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1844 (instrument bullet); commit `e8fd3be`
+- Outcome: pending (Claim 2 phase)
+- Status history: 2026-12-09 ⏳ Phase 8.2
+
+### D-006 ✅ DONE — Tongue dropped as a site; sites are conjunctiva, palm, nail bed
+- Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D2)
+- Earlier: structural feature list included tongue ("papillary texture")
+- Now: conjunctiva, palm, nail bed; SEWA's tongue images still exist but are not a planned site
+- Why: no tongue dataset exists on IEEE DataPort or elsewhere
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1840; commit `e8fd3be`
+- Outcome: `src/pallorshift/features/structural.py` docstring corrected in Phase 8.3 (it still named papillary texture)
+- Status history: 2026-12-09 ✅ Phase 8.2
+
+### D-007 ✅ DONE — Girija INCLUDED for label-free analysis, EXCLUDED for label-dependent analysis
+- Decided: 2026-12-09 · By: PI · Phase: 8.2
+- Earlier: Girija EXCLUDED outright (D-029)
+- Now: SCOPED. Label-dependent: excluded (71% of Hb exactly 13.0; class = 12.5 g/dL donor cut; criterion 1 not
+  repairable under B4). Label-free (feature stability, structural invariance): included under B6. Licence CC BY verified
+  by the PI. Palm and nail images not yet audited (B1)
+- Why: B6, a dataset too broken for a screening claim can still serve label-free analysis
+- Supersedes: D-029 · Superseded by: —
+- Evidence: CLAUDE.md:1257;
+  docs/dataset_inclusion_protocol_v1.md:168; commit `e8fd3be`
+- Outcome: palm and nail audit scheduled in Phase 8.5
+- Status history: 2026-12-09 ✅ Phase 8.2
+
+### D-008 ✅ DONE — CP-AnemiC dropped
+- Decided: 2026-12-05 · By: PI on Claude Code finding · Phase: 1b
+- Earlier: CP-AnemiC was the first dataset to be ingested
+- Now: DROPPED; kept untracked as audit evidence only; never modelled, never cited as a data source
+- Why: withdrawn by its depositors; 303 byte-identical files in 91 groups with conflicting Hb, age, sex or hospital;
+  background-removed crops with no EXIF
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1212; commit `4fea4a0`;
+  `docs/phase_reports/phase1_cp_anemic_closeout.md`
+- Outcome: dropped; continued 2025 use by others recorded (D-060)
+- Status history: 2026-12-05 ✅ Phase 1b
+
+### D-009 ✅ DONE — Italy treated as a single (pooled) cohort with a reported sensitivity analysis
+- Decided: 2026-12-09 · By: PI (amendment v2.1, authored by the PI) · Phase: 4 (perturbation)
+- Earlier: Phase 3 recorded Italy as "two batches" (R7 original wording)
+- Now: primary analyses pool Italy as distributed (n = 122 with Hb); a sensitivity analysis stratified at the observed
+  prevalence discontinuity (Italy 1-31 vs 32-123) accompanies every Italian result; no batch cause asserted
+- Why: pooling a known heterogeneity without disclosure would commit the error the paper identifies
+- Supersedes: — · Superseded by: —
+- Evidence: docs/analysis_plan_v2.1_amendment.md:60; commit `01acce1`;
+  CLAUDE.md:1430
+- Outcome: applied in the India → Italy pilot (Italy 1-31 inconclusive; Italy 32-123 not computable, 2 events)
+- Status history: 2026-12-09 ✅ Phase 4 (perturbation)
+
+### D-010 ❌ FAILED — Pre-registered prediction "colour shifts leave ranking intact"
+- Decided: 2026-12-09 (prediction registered in amendment v2.1 before the first fit) · By: PI · Phase: 4 (perturbation)
+- Earlier: Claim 1's real-image premise that lighting and white balance act monotonically on a colour score
+- Now: FAILED on both datasets for every colour perturbation. Registered wording: "under colour perturbations AUROC
+  stays approximately unchanged while the calibration slope and intercept move". Eyes-Defy ΔAUROC at dataset scale:
+  white balance −0.133, illuminant −0.309, exposure −0.152, melanin −0.105 (gamma −0.027 the exception). Beyond that
+  scale the ranking inverted: white balance 2×/3× Eyes-Defy AUROC 0.187/0.171 after the censoring repair (0.264/0.324
+  before)
+- Why: image-level colour shift is not a score-monotone transformation for a 191-feature linear model
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase4_perturbation.md:168;
+  docs/phase_reports/phase8_1_generalised.md:66; commits `167e706`,
+  `19d7aa9`
+- Outcome: reported at full weight (A5); led to D-001 (Claim 1 not reformulated; Claim 1b added)
+- Status history: 2026-12-09 ❌ Phase 4 (perturbation); 2026-12-09 numbers repaired Phase 8.1 (verdict unchanged)
+
+### D-011 ❌ FAILED — Phase 8.1 generalised decomposition failed its registered synthetic validation
+- Decided: 2026-12-09 · By: Claude Code, declared (registered rule applied) · Phase: 8.1
+- Earlier: registration v2 claimed the curved_monotone case holds by construction
+- Now: D1 returns FAILS (false positive) on curved_monotone at prevalence 0.15, both seeds (tercile-median range
+  0.24/0.23 > 0.2). Diagnosis: 4 knots at pooled quantiles of s sit mostly in the majority class, so the spline
+  under-fits the minority class. Thresholds NOT changed after seeing the failure; the test is kept as a strict xfail.
+  Method not applied to real data; Part 4 verdict NOT EVALUATED
+- Why: registered rule (registration section 6): a failed validation means the method is not applied
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_1_generalised.md:30;
+  docs/phase_reports/phase8_1_generalised.md:33;
+  tests/test_decomposition_generalised.py:42; commits `47453ca`, `19d7aa9`
+- Outcome: FAILED; continuation is D-012
+- Status history: 2026-12-09 ❌ Phase 8.1
+
+### D-012 ⏳ OPEN — Claim 1b: attempt a one-shot v3 registration, or take the negative result (PI)
+- Decided: — (open) · By: PI · Phase: 8.2 (decision D4)
+- Earlier: Claim 1b to proceed to the Phase 10 confirmatory test (D-039)
+- Now: open. A v3 registration is legitimate (the failure was synthetic; no real-data result was seen). If v3 passes
+  synthetic validation, runs on real data and fails, there is no v4. Even a passing v3 cannot demonstrate the blind
+  regime on current cohorts (power ceiling, D-048)
+- Why: v3 candidates (5 knots or class-balanced knots; D1 bound calibrated on synthetic misfit; cross-fitted score)
+  would be assumption-shopping without a PI decision
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1854; docs/phase_reports/phase8_1_generalised.md:147
+- Outcome: pending
+- Status history: 2026-12-09 ⏳ Phase 8.2
+
+### D-013 ✅ DONE — "Desai et al. 2026" withdrawn
+- Decided: 2026-12-09 · By: PI · Phase: 8.2
+- Earlier: one of two published claims this project re-examined
+- Now: withdrawn; DO NOT CITE. Absent from the eleven uploaded papers, PubMed, exact-title and medRxiv-targeted search;
+  probable citation error (PI: probable origin Claude). The real Desai item is the 2025 SEWA protocol (no results)
+- Why: unverifiable citation (A7; catalogue rule)
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1085; CLAUDE.md:1074; commit `e8fd3be`
+- Outcome: removed from the framing; one further PDF check outstanding (D-047)
+- Status history: 2026-12-09 ⏳ Phase 6 (UNVERIFIED); 2026-12-09 ✅ Phase 8.2
+
+### D-014 ✅ DONE — Venue: medical informatics / digital health, not an ML venue
+- Decided: 2026-12-09 · By: PI · Phase: planning chat before Phase 8.3
+- Earlier: `docs/prior_art_v1.md` S7 lists candidate venues as "recorded, not decided"
+- Now: medical informatics / digital health venue
+- Why: PI decision (reason not recorded in the repository)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-09; earlier position docs/prior_art_v1.md:358
+- Outcome: no specific journal chosen
+- Status history: 2026-12-09 ✅ Phase 8.3 (recorded)
+
+### D-015 ✅ DONE — Paper years follow the PDFs, not the planning-chat handoff: Xu 2024, Brehm 2024, Esfahani 2026
+- Decided: 2026-12-09 · By: PI on Claude Code finding · Phase: 8.2 (catalogue), recorded 8.3
+- Earlier: planning-chat handoff gave Xu 2023, Brehm 2023, Esfahani 2025
+- Now: Xu 2024 (accepted 2023), Brehm 2024 (online 2023), Riazi Esfahani 2026 (accepted Nov 2025), read from the PDFs
+- Why: the issue year on the PDF is the citable year
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:927; CLAUDE.md:928; CLAUDE.md:931; commit `e8fd3be`
+- Outcome: Phase 8.3 searched CLAUDE.md, README.md and docs/ for the three wrong years: no occurrence found, nothing
+  changed
+- Status history: 2026-12-09 ✅ Phase 8.2; verified 2026-12-09 Phase 8.3
+
+### D-016 ✅ DONE — Rahat et al. 2026 recorded as CONTRARY EVIDENCE to Claim 1's strong form; Wemyss 2025 as COMPETING/ADJACENT work, not read
+- Decided: 2026-12-09 · By: PI · Phase: 8.3
+- Earlier: Rahat listed only among verified prior art (Phase 7.1); Wemyss listed as V45/V46, metadata only
+- Now: Rahat (Discover AI 6:1549, doi 10.1007/s44163-026-02520-5; external AUC 0.997 → 0.665, so ranking broke with
+  calibration) is contrary evidence, not competing work. Wemyss 2025 is competing/adjacent work, status "not read —
+  must be read before Claim 3 is written". The repo holds TWO Wemyss 2025 records: V45 (Physiol Meas, pregnant women)
+  and V46 (EMBC, "Pitfalls in Using Pallor of the Eye…"); V46 is the one bearing on Claim 3
+- Why: positioning must separate evidence against a claim from competing claims
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:2188; docs/prior_art_v1.md:154;
+  docs/prior_art_v1.md:153
+- Outcome: both added to "Related work and positioning" (Phase 8.3)
+- Status history: 2026-12-09 ✅ Phase 8.3
+
+### D-017 ✅ DONE — Erratum (A7): commit 19d7aa9's message overstates Phase 8.1
+- Decided: 2026-12-09 · By: PI on Claude Code finding · Phase: 8.3
+- Earlier: commit `19d7aa9` message "feat: phase 8.1 generalised decomposition validated and applied, claim 1b verdict"
+- Now: the truth is validation FAILED, the method was NOT applied to real data, and the verdict is NOT EVALUATED.
+  History is not rewritten; this entry is the correction
+- Why: A7, own errors reported, not quietly fixed
+- Supersedes: — · Superseded by: —
+- Evidence: commit `19d7aa9`; docs/phase_reports/phase8_1_generalised.md:1
+- Outcome: recorded
+- Status history: 2026-12-09 ✅ Phase 8.3
+
+### D-018 ✅ DONE — Eyes-Defy raw junk (__MACOSX tree, .DS_Store, two "._95" files) is not deleted; loaders must exclude it
+- Decided: 2026-12-09 · By: PI · Phase: 8.3
+- Earlier: —
+- Now: raw is immutable (B3). Phase 8.3 listing (read-only): `__MACOSX/` tree; 194 `.DS_Store` files; the two "_95"
+  files are AppleDouble files `__MACOSX/dataset anemia/{India,Italy}/._95`. Outside `__MACOSX` every file is jpg (218),
+  png (644), xlsx (2) or docx (1)
+- Why: B3
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-09; loaders read (no change):
+  src/pallorshift/data/repairs.py:163,
+  src/pallorshift/data/repairs.py:93,
+  scripts/phase3_repairs.py:33,
+  scripts/phase2_dual_dataset_audit.py:62
+- Outcome: loaders ALREADY exclude the junk: they read from `dataset anemia/` (never `__MACOSX/`), take only `.jpg`
+  photos and `.png` masks, skip names starting `._`, and iterate numeric participant folders only. The Phase 2 audit
+  inventories every file on purpose and flags junk with `is_junk`. No follow-up needed
+- Status history: 2026-12-09 ✅ Phase 8.3
+
+### D-019 ✅ DONE — mlconfound is added to requirements at the start of the Claim 2 phase, not now
+- Decided: 2026-12-09 · By: PI · Phase: 8.3
+- Earlier: —
+- Now: not installed; `requirements.txt` has no mlconfound (checked Phase 8.3)
+- Why: no dependency before the phase that uses it
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-09; `requirements.txt` (no entry)
+- Outcome: deferred to the Claim 2 phase
+- Status history: 2026-12-09 ✅ Phase 8.3
+
+### D-020 🔒 BLOCKED — Girija archive-vs-disk count verification
+- Decided: 2026-12-09 · By: PI · Phase: 8.3
+- Earlier: —
+- Now: `Dataset.7z` is not on disk (Phase 8.3: no .7z or .zip under `data/raw/`; `data/raw/girija/Dataset/` holds
+  Eye, Nail Beds, Palm and Patient_Info.csv). Phase 8.5 reports disk counts; the archive check stays blocked
+- Why: needs the archive, which only the PI can supply or re-download
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-09; disk listing, Phase 8.3
+- Outcome: pending the PI
+- Status history: 2026-12-09 🔒 Phase 8.3
+
+### D-021 ✅ DONE — Decision ledger, status board and phase checklist adopted (commitment A9)
+- Decided: 2026-12-09 · By: PI · Phase: 8.3
+- Earlier: decisions scattered across CLAUDE.md sections, the changelog and phase reports; roadmap mixed current and
+  superseded plans
+- Now: this ledger, status board and checklist; superseded roadmap text moved verbatim to the ARCHIVE
+- Why: earlier and current positions must never be mixed
+- Supersedes: — · Superseded by: —
+- Evidence: docs/PROJECT_COMMITMENTS.md:55; `docs/phase_reports/phase8_3_decision_ledger.md`
+- Outcome: done. Record fixes in Phase 8.3: registry "Current reality" line; R1 "tier-2 external arm" (and its B10 conflict flagged); Wemyss and
+  Rahat in Related work; three stub docstrings; `test_decomposition.py` count 12 → 11; protocol R-ED5 correction line;
+  pointer stubs for Phases 6, 7, 7.1 in `docs/phase_reports/`; 15 roadmap blocks archived
+- Status history: 2026-12-09 ✅ Phase 8.3
+
+### D-022 ✅ DONE — Phase 2 "30 misaligned Eyes-Defy masks" flag withdrawn
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 3
+- Earlier: Phase 2: 30 participants have a mask not aligned with the photo (restriction R-ED5)
+- Now: an edge-blending artefact of the Italy 1-31 white-background batch in the check itself; eroded r ≥ 0.985
+  everywhere; 0 masks excluded
+- Why: A7
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1620; commit `3a8b87e`
+- Outcome: withdrawn. 2026-12-09 (Phase 8.3): protocol B.1 R-ED5 still carried the flag; a dated correction line was
+  appended there
+- Status history: 2026-12-09 ✅ Phase 3
+
+### D-023 ✅ DONE — Phase 5 "size 0.19" of the fixed-model block test was overstated
+- Decided: 2026-12-06 · By: Claude Code, declared · Phase: 5b
+- Earlier: Phase 5: the fixed-model paired test has size 0.19
+- Now: 0.19 was one source draw; the average is 0.092 (prevalence 0.3) and 0.074 (0.5), about double nominal; the
+  test is replaced for Claim 3 (D-024)
+- Why: A7
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:2027; commit `63bbf80`
+- Outcome: corrected in the Phase 5 report, docstrings and CLAUDE.md
+- Status history: 2026-12-06 ✅ Phase 5b
+
+### D-024 ✅ DONE — Claim 3 test of record: `d_slope_departure`, bootstrap refit with the target resampled
+- Decided: 2026-12-06 · By: Claude Code, declared (plan v1 committed before any SEWA data) · Phase: 5b
+- Earlier: Phase 5 `paired_calibration_difference_test` (fixed model)
+- Now: |b_chrom − 1| − |b_struct − 1|, bootstrap refit, BH q = 0.05 per axis. ICI difference dropped (no gain); joint
+  Wald difference disqualified (direction-biased); squared deviation identical by construction
+- Why: size under Null B near nominal; the alternatives were no better or biased
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1563; commit `63bbf80`; `docs/analysis_plan_v1.md`
+- Outcome: test of record; label-dependent Claim 3 underpowered at real sizes (R4)
+- Status history: 2026-12-06 ✅ Phase 5b
+
+### D-025 ✅ DONE — Claim 1b P1 must use γ_eff = γ̂/(1+β)², not γ̂ (erratum)
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 7.1
+- Earlier: registered P1 evaluated Jung's relation at γ̂
+- Now: γ_eff = γ̂/(1+β)²; P2 b = 1/((1+β)(1+γ_eff)), a = μ̄·γ_eff/(1+γ_eff) − α·b. Registered wording left as
+  registered; amendment goes into the next registration
+- Why: Jung's theorem applies only after rescaling s' = α + (1+β)s + ε
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:834; commit `7d854c6`
+- Outcome: validated in the Phase 8 gate (negative control: γ̂ gives AUROC error 0.057)
+- Status history: 2026-12-09 ✅ Phase 7.1
+
+### D-026 ✅ DONE — σ²_w under the frozen model moves in a dataset-dependent direction (prompt premise contradicted on Eyes-Defy)
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8.1
+- Earlier: Phase 8.1 prompt premise: optimism inflates σ²_w (and so deflates γ)
+- Now: apparent σ²_w is 5.3× SMALLER than the held-out value on Eyes-Defy and 2.3× LARGER on Girija
+- Why: measured
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_1_generalised.md:88; commit `19d7aa9`
+- Outcome: frozen-model design also fails D4 (apparent b 8.6 / 3.6); input to D-012
+- Status history: 2026-12-09 ✅ Phase 8.1
+
+### D-027 ✅ DONE — Phase 9 "doubles as real-shift validation of the decomposition" retracted
+- Decided: 2026-12-09 · By: PI · Phase: 7.1 (correction 1)
+- Earlier: Phase 9 (Girija → Eyes-Defy transfer) doubles as real-shift validation of Claim 1b
+- Now: no paired images there, so only distribution-level tests; Phase 10 alone carries the confirmatory load
+- Why: Claim 1b needs paired clean/perturbed images
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1790; commit `7d854c6`
+- Outcome: retracted
+- Status history: 2026-12-09 ✅ Phase 7.1
+
+### D-028 ⛔ SUPERSEDED — The IEEE DataPort (Girija) set as the tier-2 external arm
+- Decided: 2026-12-05 · By: PI · Phase: 1b
+- Earlier: —
+- Now: (as decided then) SEWA primary; the IEEE DataPort set the tier-2 external arm if its access resolved
+- Why: CP-AnemiC dropped
+- Supersedes: — · Superseded by: D-029
+- Evidence: CLAUDE.md:1958 (changelog, Phase 1b); commit `4fea4a0`
+- Outcome: superseded when the Phase 2 audit excluded Girija
+- Status history: 2026-12-05 ✅ Phase 1b; 2026-12-08 ⛔ Phase 2
+
+### D-029 ⛔ SUPERSEDED — Girija EXCLUDED (criteria 1, 3; 4 unverified)
+- Decided: 2026-12-08 · By: PI on Claude Code finding · Phase: 2
+- Earlier: tier-2 external arm (D-028)
+- Now: (as decided then) excluded from modelling; kept as audit evidence
+- Why: Hb heap, donor-cut class, cross-participant duplicates, licence page "Access denied"
+- Supersedes: D-028 · Superseded by: D-007
+- Evidence: docs/dataset_inclusion_protocol_v1.md:119; CLAUDE.md:1252;
+  commit `8fc1838`
+- Outcome: superseded by the scoped status
+- Status history: 2026-12-08 ✅ Phase 2; 2026-12-09 ⛔ Phase 8.2
+
+### D-030 ⛔ SUPERSEDED — SEWA as the sole dataset
+- Decided: 2026-12-05 · By: PI · Phase: 1b
+- Earlier: CP-AnemiC plus SEWA
+- Now: (as decided then) SEWA the sole dataset; all three claims within SEWA alone (R1)
+- Why: CP-AnemiC dropped
+- Supersedes: — · Superseded by: D-031
+- Evidence: CLAUDE.md:1958 (changelog, Phase 1b); commit `4fea4a0`
+- Outcome: superseded by the multi-dataset redesign
+- Status history: 2026-12-05 ✅ Phase 1b; 2026-12-08 ⛔ Phase 2
+
+### D-031 ✅ DONE — Project reframed as a multi-dataset transportability benchmark, calibration the primary endpoint
+- Decided: 2026-12-08 · By: PI · Phase: 2
+- Earlier: SEWA-only study (D-030); analysis plan v1
+- Now: leave-one-dataset-out on the Phase 5 harness across every dataset passing the inclusion protocol; plan of
+  record `docs/analysis_plan_v2.md`
+- Why: SEWA pending; dependence on one dataset
+- Supersedes: D-030 · Superseded by: —
+- Evidence: CLAUDE.md:774; commit `8fc1838`
+- Outcome: only one dataset passes for label-dependent analysis, so LODO cannot yet run
+- Status history: 2026-12-08 ✅ Phase 2
+
+### D-032 ✅ DONE — Phases 4 and 5 built on synthetic data with known truth before any real dataset
+- Decided: 2026-12-05 · By: PI · Phase: 1b
+- Earlier: order 0-8 as numbered
+- Now: 0, 1, 1b, 4, 5 first (the later order in that paragraph is superseded by D-002)
+- Why: a calibration metric's correctness cannot be verified on real data
+- Supersedes: — · Superseded by: — (later ordering: D-002)
+- Evidence: CLAUDE.md:2277 (ARCHIVE); commits `fac54cf`, `83c7011`
+- Outcome: both frameworks verified on synthetic data
+- Status history: 2026-12-05 ✅ Phase 1b
+
+### D-033 ✅ DONE — Primary cross-domain calibration metric is the joint logistic recalibration pair (a, b)
+- Decided: 2026-12-05 · By: Claude Code, declared (evidence table) · Phase: 4 (calibration framework)
+- Earlier: brief listed ECE, Brier and MCE as calibration measures
+- Now: joint (a, b) with CIs primary; ICI, equal-mass ECE, O/E secondary within domain; Brier, raw AUPRC,
+  equal-width ECE, MCE never compared raw across domains
+- Why: the only measure found base-rate invariant (under logit-linear miscalibration), binning-free and
+  direction-preserving
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1481; commit `fac54cf`
+- Outcome: in force
+- Status history: 2026-12-05 ✅ Phase 4 (calibration)
+
+### D-034 ✅ DONE — Chromatic feature set frozen (amendment v2.1)
+- Decided: 2026-12-09 · By: PI · Phase: 4 (perturbation)
+- Earlier: definitions editable
+- Now: frozen at `3a8b87e` (191 features); changes only by a further dated amendment
+- Why: pre-specification before the first model fit on Eyes-Defy
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1640; commit `01acce1`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 4 (perturbation)
+
+### D-035 ✅ DONE — Masking mandatory; colour read from the source photo inside the repaired mask, never from cut-outs
+- Decided: 2026-12-09 · By: Claude Code, declared; made commitment B8 by the PI · Phase: 3
+- Earlier: Phase 2 considered unmasked colour statistics; cut-out pixels as a stand-in for the photo
+- Now: masked tissue pixels only; Eyes-Defy colour from the EXIF-oriented photo inside the repaired mask
+- Why: Girija fill-only features reach AUROC 0.654; one participant's 16-bit cut-outs are about 67 grey levels off
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1637; docs/PROJECT_COMMITMENTS.md:115;
+  commit `3a8b87e`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 3
+
+### D-036 ✅ DONE — Novelty verdicts F1-F10 (grouped)
+- Decided: 2026-12-09 · By: Claude Code, declared; accepted by the PI · Phase: 6
+- Earlier: the project's findings presented as its own contributions
+- Now: ESTABLISHED F1, F2, F3, F7, F9; PARTIALLY ESTABLISHED F4, F5, F6, F8; NOVEL AS FAR AS SEARCHED F10 (Claim 3).
+  Claim 1's contribution shrinks to the first measurement in surface-image anaemia screening
+- Why: A4 prior art search
+- Supersedes: — · Superseded by: —
+- Evidence: docs/prior_art_v1.md:241; commit `ff280ec`
+- Outcome: in force; A4 reopens for every new claim
+- Status history: 2026-12-09 ✅ Phase 6
+
+### D-037 ⛔ SUPERSEDED — Phase 6 Claim 1b placeholder (Spearman-rho candidate)
+- Decided: 2026-12-09 · By: PI · Phase: 6
+- Earlier: —
+- Now: (as decided then) Claim 1b as a placeholder regime-boundary claim with a Spearman-rho candidate test
+- Why: C1 decision (D-001)
+- Supersedes: — · Superseded by: D-038
+- Evidence: CLAUDE.md:828; commit `ff280ec`
+- Outcome: replaced, not an error (A7 note in Phase 7)
+- Status history: 2026-12-09 ✅ Phase 6; 2026-12-09 ⛔ Phase 7
+
+### D-038 ✅ DONE — Claim 1b wording of record registered (score-displacement decomposition)
+- Decided: 2026-12-09 · By: PI · Phase: 7
+- Earlier: Phase 6 placeholder (D-037)
+- Now: wording of record in "The three claims under test"; data-derived, untested; confirmatory test only on
+  out-of-battery perturbations. Prior art ADJACENT, close to TAKEN (Jung 2017 Thm 4.1; Vergouwe 2010; Nieboer 2016)
+- Why: the paired per-image decomposition is the only part not already published
+- Supersedes: D-037 · Superseded by: —
+- Evidence: CLAUDE.md:808; commit `43c1142`
+- Outcome: generalised method failed validation (D-011); next step D-012
+- Status history: 2026-12-09 ✅ Phase 7
+
+### D-039 ⛔ SUPERSEDED (in part) — Phases 7-13 sequence (five lines of enquiry)
+- Decided: 2026-12-09 · By: PI · Phase: 7
+- Earlier: Phase 7 = Claim 1b; Phase 8 = structural extractor and Claim 3
+- Now: (as decided then) 7 prior art; 8 decomposition; 9 F6 repair; 10 Claim 1b confirmatory; 11 structural
+  extractor (Claim 3); 12 reproduction; 13 ECE bounds and synthesis. The claim mapping (A8) still stands
+- Why: approval of five lines of enquiry
+- Supersedes: — · Superseded by: D-002 (ordering)
+- Evidence: CLAUDE.md:1786; commit `43c1142`
+- Outcome: ordering superseded; the content of Phases 12 and 13 survives in the checklist
+- Status history: 2026-12-09 ✅ Phase 7; 2026-12-09 ⛔ Phase 8.2
+
+### D-040 ✅ DONE — Idea 5a (ECE evidential bounds) scoped down to an audit tool for published anaemia ECE claims
+- Decided: 2026-12-09 · By: PI · Phase: 7.1 (correction 5)
+- Earlier: a contribution to calibration-error theory
+- Now: an audit tool only; bias and consistency results are prior art
+- Why: Kumar 2019, Roelofs 2022, Błasiok 2023, TCE 2023, Berta 2026
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:804; commit `7d854c6`
+- Outcome: in force (ECE bounds phase pending)
+- Status history: 2026-12-09 ✅ Phase 7.1
+
+### D-041 ✅ DONE — Claim 3 invariance stratification in three tiers, each feature's tier pre-specified before computing
+- Decided: 2026-12-09 · By: Claude Code, declared (proof in `docs/source_verification_v1.md` S4) · Phase: 7.1
+- Earlier: Phase 7 idea 5c: structural/persistence features treated as invariance classes, property unproved (v2 U8)
+- Now: Tier 1 order-based topology and geometry; Tier 2 persistence-valued and ratio features (sub-group invariance);
+  Tier 3 grayscale texture (not invariant). Lifetimes are not invariant to monotone maps
+- Why: proof that a strictly increasing filtration map preserves pairing but not lifetimes
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:870; commit `7d854c6`
+- Outcome: in force for the Claim 3 phase
+- Status history: 2026-12-09 ✅ Phase 7.1
+
+### D-042 ✅ DONE — Score of record is the uncensored deployed logit; rows with p_raw exactly 0/1 lost without a refit
+- Decided: 2026-12-09 · By: PI on Claude Code finding · Phase: 8
+- Earlier: Phase 4 stored `p` clipped at 1e-12
+- Now: uncensored logit recovered per fold; rows with p_raw exactly 0/1 (Eyes-Defy 500, Girija 1,822, perturbed
+  conditions only) lost without a model refit (PI decision); recovered in Phase 8.1 by the fold refit
+- Why: the clipped score biases slopes and intercepts
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1694; commits `3085a91`, `19d7aa9`
+- Outcome: repaired point estimates in D-043
+- Status history: 2026-12-09 ✅ Phase 8
+
+### D-043 ✅ DONE — Phase 4 clipped estimates corrected; AUROC verdicts unaffected
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8 / 8.1
+- Earlier: Girija clean baseline (a, b) = (0.351, 1.243); strong-perturbation slopes as reported in Phase 4
+- Now: Girija baseline (0.003, 1.016); strong-perturbation slopes nearer 0; dataset-scale AUROCs move ≤ 0.01
+- Why: censoring at the 1e-12 clip; one row moved the Girija baseline
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1698; commit `19d7aa9`
+- Outcome: point estimates only; CIs, ICI and benefit-forgone not recomputed (D-057)
+- Status history: 2026-12-09 ✅ Phase 8.1
+
+### D-044 ✅ DONE — Garcia-Casal 2023 UNVERIFIED → VERIFIED; rule: check the local catalogue before the web
+- Decided: 2026-12-09 · By: PI on Claude Code finding · Phase: 8.2
+- Earlier: Phases 6 and 7.1 marked it UNVERIFIED (U4, U5) after web searches
+- Now: verified from the local PDF (one of the eleven), with the HemoCue and survey figures
+- Why: A7: the local PDF was never checked
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:944; commit `e8fd3be`
+- Outcome: rule added to the working protocol
+- Status history: 2026-12-09 ✅ Phase 8.2
+
+### D-045 ✅ DONE — Liao 2026 "recalibrated separately on each validation set" downgraded to unconfirmed
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 6 (main text checked Phase 8.2)
+- Earlier: Liao recalibrates separately on each validation set, so never tests transfer
+- Now: compatible with the main text but not established by it; methods are in the unread supplement
+- Why: A7, unsupported wording
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:905; commit `ff280ec`
+- Outcome: neither resolved nor withdrawn; reading in D-046
+- Status history: 2026-12-09 ✅ Phase 6
+
+### D-046 ⏳ OPEN — Read Liao 2026 Supplementary Material 1
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8.2
+- Earlier: —
+- Now: outstanding
+- Why: settles D-045
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:912
+- Outcome: pending
+- Status history: 2026-12-09 ⏳ Phase 8.2
+
+### D-047 ⏳ OPEN — PI check of the one further uploaded PDF (Desai)
+- Decided: — · By: PI · Phase: 8.2
+- Earlier: —
+- Now: outstanding; the local SEWA protocol copy (saved 9 Dec 2026) may be that PDF, for the PI to confirm
+- Why: closes D-013 completely
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1089
+- Outcome: pending
+- Status history: 2026-12-09 ⏳ Phase 8.2
+
+### D-048 ✅ DONE — Power ceiling on current cohorts is a standing hard constraint (7)
+- Decided: 2026-12-09 · By: PI · Phase: 8.2 (decision D5)
+- Earlier: blind-regime results read as Phase 4 exploratory findings
+- Now: at n = 217 / 1,366 no blind-regime effect is distinguishable from zero; proposals to demonstrate it on these
+  cohorts are refused
+- Why: ΔAUROC −0.027 / −0.020 / +0.006 against MDE80 0.072 / 0.040 / 0.049
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1858; CLAUDE.md:1283
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 8.2
+
+### D-049 ✅ DONE — Claim 1b needs paired images: a pre-deployment stress test, never a deployment monitor (hard constraint 6)
+- Decided: 2026-12-09 · By: PI · Phase: 7.1 (correction 2)
+- Earlier: decomposition framed as also usable on natural shift
+- Now: paired images only; natural shift supports distribution-level implications only
+- Why: Phase 7 limitation finding (A3)
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1279; commit `7d854c6`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 7.1
+
+### D-050 ✅ DONE — Kim 2019 TDA robustness narrowed to geometric and noise perturbations
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 7.1
+- Earlier: Kim 2019 cited as showing topological features robust to perturbation generally
+- Now: geometric and noise perturbations only, not photometric
+- Why: full-text reading
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:887; commit `7d854c6`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 7.1
+
+### D-051 ✅ DONE — Geography released: datasets from any country are in scope (commitment C2)
+- Decided: 2026-12-09 · By: PI · Phase: 4 (perturbation)
+- Earlier: India-specific framing
+- Now: any country; India-relevant material kept where genuine
+- Why: insufficient public Indian data
+- Supersedes: — · Superseded by: —
+- Evidence: docs/PROJECT_COMMITMENTS.md:159; commit `01acce1`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 4 (perturbation)
+
+### D-052 ✅ DONE — Standing commitments adopted (A1-A7, B1-B9, C1-C3) and extended by Amendment 1 (A8, B10-B12)
+- Decided: 2026-12-09 · By: PI · Phase: 4 (perturbation); Amendment 1
+- Earlier: no written commitments
+- Now: `docs/PROJECT_COMMITMENTS.md`; every phase report ends with an adherence section. Amendment 2 (A9) is D-021
+- Why: research conduct and dataset policy
+- Supersedes: — · Superseded by: —
+- Evidence: docs/PROJECT_COMMITMENTS.md:7; commits `01acce1`, `7c25940`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 4 (perturbation); 2026-12-09 ✅ Amendment 1
+
+### D-053 ⏳ OPEN — PI review: Phase 8.1 repair-1 reproduction check applied in precision-aware form
+- Decided: 2026-12-09 (applied) · By: Claude Code, declared; flagged for PI review · Phase: 8.1
+- Earlier: registered check "within 1e-6 on all unclipped rows"
+- Now: 1e-6 + 4 eps/(1 − p), because stored logit(p_raw) near p = 1 carries float64 rounding up to 7.7e-5
+- Why: the registered check could not pass as written on 36 Eyes-Defy and 58 Girija rows
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_1_generalised.md:52; commit `19d7aa9`
+- Outcome: pending PI review
+- Status history: 2026-12-09 ⏳ Phase 8.1
+
+### D-054 ✅ DONE — Phase 8 gate clean-calibration check moved from a fixed 0.02 to ≤ 4 Wald SE
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8
+- Earlier: fixed tolerance 0.02
+- Now: ≤ 4 Wald SE, after a 0.0203 (about 2 SE) observation
+- Why: a fixed tolerance ignored sampling error
+- Supersedes: — · Superseded by: —
+- Evidence: docs/PROJECT_COMMITMENTS.md:225; commit `3085a91`
+- Outcome: declared under A3
+- Status history: 2026-12-09 ✅ Phase 8
+
+### D-055 ✅ DONE — Perturbation magnitudes calibrated from tissue-masked statistics; melanin calibrated on L* (ITA dropped)
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 4 (perturbation)
+- Earlier: Phase 2 whole-image statistics; ITA as the skin-tone statistic
+- Now: tissue-masked Phase 3 statistics; L* for melanin
+- Why: Phase 2 statistics are fill-dominated; ITA unstable near L* 50 (Eyes-Defy SD 72 degrees)
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:2105; CLAUDE.md:1660; commit `167e706`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 4 (perturbation)
+
+### D-056 ✅ DONE — Phase 5c (test efficiency) and Girija depositor correspondence parked (A8)
+- Decided: 2026-12-09 · By: PI · Phase: Amendment 1
+- Earlier: Phase 5c planned 2026-12-06; Girija record resolution on the 2026-12-08 NEXT list
+- Now: parked; not pursued unless they come to bear on a claim
+- Why: A8 scope
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1862; commit `7c25940`
+- Outcome: parked
+- Status history: 2026-12-09 ✅ Amendment 1
+
+### D-057 ⏳ OPEN — Outstanding repairs on the censoring-repaired Phase 4 numbers
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8.1
+- Earlier: —
+- Now: recompute bootstrap CIs, ICI and benefit-forgone on the repaired numbers; re-run Phase 8 C3-C5 on uncensored
+  rows; fold-repeat Phase 4 dose-response (this last item first appears in the Phase 8.3 prompt; see Unsourced)
+- Why: Phase 8.1 updated point estimates only
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_1_generalised.md:145
+- Outcome: pending
+- Status history: 2026-12-09 ⏳ Phase 8.1
+
+### D-058 ✅ DONE — Split by participant first; augment only within the training fold
+- Decided: 2026-12-05 · By: PI · Phase: 1 + 1b
+- Earlier: —
+- Now: general rule for every dataset
+- Why: CP-AnemiC's authors augmented before splitting; Phase 3 measured the leak at +0.069 AUROC on Girija
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1769; commit `4fea4a0`
+- Outcome: in force
+- Status history: 2026-12-05 ✅ Phase 1 + 1b
+
+### D-059 ✅ DONE — Phase 8.1 repairs executed after the registration commit, not first
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8.1
+- Earlier: phase prompt placed the repairs (Part 0) first
+- Now: repairs fixed in the registration and run after Commit 1 `47453ca`
+- Why: the repairs load Phase 4 real data, which the registration commit had to precede
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_1_generalised.md:12; commit `47453ca`
+- Outcome: declared under A3
+- Status history: 2026-12-09 ✅ Phase 8.1
+
+### D-060 ✅ DONE — "CP-AnemiC used after withdrawal" not shown; recorded as continued use without integrity caveats
+- Decided: 2026-12-09 · By: Claude Code, declared · Phase: 8.2
+- Earlier: PI framing: papers continue to use CP-AnemiC despite withdrawal
+- Now: both papers are from 2025 and the withdrawal date is unknown; date it before writing "after withdrawal"
+- Why: A2
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1247; commit `e8fd3be`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 8.2
+
+### D-061 ✅ DONE — Phase 3 repair decisions: Eyes-Defy 1 participant without Hb excluded from label-dependent analyses; Girija 19 zero-byte files and 72 duplicate-group IDs dropped
+- Decided: 2026-12-09 · By: Claude Code, declared (B2/B3) · Phase: 3
+- Earlier: —
+- Now: repairs flag, never delete; reversible; Girija conjunctiva set 1,428 → 1,366 (prevalence +0.39 pp)
+- Why: B2, B3
+- Supersedes: — · Superseded by: —
+- Evidence: CLAUDE.md:1620; `docs/repair_log.md`; commit `3a8b87e`
+- Outcome: in force
+- Status history: 2026-12-09 ✅ Phase 3
+
+### Unsourced — PI to confirm
+
+Items that look like decisions but have no earlier source in the repository. They first appear in the Phase 8.3 prompt
+(the PI's plan) and are not entered in the ledger proper until the PI confirms them.
+- "Fold-repeat Phase 4 dose-response" as an outstanding repair. The repo only has the superseded Phase 8b
+  "retrospective dose-response fit" (ARCHIVE), not a fold-repeat.
+- Phase 8.5 "stated-vs-implemented label definition" and Claim 2 "Girija label discrepancy". The repo records the
+  implemented class rule (Hb < 12.5 donor cut, protocol B.2) but no stated definition to compare it with.
+- Claim 3 "within-participant repeats as noise floor". The repo plans within-person feature stability for SEWA's
+  indoor/outdoor repeats (plan v1 section 5.3); no source names Girija's multiple nail images or any repeat as a noise
+  floor.
+- Reproduction phase "pre-stated AUROC tolerance gate". The repo has the reproduction phase (Phase 12) but no gate.
+- "Deliverable phase 2" as a label for the screening-pipeline phase (the repo calls it "Screening pipeline").
+
+
 This is the only context carried between sessions. Read it fully before doing anything. Update it at the end of every phase.
 
 ## Project
@@ -272,6 +1035,19 @@ detection from conjunctiva and sclera images using vision transformer with atten
 - Their limitations section states that no other public conjunctiva-sclera dataset with clinical Hb exists, which
   corroborates our scarcity claim (dataset registry).
 
+**Wemyss TA et al. 2025 (COMPETING / ADJACENT work; NOT READ; D-016).** Two records, both verified as metadata only in
+`docs/prior_art_v1.md`: V45, "Diagnosing anaemia via smartphone colorimetry of the eye in a population of pregnant
+women", *Physiol Meas* 2025, doi:10.1088/1361-6579/adab4d; V46, "Pitfalls in Using Pallor of the Eye to Detect Anaemia
+with Digital Cameras", *Annu Int Conf IEEE EMBS* 2025, doi:10.1109/EMBC58623.2025.11253991. V46 bears directly on the
+chromatic half of Claim 3. **Must be read before any Claim 3 text is written.**
+
+**Contrary evidence (not competing work; D-016).**
+- Rahat SRUI, Shaikh MH, Sorna IJ, Mahajan M. Calibration failure and limited-label recalibration of retinal image
+  classifiers under dataset shift. *Discover Artificial Intelligence* 2026;6:1549. doi:10.1007/s44163-026-02520-5 (full
+  text read, Phase 7.1, `docs/source_verification_v1.md`). Internal AUC 0.997 fell to 0.665 externally: ranking broke
+  together with calibration. This is evidence against Claim 1's strong form (calibration fails while discrimination
+  holds), consistent with this project's own failed prediction (D-010). Retinal, not anaemia, so not competing work.
+
 **Positioning, stated honestly.**
 - **They show** that pooled multi-site AUROC is inflated by site signatures plus prevalence differences and conceals
   near-chance within-site discrimination. That is the "pooled accuracy conceals site-level failure" point, and it is
@@ -379,9 +1155,12 @@ Provenance of the 2026-12-09 entries: the Girija licence and site content, both 
 supplied by the PI from their own screening. This phase did not re-fetch those records; the DOIs are as the PI gave
 them.
 
-**Current reality (2026-12-08):** ONE dataset is included (Eyes-Defy), so leave-one-dataset-out cannot yet run; the
-interim transfer experiment is India ↔ Italy inside Eyes-Defy (tiny). Phase 2 record:
-`docs/phase_reports/phase2_dual_dataset_audit.md`.
+**Current reality (2026-12-09, Phase 8.3; D-007):** ONE dataset is included for label-dependent analysis (Eyes-Defy),
+so leave-one-dataset-out cannot yet run. Girija is SCOPED: included for label-free analysis only (B6), excluded
+from every label-dependent analysis. The interim transfer experiment is India ↔ Italy inside Eyes-Defy (tiny). Phase 2
+record: `docs/phase_reports/phase2_dual_dataset_audit.md`.
+*Earlier (2026-12-08):* "ONE dataset is included (Eyes-Defy), so leave-one-dataset-out cannot yet run; the interim
+transfer experiment is India ↔ Italy inside Eyes-Defy (tiny)."
 
 ### PENDING: SEWA Rural anaemia survey (access requested 2026-12-05; maintainers emailed 2026-12-08)
 
@@ -654,7 +1433,7 @@ Scripts import the package via `sys.path` insertion of `src/` (no package instal
 | R4 (2026-12-06, Phase 5b; updated 2026-12-08) | **Phase 2 update: at the REAL dataset sizes Claim 3 is untestable** (power at slope 0.7: 0.080 with Eyes-Defy held out, 0.268 with Girija held out, ≤ 0.014 for India/Italy; Null B size 0.002-0.016). Claim 1 is powered: slope 0.7 detected at 0.73 (Eyes-Defy, 217) and 0.99 (a 1,428 set). Original SEWA statement follows. **Claim 3 is likely to be underpowered in SEWA.** The test of record reaches 0.75-0.79 power at slope 0.7 at SEWA's largest strata (1,681-1,900) and at most 0.23 at slope 0.85. A null result is the most probable single outcome for moderate effects. | Open | Pre-registered in `docs/analysis_plan_v1.md`: power re-simulated per stratum (test only at ≥ 0.70 for slope 0.7); non-significance is reported as INCONCLUSIVE with achieved power and minimum detectable effect; the contingency contribution is the minimum detectable effect plus the required study size (about 8,100 per held-out stratum, about 24,000 per three-level axis, for slope 0.85). The label-free within-person feature-stability analysis (plan section 5.3) is the secondary, outcome-free route. |
 | R3 (2026-12-05, Phase 5) | **Hb instrument confounded with stratum.** If capillary/venous HemoCue availability or type differs by device, collection place, field group, pregnancy or age, then capture-context shift and label-instrument shift are confounded and the Claim 3 comparison is contaminated at source. | Open | **Day one of SEWA access, before any modelling,** run `shift.confounding_check(df, stratum_cols, instrument_cols)` with stratum_cols = `survey_device_modal`, `survey_data_collection_place` (missing = field group), `survey_light_intensity` (quartile-banded), `survey_skin_tone_l` and `survey_skin_tone_b` (banded), `survey_gender`, `survey_pregnancy_status`, an age band from `survey_age`, and the indoor/outdoor repeat-capture flag; and instrument_cols = availability of `survey_hemocue_capillary_blood`, `survey_hemocue_venus_blood` and `cbc_hgb_g_dl` (missing = not measured), plus the paired differences capillary − lab and venous − lab (numeric: Kruskal-Wallis across strata). Publish only the aggregate summary (cells < 10 suppressed). Any pair flagged CONFOUNDED (p < 0.05 and Cramer's V >= 0.1) blocks attribution on that axis until the R2 bound is computed. |
 | R2 (2026-12-05, Phase 4) | **Label-instrument error masquerades as model degradation.** On synthetic data, label measurement noise alone (sd 0.8, bias +0.5 on the label threshold) lowered AUROC from 0.801 to 0.776 and moved the calibration slope to 0.89 and the intercept to +0.45 with the model unchanged. In SEWA, strata measured with different Hb instruments (capillary vs venous HemoCue vs lab) would show apparent "shift" that is really label noise. | Open | Phase 5 evaluates against the lab-analyser label (`cbc_hgb_g_dl`) wherever it exists and never mixes instruments across the domains being compared. The Phase 6 label-instrument decomposition must be run before any degradation is attributed to covariate shift. `make_shift_pair(label_noise_sd, label_bias)` lets Phase 5 calibrate the expected size of this artefact. **Phase 5:** `shift.label_noise_attribution` (gold mode, lab Hb as gold) bounds it; synthetic capillary-like noise (bias +0.4, sd 0.8) alone cost 0.026 AUROC, +0.27 intercept and −0.13 slope. |
-| R1 (2026-12-05; revised 2026-12-08) | ~~Depends on SEWA alone.~~ Now: only ONE dataset (Eyes-Defy, 217 labelled) passes the inclusion protocol, so leave-one-dataset-out cannot run; the interim India ↔ Italy transfer is severely underpowered (Phase 2 power). SEWA and NiADA remain pending. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. The IEEE DataPort set is the tier-2 external arm if its access resolves. If SEWA is refused, stop and re-plan with the author. |
+| R1 (2026-12-05; revised 2026-12-08) | ~~Depends on SEWA alone.~~ Now: only ONE dataset (Eyes-Defy, 217 labelled) passes the inclusion protocol for label-dependent analysis (Girija is SCOPED, label-free only: D-007), so leave-one-dataset-out cannot run; the interim India ↔ Italy transfer is severely underpowered (Phase 2 power). SEWA and NiADA remain pending. | Open | All three claims are testable **within SEWA alone** across six measured shift axes: device (3 phones), lighting (measured intensity, plus indoor/outdoor repeat captures of the same person), skin tone (measured CIE L*/b*), capture context (collection place vs field), haemoglobin instrument (capillary HemoCue vs venous HemoCue vs Sysmex lab analyser), and demographics (age, sex, pregnancy). Phases 4 and 5 are built on synthetic data meanwhile, so no work is blocked. Girija (IEEE DataPort) is SCOPED: label-free analysis only (D-007, 2026-12-09). *Earlier (Phase 1b):* "The IEEE DataPort set is the tier-2 external arm if its access resolves." If SEWA is refused, stop and re-plan with the author. *(2026-12-09, Phase 8.3: this last sentence conflicts with commitment B10, under which analysis proceeds on the data available and the project never halts for want of a dataset; B10 governs.)* |
 
 ## Calibration framework (Phase 4; `src/pallorshift/evaluation/`)
 
@@ -981,11 +1760,7 @@ Record: `docs/phase_reports/phase4_perturbation.md`.
 
 ## Phase roadmap
 
-**Reordered 2026-12-05 (Phase 1b).** Phases 4 and 5 (the calibration framework and the shift-evaluation protocols) are
-built and unit-tested against **synthetic data with known ground truth** BEFORE any real dataset arrives. The reason is
-that a calibration metric's correctness cannot be verified on real data, where the true calibration is unknown.
-Phases 2 and 3 (chromatic and structural feature extraction) move to after SEWA access is granted. The order of work is
-now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as labels.
+Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Reordered 2026-12-05 (Phase 1b).]
 
 
 - **Phase 0 (DONE 2026-12-05):** project scaffolding, environment, CLAUDE.md. No data.
@@ -1043,46 +1818,20 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   three dataset leads and audit Girija's palm and nail images (label-free use only); then Claim 3 (structural
   extractor, conjunctiva/palm/nail) BEFORE further Claim 1b work; Claim 2 definition and covariate axes (Spisak);
   Claim 2 instrument-axis simulation from Locks 2024; a Claim 1b v3 registration only if the PI chooses it (no v4).
-- **Superseded NEXT (after Phase 8.1): PI decision** on a v3 registration (knots / D1 bound / cross-fitted score) or on reshaping Claim 1b.
-  Power (C8): the blind-regime effects (Eyes-Defy gamma -0.027, Girija exposure -0.020, JPEG +0.006) are all below
-  their MDE80 (0.072, 0.040, 0.049) with CIs containing 0, so they are INCONCLUSIVE on AUROC, not null.
-- **Superseded NEXT (Phase 8b pending the PI decision above): Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
-  plus Spisak's partial confounder test (idea 5b).** First the PI decides the score (censoring repair; pooled vs
-  single model) in light of the Phase 8 verdicts.
-- **Superseded NEXT (after Phase 7.1): Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
-  decomposition). Phase 8 must check Jung conditions C1-C9 (`docs/source_verification_v1.md` S1.5) on the Phase 4
-  derivation data and use γ_eff = γ̂/(1+β)²; the 5b part uses Spisak's test. Keep pursuing SEWA and NiADA. Still unretrieved: v1 U2/U3 (retinal calibration preprint;
-  "Calibration Transfer Gap").
-- **Superseded NEXT (after Phase 6):** Phase 7 = Claim 1b registration and test; Phase 8 = structural extractor and
-  Claim 3 (read Wemyss et al. 2025 EMBC "Pitfalls…" and Hong in full first; this reading requirement carries to
-  Phase 11).
-- **Superseded NEXT (after Phase 4 (perturbation)):** (a) **author decision on Claim 1 (C1)**: keep it as stated, or adopt the
-  narrower score-monotone form, then pre-specify a test of the dose-dependent account; (b) literature search on
-  corruption-based calibration testing (A4) before any perturbation claim is written; (c) the structural extractor,
-  then Part 2 (chromatic vs structural response to the same perturbations, controls with padded crops); (d) keep
-  pursuing SEWA and NiADA; a credible transfer test needs a larger source or a lower-dimensional pre-specified model.
-- **Superseded NEXT (after Phase 3):** (a) amendment v2.1: freeze the harmonisation pipeline and the chromatic definitions above,
-  add the R7 batch rule and the Islomova citation; (b) then the India ↔ Italy Claim 1 calibration pilot on Eyes-Defy,
-  with the batch sensitivity analysis; (c) keep pursuing SEWA and NiADA; (d) the structural extractor.
-- **Superseded NEXT (2026-12-08):** (a) the author resolves the Girija record (licence page "Access denied") and may write to the depositors
-  about the Hb heap and the duplicates; (b) keep pursuing SEWA and screen NiADA; (c) amendment v2.1: freeze the
-  harmonisation pipeline (plan v2 section 6) and label-blind chromatic + structural feature definitions, then extract
-  features for Eyes-Defy. The interim India ↔ Italy transfer is a Claim 1 pilot; Claim 3 is not testable at current sizes.
-- **Phase 2b (after v2.1):** chromatic feature extraction module and baseline chromatic models.
-- **Structural phase (formerly "Phase 3"; now Phase 11, MOVED UP by decision D1 of 2026-12-09):** structural and morphological feature extraction module. Sites: **conjunctiva, palm,
-  nail bed** (D2). Candidate features include conjunctival and nailfold vessel density and tortuosity, nail curvature as
-  a koilonychia proxy, palmar crease and scleral structure. **Tongue is DROPPED** (no tongue dataset exists on IEEE
-  DataPort or elsewhere). To be specified in that phase, with invariance tiers fixed beforehand.
-- **Phase 4 (DONE 2026-12-05, synthetic; see "Calibration framework" above):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
-  calibration error, and calibration transfer measured as the degradation when a model calibrated on one stratum is
-  applied to another without recalibration.
-- **Phase 5 (DONE 2026-12-05 on synthetic data; see "Shift framework" above; applied to SEWA once access is granted, starting with the R3 day-one check):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
-  skin-tone band, capture context, haemoglobin instrument, age band, sex and pregnancy status.
-- **SEWA label-instrument decomposition (formerly "Phase 6"):** label-instrument decomposition on SEWA, using the three paired haemoglobin measurements to separate
-  measurement error from model error.
-- **Synthesis (formerly "Phase 7"):** synthesis, figures, tables, manuscript.
-- **Screening pipeline (formerly "Phase 8"; explicitly deferred; do not design until the claims are tested):** a recommended screening pipeline
-  derived from whatever the research actually found, framed as a usable protocol for a screening programme.
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Superseded NEXT (after Phase 8.1)]
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Superseded NEXT (Phase 8b pending]
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Superseded NEXT (after Phase 7.1)]
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Superseded NEXT (after Phase 6)]
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Superseded NEXT (after Phase 4 (perturbation))]
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Superseded NEXT (after Phase 3)]
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Superseded NEXT (2026-12-08)]
+- Moved to ARCHIVE (superseded by D-021), 2026-12-09: [Phase 2b (after v2.1)]
+- Moved to ARCHIVE (superseded by D-002), 2026-12-09: [Structural phase (formerly]
+- Moved to ARCHIVE (superseded by D-021), 2026-12-09: [Phase 4 (DONE 2026-12-05, synthetic]
+- Moved to ARCHIVE (superseded by D-021), 2026-12-09: [Phase 5 (DONE 2026-12-05 on synthetic]
+- Moved to ARCHIVE (superseded by D-003), 2026-12-09: [SEWA label-instrument decomposition]
+- Moved to ARCHIVE (superseded by D-021), 2026-12-09: [Synthesis (formerly]
+- Moved to ARCHIVE (superseded by D-021), 2026-12-09: [Screening pipeline (formerly]
 
 ## Decisions recorded 2026-12-09 (Phase 8.2; taken in conversation between phases, written here so they survive)
 
@@ -1131,9 +1880,12 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - CLAUDE.md must be updated at the end of every phase with what was done, what was found, what changed, and anything that
   invalidates an earlier assumption. Phase reports go in `docs/phase_reports/`.
 - Keep a dated changelog section at the bottom of CLAUDE.md.
+- **Decision ledger (A9, from 2026-12-09, Phase 8.3):** at the start of each phase add its decisions to the DECISION
+  LEDGER (top of this file) as ⏳/🔄; at its end update their statuses, tick the PHASE CHECKLIST and update the STATUS
+  BOARD, then commit. Follow the LEDGER PROTOCOL; never delete or silently edit an entry.
 - **Session start (from 2026-12-09, Phase 8.2):** read `docs/PROJECT_STATE.md` after this file. It is the self-contained handoff, and every phase updates it.
 - **Citations:** check the local catalogue of the eleven foundational papers (and the verified lists in the prior-art docs) BEFORE any web search. A citation found in neither is not used.
-- **Standing commitments (from 2026-12-09):** `docs/PROJECT_COMMITMENTS.md` (A1-A8 research conduct, B1-B12 dataset correctness, C1-C3 scope; 23 items since Amendment 1, 2026-12-09). **Every phase report must end with an adherence section** that checks each commitment and declares any breach with its resolution; the phase also appends an entry to the commitments document's adherence log. A phase that breaches a commitment without declaring it is defective.
+- **Standing commitments (from 2026-12-09):** `docs/PROJECT_COMMITMENTS.md` (A1-A9 research conduct, B1-B12 dataset correctness, C1-C3 scope; 24 items since Amendment 2 (A9), 2026-12-09; 23 after Amendment 1). **Every phase report must end with an adherence section** that checks each commitment and declares any breach with its resolution; the phase also appends an entry to the commitments document's adherence log. A phase that breaches a commitment without declaring it is defective.
 - Random seed 42 everywhere. Record library versions for anything that affects numerical results.
 - Git: remote `origin` = `https://github.com/ItsTheDemiGod/PallorShift.git` (added Phase 0.1 at the author's request).
   Everything pushed there is effectively public and permanent: the pre-commit guard must be installed before committing.
@@ -1458,7 +2210,7 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - **Part 2:** C1, C3, C4, C5 and C9 FAIL widely; C2 and C7 hold; C6 fails at the beyond-scale colour levels. The P1
   closed form does not apply to Phase 4 data; the MC fallback is admissible in 5 Eyes-Defy conditions only.
 - **Part 3:** the MC fallback agrees with the Gaussian truth (max 0.0013).
-- Tests: `tests/test_decomposition.py` (12, incl. the acceptance criteria and both negative controls as assertions).
+- Tests: `tests/test_decomposition.py` (11 collected: 10 functions, one parametrised over 2 seeds; "12" corrected in Phase 8.3; incl. the acceptance criteria and both negative controls as assertions).
 - **Invalidated:** "Jung's binormal assumptions are plausible for this model's logits" (C1 and C3 fail);
   "Phase 4's Girija clean baseline is a +0.35, b 1.24" (that is the clipped score's value; one row moves it).
 
@@ -1497,3 +2249,87 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - **Invalidated:** "Garcia-Casal 2023 is unverifiable" (it is one of the eleven); "the project re-examines two
   published claims" (one was Desai); "Locks measured capillary and venous at one timepoint" (venous within 1 week);
   "the CP-AnemiC papers postdate the withdrawal" (not shown); "Girija is fully excluded" (scoped).
+
+### 2026-12-09: Phase 8.3 (decision ledger and record hygiene; documentation and docstrings only)
+
+- No analysis, no data loaded, no computation or result file changed. Record:
+  `docs/phase_reports/phase8_3_decision_ledger.md`.
+- **Commitment A9** (decision ledger) added to `docs/PROJECT_COMMITMENTS.md` (Amendment 2) with an adherence-log row.
+- **New top sections:** STATUS BOARD, LEDGER PROTOCOL, PHASE CHECKLIST, DECISION LEDGER (D-001 to D-061; 21 seeded
+  by the PI and verified, 40 backfilled with evidence) and an "Unsourced — PI to confirm" list.
+- **Archive:** 15 roadmap blocks (7 "Superseded NEXT", the 2026-12-05 reorder paragraph, 7 legacy or out-of-order
+  phase entries) moved verbatim to "ARCHIVE — superseded plans"; a pointer line marks each original location.
+- **Record fixes:** registry "Current reality" line (Girija scoped; old line kept as Earlier); R1 "tier-2 external
+  arm" (Earlier note; B10 conflict flagged); Wemyss 2025 added as competing work and Rahat 2026 as contrary evidence;
+  `test_decomposition.py` count 12 → 11; commitment count 23 → 24; docstrings of `features/structural.py` (tongue
+  and "Phase 3" removed), `models/__init__.py`, `data/__init__.py`; protocol R-ED5 correction line; pointer stubs
+  for Phases 6, 7 and 7.1 in `docs/phase_reports/`.
+- **Verified, nothing to change:** no wrong paper year (Xu 2023, Brehm 2023, Esfahani 2025) anywhere in CLAUDE.md,
+  README.md or docs/; Eyes-Defy loaders already exclude `__MACOSX`, `.DS_Store` and `._*` files (D-018).
+- **Invalidated:** commit `19d7aa9`'s message ("validated and applied, claim 1b verdict"): validation failed, not
+  applied, verdict not evaluated (D-017); "`test_decomposition.py` has 12 tests" (11).
+
+## ARCHIVE — superseded plans (verbatim, do not act on)
+
+Moved here from "Phase roadmap" on 2026-12-09 (Phase 8.3, D-021). Each block is byte-identical to its original text;
+the current plan is the PHASE CHECKLIST and the DECISION LEDGER at the top of this file.
+
+**Reordered 2026-12-05 (Phase 1b).** Phases 4 and 5 (the calibration framework and the shift-evaluation protocols) are
+built and unit-tested against **synthetic data with known ground truth** BEFORE any real dataset arrives. The reason is
+that a calibration metric's correctness cannot be verified on real data, where the true calibration is unknown.
+Phases 2 and 3 (chromatic and structural feature extraction) move to after SEWA access is granted. The order of work is
+now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as labels.
+
+- **Superseded NEXT (after Phase 8.1): PI decision** on a v3 registration (knots / D1 bound / cross-fitted score) or on reshaping Claim 1b.
+  Power (C8): the blind-regime effects (Eyes-Defy gamma -0.027, Girija exposure -0.020, JPEG +0.006) are all below
+  their MDE80 (0.072, 0.040, 0.049) with CIs containing 0, so they are INCONCLUSIVE on AUROC, not null.
+
+- **Superseded NEXT (Phase 8b pending the PI decision above): Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
+  plus Spisak's partial confounder test (idea 5b).** First the PI decides the score (censoring repair; pooled vs
+  single model) in light of the Phase 8 verdicts.
+
+- **Superseded NEXT (after Phase 7.1): Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
+  decomposition). Phase 8 must check Jung conditions C1-C9 (`docs/source_verification_v1.md` S1.5) on the Phase 4
+  derivation data and use γ_eff = γ̂/(1+β)²; the 5b part uses Spisak's test. Keep pursuing SEWA and NiADA. Still unretrieved: v1 U2/U3 (retinal calibration preprint;
+  "Calibration Transfer Gap").
+
+- **Superseded NEXT (after Phase 6):** Phase 7 = Claim 1b registration and test; Phase 8 = structural extractor and
+  Claim 3 (read Wemyss et al. 2025 EMBC "Pitfalls…" and Hong in full first; this reading requirement carries to
+  Phase 11).
+
+- **Superseded NEXT (after Phase 4 (perturbation)):** (a) **author decision on Claim 1 (C1)**: keep it as stated, or adopt the
+  narrower score-monotone form, then pre-specify a test of the dose-dependent account; (b) literature search on
+  corruption-based calibration testing (A4) before any perturbation claim is written; (c) the structural extractor,
+  then Part 2 (chromatic vs structural response to the same perturbations, controls with padded crops); (d) keep
+  pursuing SEWA and NiADA; a credible transfer test needs a larger source or a lower-dimensional pre-specified model.
+
+- **Superseded NEXT (after Phase 3):** (a) amendment v2.1: freeze the harmonisation pipeline and the chromatic definitions above,
+  add the R7 batch rule and the Islomova citation; (b) then the India ↔ Italy Claim 1 calibration pilot on Eyes-Defy,
+  with the batch sensitivity analysis; (c) keep pursuing SEWA and NiADA; (d) the structural extractor.
+
+- **Superseded NEXT (2026-12-08):** (a) the author resolves the Girija record (licence page "Access denied") and may write to the depositors
+  about the Hb heap and the duplicates; (b) keep pursuing SEWA and screen NiADA; (c) amendment v2.1: freeze the
+  harmonisation pipeline (plan v2 section 6) and label-blind chromatic + structural feature definitions, then extract
+  features for Eyes-Defy. The interim India ↔ Italy transfer is a Claim 1 pilot; Claim 3 is not testable at current sizes.
+
+- **Phase 2b (after v2.1):** chromatic feature extraction module and baseline chromatic models.
+
+- **Structural phase (formerly "Phase 3"; now Phase 11, MOVED UP by decision D1 of 2026-12-09):** structural and morphological feature extraction module. Sites: **conjunctiva, palm,
+  nail bed** (D2). Candidate features include conjunctival and nailfold vessel density and tortuosity, nail curvature as
+  a koilonychia proxy, palmar crease and scleral structure. **Tongue is DROPPED** (no tongue dataset exists on IEEE
+  DataPort or elsewhere). To be specified in that phase, with invariance tiers fixed beforehand.
+
+- **Phase 4 (DONE 2026-12-05, synthetic; see "Calibration framework" above):** calibration evaluation framework. Reliability curves, Brier score, scaled Brier score, expected and maximum
+  calibration error, and calibration transfer measured as the degradation when a model calibrated on one stratum is
+  applied to another without recalibration.
+
+- **Phase 5 (DONE 2026-12-05 on synthetic data; see "Shift framework" above; applied to SEWA once access is granted, starting with the R3 day-one check):** shift evaluation framework. Leave-one-out protocols over each available shift axis: device, lighting,
+  skin-tone band, capture context, haemoglobin instrument, age band, sex and pregnancy status.
+
+- **SEWA label-instrument decomposition (formerly "Phase 6"):** label-instrument decomposition on SEWA, using the three paired haemoglobin measurements to separate
+  measurement error from model error.
+
+- **Synthesis (formerly "Phase 7"):** synthesis, figures, tables, manuscript.
+
+- **Screening pipeline (formerly "Phase 8"; explicitly deferred; do not design until the claims are tested):** a recommended screening pipeline
+  derived from whatever the research actually found, framed as a usable protocol for a screening programme.

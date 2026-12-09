@@ -115,6 +115,9 @@ Restrictions:
 - **R-ED5** Masks: 30 of 218 participants have at least one mask that does not align with the photo pixel-for-pixel
   (correlation < 0.9). Masks are a convenience; structural features must not depend on them without re-checking
   alignment.
+  *Correction (2026-12-09, Phase 8.3; CLAUDE.md D-022):* this flag was withdrawn in Phase 3. The 30 "misaligned" masks
+  were an edge-blending artefact of the Italy 1-31 white-background batch in the check itself; eroded r >= 0.985
+  everywhere, 0 masks excluded (`docs/repair_log.md`). The text above is kept as written.
 
 ### B.2 Girija, Kaur and Sekhar (IEEE DataPort, DOI 10.21227/n7km-nr64): EXCLUDED
 
