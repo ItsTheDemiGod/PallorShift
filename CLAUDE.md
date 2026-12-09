@@ -38,13 +38,27 @@ cross-population failure is therefore not more data or a new body site, but chan
   (Davis 2017 JAMIA; Steyerberg & Vergouwe 2014 ABCD; Van Calster 2016/2019) and was restated for medical imaging in
   2026 (arXiv 2609.05140, 2608.22059). Claim 1's remaining novelty is the first measurement of calibration under
   transfer in surface-image anaemia screening (0 of 26 full-text studies screened assess it), not the concept.
-- **Claim 1b: the regime boundary (REGISTERED, UNTESTED; data-derived).** Mild, approximately score-monotone shifts
-  move calibration while ranking holds; strong shifts break both, with a dose-response. **Derived from Phase 4
-  (perturbation) data (post hoc, exploratory), so any confirmatory test must use perturbation types OUTSIDE the frozen
-  Phase 4 battery.** Prior art (Phase 6): both regimes are already published (Ovadia et al. 2019; CRS-Bench 2026), so
-  Claim 1b is only worth registering as a PREDICTIVE boundary: a label-free, pre-specified quantity (candidate:
-  rank preservation of model scores under the shift, Spearman rho clean vs shifted) predicting on which side a shift
-  falls, with per-type dose-response. Registration and test = Phase 7.
+- **Claim 1b: score-displacement decomposition predicts which metric fails (REGISTERED 2026-12-09, Phase 7;
+  UNTESTED; DATA-DERIVED).** Wording of record (`docs/prior_art_v2_decomposition.md` S7):
+  > For a frozen linear model applied to paired clean and perturbed versions of the same images, write the per-image
+  > logit displacement as Δ = α + β·s + ε (least squares on the clean logit s, computed without outcome labels), and let
+  > γ̂ = Var(ε) / σ²_w, where σ²_w is the pooled within-class variance of s on the labelled clean set. Then, for
+  > perturbation types and magnitudes not used to derive this claim: (P1) the change in AUROC is predicted by the
+  > binormal noise relation of Jung et al. (Theorem 4.1) evaluated at the clean AUROC and γ̂; (P2) the post-shift
+  > calibration slope and intercept (joint logistic recalibration) are predicted by b ≈ 1/(1 + β), attenuated by γ̂,
+  > and a ≈ −α/(1 + β); (P3) a perturbation is classified in advance as calibration-only (γ̂ below a pre-registered
+  > threshold, with 1 + β > 0) or ranking-degrading (γ̂ above it), and the classification agrees with the observed
+  > paired-bootstrap ΔAUROC CI (containing 0 vs excluding 0) at a pre-registered rate.
+  **The regime boundary was derived from Phase 4 (perturbation) data, post hoc: Phase 4 results and any retrospective
+  fit to them (Phase 8) are NOT confirmatory evidence.** Confirmatory test = Phase 10, on Eyes-Defy, perturbation types
+  OUTSIDE the frozen Phase 4 battery, with thresholds, tolerances and types fixed in a registration document before any
+  out-of-battery computation (Girija diagnostic replication only, B6). Needs PAIRED images: a stress-test tool, not a
+  deployment monitor; natural-shift data (Phase 9) can test only distribution-level implications.
+  Prior art (Phase 7 verdict ADJACENT, close to TAKEN on its quantitative core): the AUROC mapping is Jung et al. 2017
+  Thm 4.1 (arXiv 1702.04690); case-mix vs coefficients is Vergouwe 2010 / Nieboer 2016; both regimes are Ovadia 2019 /
+  CRS-Bench 2026; label-free calibration-only repair is Roschewitz 2023. What is ours is the paired per-image
+  decomposition used to classify a shift in advance and predict ΔAUROC and (a, b) jointly. (Supersedes the Phase 6
+  placeholder, whose Spearman-rho candidate is dropped.)
 - **Claim 2: the label instrument is part of the domain.** Shift in anaemia screening decomposes into three components that
   the literature treats as one:
   - *covariate shift*: skin tone, device, lighting, operator;
@@ -403,6 +417,7 @@ scripts/phase3_girija_diagnostics.py    Phase 3 Tasks 4-6 (Girija diagnostics; n
 src/pallorshift/features/perturbations.py  Phase 4 (perturbation): controlled image perturbations
 scripts/phase4p_perturbation.py         Phase 4 (perturbation): calibrate | features | experiment | pilot | figures
 docs/prior_art_v1.md                    Phase 6 prior art search (A4): verified / unverified citations, F1-F10 verdicts
+docs/prior_art_v2_decomposition.md      Phase 7 targeted prior art (score decomposition; Claim 1b wording of record)
 docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
 docs/analysis_plan_v2.1_amendment.md    amendment v2.1 (chromatic freeze, Italy rule, pre-specified designs)
 docs/repair_log.md                      every repair decision, its rationale, counts, reversal
@@ -753,10 +768,27 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **Phase 6 (DONE 2026-12-09): prior art search (A4 discharged for the searched areas).** Record:
   `docs/prior_art_v1.md`. C1 decided (Claim 1 unchanged; Claim 1b added). (Phase numbers renumbered by the PI: the
   former "Phase 6/7/8" below are now named by content.)
-- **NEXT: Phase 7 = Claim 1b registration and test** (predictive regime boundary; out-of-battery perturbation types;
-  first retrieve the two unretrieved leads U2, U3 in `docs/prior_art_v1.md`). **Phase 8 = structural extractor and
-  Claim 3 comparison** (read Wemyss et al. 2025 EMBC "Pitfalls…" and Hong in full first; feasible contribution =
-  label-free chromatic-vs-structural feature stability under the same perturbations). Keep pursuing SEWA and NiADA.
+- **Phase 7 (DONE 2026-12-09): targeted prior art on the score decomposition.** Record:
+  `docs/prior_art_v2_decomposition.md`. Verdict ADJACENT (close to TAKEN on the AUROC mapping); Claim 1b registered.
+- **PI decision (2026-12-09): all five lines of enquiry approved, sequenced as Phases 7-13:**
+  - 7 targeted prior art (DONE);
+  - 8 decomposition machinery, retrospective fit to Phase 4, score variance decomposition;
+  - 9 F6 repair: Girija as transfer source, plus reduced-model India → Italy; doubles as real-shift validation of the
+    decomposition (distribution-level only: no paired images);
+  - 10 pre-registered out-of-sample perturbation test (Claim 1b confirmatory);
+  - 11 structural extractor with invariance-class stratification, Claim 3;
+  - 12 reproduction of published pipelines on Eyes-Defy;
+  - 13 ECE evidential bounds, then synthesis.
+  **Claim mapping (A8, on the record):** ideas 1 (decomposition), 4 and 5a (ECE bounds) serve Claim 1 and 1b; idea
+  5b (score variance site vs pathology) serves Claim 2; idea 3 (structural invariance classes) serves Claim 3.
+  Methods of record from Phase 7: 5b uses Spisak's partial confounder test (`mlconfound`, GigaScience 2022) rather
+  than a new statistic; 5c must source or prove the persistence-invariance property (v2 U8) before use.
+- **NEXT: Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
+  decomposition). Keep pursuing SEWA and NiADA. Still unretrieved: v1 U2/U3 (retinal calibration preprint;
+  "Calibration Transfer Gap").
+- **Superseded NEXT (after Phase 6):** Phase 7 = Claim 1b registration and test; Phase 8 = structural extractor and
+  Claim 3 (read Wemyss et al. 2025 EMBC "Pitfalls…" and Hong in full first; this reading requirement carries to
+  Phase 11).
 - **Superseded NEXT (after Phase 4 (perturbation)):** (a) **author decision on Claim 1 (C1)**: keep it as stated, or adopt the
   narrower score-monotone form, then pre-specify a test of the dose-dependent account; (b) literature search on
   corruption-based calibration testing (A4) before any perturbation claim is written; (c) the structural extractor,
@@ -1068,4 +1100,25 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
   18 Nov 2026) exists alongside v2/v3.
 - **A4:** discharged for claim-writing in the searched areas; residuals: U2/U3 unretrieved, V30/V46 not read,
   IEEE/ACM/Scopus/WoS not searched directly; reopened for every new claim.
+
+### 2026-12-09: Phase 7 (targeted prior art on the score-displacement decomposition; Claim 1b registered; Phases 7-13 sequenced)
+
+- Documentation only: no model fitted; `data/` and `results/` untouched. Record: `docs/prior_art_v2_decomposition.md`
+  (8 areas; 43 verified citations; 9 unverified / DO NOT CITE; Desai not re-attempted on PI instruction).
+- **Gate verdict: ADJACENT, close to TAKEN on the quantitative core.** Jung et al. 2017 (Thm 4.1) already gives AUC
+  under added score noise as a function of the noise / within-class variance ratio; Vergouwe 2010 and Nieboer 2016
+  already split linear-predictor validation into case mix vs coefficients; label-free estimators exist for accuracy,
+  confusion counts and calibration error, and label-free calibration repair exists in medical imaging (Roschewitz
+  2023), but no surveyed family distinguishes ranking failure from calibration failure. Ours: the paired per-image
+  decomposition used to classify a shift in advance and to predict ΔAUROC and (a, b) jointly.
+- **Limitation found (A3):** the predictor needs paired clean/perturbed images of the same subject, so it is a
+  pre-deployment stress test, not a deployment monitor; natural-shift validation is distribution-level only.
+- Smaller ideas: 5a ECE identifiability ADJACENT (estimator bias and consistency theory exist; inversion from a reported
+  ECE not found); 5b site-vs-pathology score variance ADJACENT bordering TAKEN (use Spisak's partial confounder test);
+  5c structural invariance classes ADJACENT (colour-invariance theory; topological features less
+  perturbation-sensitive than texture in MRI, Kim 2019).
+- **PI decision recorded:** five lines of enquiry approved as Phases 7-13 (see roadmap) with the claim mapping. Claim
+  1b placeholder replaced by the registered wording (data-derived, untested; confirmatory test Phase 10, out-of-battery
+  perturbations). The Phase 6 Spearman-rho candidate is superseded (A7: replaced, not an error).
+- A4 discharged for Claim 1b; residuals: v1 U2/U3 unretrieved; IEEE/ACM/Scopus/OpenReview not searched directly.
 

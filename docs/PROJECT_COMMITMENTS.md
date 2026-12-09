@@ -182,3 +182,15 @@ resolution.
 - **C1:** PI decision recorded: Claim 1 unchanged and reported as tested; Claim 1b added (data-derived, registered,
   untested; confirmatory test only on perturbation types outside the frozen Phase 4 battery).
 
+### Phase 7 (targeted prior art, score-displacement decomposition), 2026-12-09
+- Verified: A1, A2, A5, A6 (n/a), A7, A8, B1-B12 (no dataset touched), C1-C3.
+- **A4: DISCHARGED for Claim 1b** (8 areas, `docs/prior_art_v2_decomposition.md` S1). Residuals declared: v1 U2/U3
+  still unretrieved; IEEE Xplore, ACM DL, Scopus and OpenReview not searched directly; two colour-invariance papers
+  verified as records only. A4 reopens for ideas 5a-5c if their designs change at the phases that build them.
+- **A3, declared:** the gate verdict is ADJACENT, close to TAKEN (Jung et al. 2017 Thm 4.1 gives the AUROC mapping);
+  the idea is narrowed to a paired-image stress test (not a deployment monitor); the roadmap is resequenced as Phases
+  7-13 by PI decision.
+- **A8:** claim mapping recorded in CLAUDE.md (ideas 1, 4, 5a -> Claims 1/1b; 5b -> Claim 2; 3 -> Claim 3).
+- **C1:** Claim 1 unchanged; Claim 1b wording of record registered (data-derived, untested; Phase 4 data excluded as
+  confirmatory evidence).
+
