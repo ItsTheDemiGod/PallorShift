@@ -38,6 +38,10 @@ cross-population failure is therefore not more data or a new body site, but chan
   (Davis 2017 JAMIA; Steyerberg & Vergouwe 2014 ABCD; Van Calster 2016/2019) and was restated for medical imaging in
   2026 (arXiv 2609.05140, 2608.22059). Claim 1's remaining novelty is the first measurement of calibration under
   transfer in surface-image anaemia screening (0 of 26 full-text studies screened assess it), not the concept.
+  *Idea 5a scope (recorded 2026-12-09, Phase 7.1; correction 5):* the ECE evidential-bounds work (Phase 13) is
+  SCOPED DOWN to an audit tool for published anaemia ECE claims (what true miscalibration a reported ECE, n, binning
+  and prevalence are consistent with). It is not a general contribution to calibration-error theory, whose bias and
+  consistency results are prior art (Kumar 2019, Roelofs 2022, Błasiok 2023, TCE UAI 2023, Berta 2026).
 - **Claim 1b: score-displacement decomposition predicts which metric fails (REGISTERED 2026-12-09, Phase 7;
   UNTESTED; DATA-DERIVED).** Wording of record (`docs/prior_art_v2_decomposition.md` S7):
   > For a frozen linear model applied to paired clean and perturbed versions of the same images, write the per-image
@@ -59,12 +63,30 @@ cross-population failure is therefore not more data or a new body site, but chan
   CRS-Bench 2026; label-free calibration-only repair is Roschewitz 2023. What is ours is the paired per-image
   decomposition used to classify a shift in advance and predict ΔAUROC and (a, b) jointly. (Supersedes the Phase 6
   placeholder, whose Spearman-rho candidate is dropped.)
+  **Attribution (recorded 2026-12-09, Phase 7.1; correction 3):** the mapping from residual-to-signal ratio to AUROC
+  change is Jung et al. 2017, Theorem 4.1 (arXiv 1702.04690): CITED, NOT CLAIMED. The case-mix versus coefficient
+  framing is Vergouwe et al. 2010 and Nieboer et al. 2016: cited, not claimed. AUROC invariance to strictly monotone
+  score maps is textbook: cited, not claimed. Our delta is only the paired per-image decomposition that classifies a
+  shift in advance and predicts ΔAUROC, calibration intercept and calibration slope jointly.
+  **Erratum (Phase 7.1, before any test; A7):** Jung's theorem applies to s' = α + (1+β)s + ε only after rescaling,
+  so P1 must be evaluated at γ_eff = γ̂/(1+β)², not γ̂ (identical only when β = 0). Under the same binormal assumptions
+  P2 becomes b = 1/((1+β)(1+γ_eff)) and a = μ̄·γ_eff/(1+γ_eff) − α·b, with μ̄ the mean of the class-conditional clean
+  logit means. The registered wording above is left as registered; the amended wording goes into the Phase 10
+  registration document for PI approval. Jung verdict: APPLIES WITH CONDITIONS C1-C9
+  (`docs/source_verification_v1.md` S1.5), all checked by Phase 8 on derivation data. Open question for the PI: in a
+  paired stress test the perturbed images carry the clean labels, so "label-free" buys mechanism and variance
+  reduction, not access to an unobservable quantity.
 - **Claim 2: the label instrument is part of the domain.** Shift in anaemia screening decomposes into three components that
   the literature treats as one:
   - *covariate shift*: skin tone, device, lighting, operator;
   - *label shift*: capillary HemoCue vs venous HemoCue vs venous lab analyser;
   - *concept shift*: aetiology mix, altitude, and whether an imported haemoglobin threshold means the same thing in this
     population.
+  *Method of record for idea 5b (recorded 2026-12-09, Phase 7.1; correction 4):* site/batch confounding of the score is
+  tested with Spisak's partial confounder test (GigaScience 2022, doi 10.1093/gigascience/giac082; `mlconfound`):
+  H0 ŷ ⊥ c | y, statistic R² between model output and confounder, conditional permutations from Q(c|y) (mnlogit for a
+  categorical c, saturated for binary y and categorical site). NOT a statistic of our own, and its R² is reported as
+  Spisak's test statistic, never relabelled as a "share of score variance due to site".
 - **Claim 3: chromatic features carry the shift; structural features carry the physiology.** Testable by building matched
   chromatic-only, structural-only and combined models and comparing their degradation across shift axes.
   *Revised framing (Phase 5b):* Hong et al. argued from principle that structural features are more robust than
@@ -82,6 +104,25 @@ cross-population failure is therefore not more data or a new body site, but chan
   evidence. Phase 5b caveat: the within-
   person indoor/outdoor repeats are few (5,869 rows for 5,782 people, i.e. about 87 extra captures), far too few for a
   calibration test; they support a label-free within-person FEATURE-stability analysis instead (analysis plan v1).
+  *Invariance stratification (recorded 2026-12-09, Phase 7.1; THREE tiers; proof in
+  `docs/source_verification_v1.md` S4):*
+  - **Tier 1:** order-based topological features (total pair counts, essential-class counts, rank-indexed Betti
+    curves, pairing/location) on a SINGLE channel, on unsmoothed, unresampled pixels; plus purely geometric mask
+    features. Invariant to strictly increasing per-channel maps (gain, exposure, per-channel gamma), up to
+    quantisation and clipping.
+  - **Tier 2:** persistence-valued features (lifetimes, total persistence, entropy, landscapes) and normalised or ratio
+    representations (normalised lifetimes, chromaticity, neighbour colour ratios). Partially invariant: only to a
+    sub-group (affine maps; common intensity scaling; diagonal gains in linear RGB), otherwise drift bounded by the
+    bottleneck stability theorem.
+  - **Tier 3:** grayscale intensity texture (GLCM etc.) and any feature computed after a colour-weighted channel
+    combination, or after smoothing or resampling of a non-affinely mapped image. Not invariant.
+  - Persistence LIFETIMES are not invariant to monotone maps (a lifetime is a difference of filtration values);
+    counts at a fixed intensity or above a fixed persistence are not invariant either.
+  - **The tier of every structural feature, and the perturbation group it is claimed invariant to, must be
+    pre-specified before Phase 11 computes anything.** Colour-invariance theory (Geusebroek 2001; Gevers & Smeulders
+    1999, read in full) is a prior, not a guarantee: its conditions (opaque material, linear sensor response,
+    narrow-band sensors) are not met by conjunctival phone JPEGs. Kim 2019's TDA robustness concerned geometric and
+    noise perturbations only, not photometric ones.
 
 ## Why this is novel
 
@@ -322,6 +363,10 @@ groups into one split unit.
 5. Tracked outputs (`docs/`, `results/`, `logs/`) are aggregate-only: no participant identifiers, no per-participant
    rows. Statistics for any stratum with fewer than 10 participants are suppressed. Participant-level tables live only in
    `data/` (git-ignored).
+6. **The score-displacement decomposition (Claim 1b) requires PAIRED images:** the same image in clean and perturbed
+   form. It is therefore a PRE-DEPLOYMENT STRESS TEST and NEVER a deployment monitor; on unpaired natural shift it can
+   be tested only at the level of the whole score distribution. Any manuscript text describing it must say so
+   explicitly. (Added 2026-12-09, Phase 7.1; correction 2.)
 
 ### Code conventions that enforce the constraints
 
@@ -396,7 +441,7 @@ dated entry for it when work moves there.
 Key library versions (full pins in `requirements.txt`): numpy 2.5.4, pandas 3.1.2, pyarrow 26.0.1, scipy 1.18.1,
 scikit-learn 1.9.1, scikit-image 0.26.0, opencv-python 5.1.0.95, pillow 13.0.0, matplotlib 3.11.2, seaborn 0.13.2,
 statsmodels 0.15.0, timm 1.0.31, tqdm 4.70.1, pyyaml 6.0.4, huggingface_hub 2.6.0, datasets 5.2.0, psutil 7.2.2,
-pytest 9.2.0.
+pytest 9.2.0, pypdf 7.3.1 (added 2026-12-09, Phase 7.1, for PDF text extraction in source verification).
 
 ## Repository layout
 
@@ -418,6 +463,7 @@ src/pallorshift/features/perturbations.py  Phase 4 (perturbation): controlled im
 scripts/phase4p_perturbation.py         Phase 4 (perturbation): calibrate | features | experiment | pilot | figures
 docs/prior_art_v1.md                    Phase 6 prior art search (A4): verified / unverified citations, F1-F10 verdicts
 docs/prior_art_v2_decomposition.md      Phase 7 targeted prior art (score decomposition; Claim 1b wording of record)
+docs/source_verification_v1.md          Phase 7.1 full-text source verification (Jung Thm 4.1 verdict, PH proof, three tiers)
 docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
 docs/analysis_plan_v2.1_amendment.md    amendment v2.1 (chromatic freeze, Italy rule, pre-specified designs)
 docs/repair_log.md                      every repair decision, its rationale, counts, reversal
@@ -773,8 +819,12 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
 - **PI decision (2026-12-09): all five lines of enquiry approved, sequenced as Phases 7-13:**
   - 7 targeted prior art (DONE);
   - 8 decomposition machinery, retrospective fit to Phase 4, score variance decomposition;
-  - 9 F6 repair: Girija as transfer source, plus reduced-model India → Italy; doubles as real-shift validation of the
-    decomposition (distribution-level only: no paired images);
+  - 9 F6 repair: Girija as transfer source, plus reduced-model India → Italy. **Correction (2026-12-09, Phase 7.1;
+    PI retraction; correction 1):** this line previously said Phase 9 "doubles as real-shift validation of the
+    decomposition". That was too strong and is RETRACTED. Girija → Eyes-Defy provides no paired clean and perturbed
+    images, so Phase 9 can test the decomposition only at the level of the whole score distribution, which is not
+    validation of Claim 1b. Phase 9's purpose is the F6 repair; **Phase 10 alone carries the confirmatory load for
+    Claim 1b**;
   - 10 pre-registered out-of-sample perturbation test (Claim 1b confirmatory);
   - 11 structural extractor with invariance-class stratification, Claim 3;
   - 12 reproduction of published pipelines on Eyes-Defy;
@@ -783,8 +833,11 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   5b (score variance site vs pathology) serves Claim 2; idea 3 (structural invariance classes) serves Claim 3.
   Methods of record from Phase 7: 5b uses Spisak's partial confounder test (`mlconfound`, GigaScience 2022) rather
   than a new statistic; 5c must source or prove the persistence-invariance property (v2 U8) before use.
+- **Phase 7.1 (DONE 2026-12-09): source verification.** Record: `docs/source_verification_v1.md`. Jung Thm 4.1
+  APPLIES WITH CONDITIONS; P1 mapping erratum; persistent-homology three-tier correction; five record corrections.
 - **NEXT: Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
-  decomposition). Keep pursuing SEWA and NiADA. Still unretrieved: v1 U2/U3 (retinal calibration preprint;
+  decomposition). Phase 8 must check Jung conditions C1-C9 (`docs/source_verification_v1.md` S1.5) on the Phase 4
+  derivation data and use γ_eff = γ̂/(1+β)²; the 5b part uses Spisak's test. Keep pursuing SEWA and NiADA. Still unretrieved: v1 U2/U3 (retinal calibration preprint;
   "Calibration Transfer Gap").
 - **Superseded NEXT (after Phase 6):** Phase 7 = Claim 1b registration and test; Phase 8 = structural extractor and
   Claim 3 (read Wemyss et al. 2025 EMBC "Pitfalls…" and Hong in full first; this reading requirement carries to
@@ -1121,4 +1174,30 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
   1b placeholder replaced by the registered wording (data-derived, untested; confirmatory test Phase 10, out-of-battery
   perturbations). The Phase 6 Spearman-rho candidate is superseded (A7: replaced, not an error).
 - A4 discharged for Claim 1b; residuals: v1 U2/U3 unretrieved; IEEE/ACM/Scopus/OpenReview not searched directly.
+
+### 2026-12-09: Phase 7.1 (source verification; Jung theorem; persistent homology correction; record corrections)
+
+- Documentation only: no model fitted, no statistic computed on project data; `data/` and `results/` untouched.
+  Record: `docs/source_verification_v1.md`. pypdf 7.3.1 installed and pinned (PDF extraction now works).
+- **Jung et al. 2017 Thm 4.1 read in full: APPLIES WITH CONDITIONS.** Exact population result under binormal,
+  equal-variance clean scores and Gaussian, zero-mean, additive noise independent of score, class and instance (the
+  three independences are implicit in the proof). Phase 8 checks C1-C9. **Erratum:** the registered P1 must use
+  γ_eff = γ̂/(1+β)²; P2 made precise (b = 1/((1+β)(1+γ_eff)), a = μ̄·γ_eff/(1+γ_eff) − α·b).
+- Full text read: Vergouwe 2010 (its case-mix-corrected c is a label-free predicted c under "model still correct":
+  the closest precedent to P1), Nieboer 2016, Spisak 2022 (exact procedure recorded), Roschewitz 2023 (UPA assumes
+  AUROC is preserved and tests nothing about it), ATC/DoC/AoL/AutoEval (accuracy only), Popordanoska/Park
+  (calibration only), Kim 2019 (perturbations geometric/noise, NOT photometric), Geusebroek 2001 and Gevers 1999
+  (H/C/W/N/E and rgb/c/l/m classes, each conditional on opaque dichromatic materials and linear sensors), Ovadia 2019
+  (Phase 6 record confirmed), Hendrycks & Dietterich 2019 (no calibration metric; probabilities avoided explicitly).
+- **Moved to verified (5):** Calibration Transfer Gap (Research Square preprint, 10.21203/rs.3.rs-11014477/v1);
+  Rahat et al. 2026 retinal calibration (Discover AI 6:1549, 10.1007/s44163-026-02520-5: external AUC fell 0.997 ->
+  0.665, so BOTH ranking and calibration failed; the earlier snippet claiming AUROC held was false and was never
+  cited); TCE (PMLR v216); Hendrycks body; LaSCal (NeurIPS 37). Garcia-Casal still unverified. Desai not attempted.
+- **Persistent homology:** proved that a strictly increasing map of the filtration function preserves pairing and
+  threshold-free counts but not lifetimes, fixed-threshold counts, or anything after resampling, smoothing,
+  quantisation or channel combination. Claim 3 stratification now three tiers (Claim 3 section).
+- **Record corrections (Part 5):** (1) Phase 9 no longer "doubles as validation" of the decomposition (PI
+  retraction; Phase 10 alone confirmatory); (2) hard constraint 6, paired images / stress test, never a monitor;
+  (3) attribution of Jung, Vergouwe/Nieboer, textbook AUROC invariance; (4) 5b method of record = Spisak; (5) 5a
+  scoped to an audit tool.
 

@@ -194,3 +194,16 @@ resolution.
 - **C1:** Claim 1 unchanged; Claim 1b wording of record registered (data-derived, untested; Phase 4 data excluded as
   confirmatory evidence).
 
+### Phase 7.1 (source verification), 2026-12-09
+- Verified: A1 (n/a), A2, A5, A6 (n/a), A8, B1-B12 (no dataset touched; validity conditions of colour-invariance
+  theory stated beside the invariance table, B11/B12), C1-C3.
+- **A3, declared:** registered Claim 1b P1 mapping error (γ̂ must be γ̂/(1+β)²) recorded as an erratum beside the
+  wording, amendment deferred to the Phase 10 registration document; Phase 9 role narrowed by PI retraction; Claim 3
+  stratification moved to three tiers; `requirements.txt` committed with the pypdf pin although outside the phase's
+  listed `git add` set.
+- **A4:** full-text verification of the load-bearing sources done (`docs/source_verification_v1.md` S2). Residuals:
+  Geusebroek Table 1 and section 3.5 not extractable; six minor label-free methods remain abstract-level; v1-U4
+  (Garcia-Casal) still unverified.
+- **A7, declared (three corrections):** the P1 mapping; the v2-U2 search snippet about the retinal paper was false
+  (never cited); the Kim 2019 robustness statement narrowed to non-photometric perturbations.
+
