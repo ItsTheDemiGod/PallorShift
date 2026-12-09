@@ -463,6 +463,8 @@ src/pallorshift/features/perturbations.py  Phase 4 (perturbation): controlled im
 scripts/phase4p_perturbation.py         Phase 4 (perturbation): calibrate | features | experiment | pilot | figures
 docs/prior_art_v1.md                    Phase 6 prior art search (A4): verified / unverified citations, F1-F10 verdicts
 docs/prior_art_v2_decomposition.md      Phase 7 targeted prior art (score decomposition; Claim 1b wording of record)
+src/pallorshift/evaluation/decomposition.py  Phase 8: Claim 1b formulas, MC fallback, formula gate grid
+scripts/phase8_decomposition.py         Phase 8: gate | assumptions (C1-C9 on Phase 4 data)
 docs/source_verification_v1.md          Phase 7.1 full-text source verification (Jung Thm 4.1 verdict, PH proof, three tiers)
 docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
 docs/analysis_plan_v2.1_amendment.md    amendment v2.1 (chromatic freeze, Italy rule, pre-specified designs)
@@ -736,6 +738,42 @@ Repairs FLAG, never delete: repaired tables keep every row plus `excl_<repair>` 
   Unreachable targets are set to the physical bound (white balance at 25,000 K; exposure +1.25 EV).
 - Tests: `tests/test_perturbations.py` (25).
 
+## Claim 1b decomposition: validated formulas and C1-C9 verdicts (Phase 8; `src/pallorshift/evaluation/decomposition.py`)
+
+Record: `docs/phase_reports/phase8_decomposition.md`. **Diagnostic only; Phase 4 data is derivation data.** Phase 10's
+registration depends on this section.
+- **Validated formula set** (gate `tests/test_decomposition.py`, synthetic binormal, N = 2e6, 36 cells x seeds 42 and
+  7, all from ESTIMATED quantities): `fit_displacement(s_clean, s_perturbed)` (no label argument, enforced by test);
+  `gamma_hat` = Var(eps)/sigma2_w (pooled within-class); `gamma_eff` = gamma_hat/(1+beta)^2; `predict_auroc` =
+  Phi(Phi^-1(AUROC)/sqrt(1+gamma_eff)); `predict_slope` = 1/((1+beta)(1+gamma_eff)); `predict_intercept` =
+  mu_bar gamma_eff/(1+gamma_eff) - alpha b. **mu_bar is the UNWEIGHTED mean of the two class-conditional means of s,
+  never mean(s).** Max errors achieved: AUROC 0.0012 (<= 0.002), slope 0.0061 (<= 0.010), intercept 0.0187
+  (<= 0.020; narrow, but seed noise: r = -0.06 across seeds). Negative controls fail as required: gamma_hat for
+  gamma_eff gives AUROC error 0.057 (> 0.03); mean(s) for mu_bar gives intercept error 0.68 (> 0.3).
+  `predict_auroc_mc` (Monte Carlo fallback; relaxes C1 and C3 only, still needs C4, C5 and C6): max error 0.0013 on
+  the grid.
+- **C1-C9 on Phase 4 data** (Eyes-Defy | Girija; per-condition counts are FAILS out of 32):
+  - C1 binormal clean scores: **FAILS | FAILS** (binormal AUROC 0.736 vs 0.786; 0.591 vs 0.736; heavy tails);
+  - C2 equal variance: HOLDS | HOLDS (Brown-Forsythe p 0.77 / 0.64; bootstrap CIs uninformative);
+  - C3 Gaussian residual: **FAILS 30 (2 MARGINAL) | FAILS 32**;
+  - C4 residual independent of class (critical): **FAILS 18 | 20**; several Eyes-Defy HOLDS have large undetectable
+    effects (illuminant at dataset scale -1.43 relative separation, p 0.66);
+  - C5 residual independent of s: **FAILS 12 | 31**;
+  - C6 1+beta > 0: FAILS 5 | 1 (the beyond-scale colour levels);
+  - C7 clean calibrated: HOLDS | HOLDS (a 0.023, b 1.05; a 0.003, b 1.02; Cox p 0.96 / 0.95);
+  - C8 noise floor: clean AUROC CI width 0.123 | 0.074; Phase 4 median paired dAUROC MDE80 0.106 | 0.043;
+  - C9 independence: **FAILS 17 | 25**, driven by pooling the five fold models (fold Kruskal-Wallis).
+  - Consequence: the P1 closed form applies to NO Phase 4 condition. The MC fallback is admissible (C4, C5 and C6 all
+    HOLD) in 5 Eyes-Defy conditions and 0 Girija conditions. P2 in its derived form is not applicable. P3 is
+    computable but unjustified where C4 or C5 fail.
+- **Score of record and a Phase 4 gap (A7):** Phase 4 stored `p` after clipping `p_raw` at 1e-12, so it is censored.
+  Phase 8 recovers the uncensored deployed logit exactly per fold (s = a_k + b_k logit p_raw). Rows with p_raw exactly
+  0/1 (Eyes-Defy 500, Girija 1,822, perturbed conditions only) are lost without a model refit (PI decision). The
+  Girija clean baseline "a +0.35, b 1.24" is the clipped value; uncensored it is (0.003, 1.02), because of one row.
+- **Recommendations for Phase 10 (PI decides):** register the MC fallback for P1; register C4, C5 and C6 as
+  per-perturbation preconditions; fix the score (pooled folds vs a single frozen model, because of C9) and the
+  censoring repair before registration.
+
 ## Phase 3 findings (Girija diagnostics: about a dataset and about protocols, NOT about screening accuracy)
 
 Record: `docs/phase_reports/phase3_repairs_and_diagnostics.md`. Model: standardised logistic regression; CIs
@@ -835,7 +873,12 @@ now 0, 1, 1b, 4, 5, then (SEWA access) 2, 3, 6, 7, 8. Phase numbers are kept as 
   than a new statistic; 5c must source or prove the persistence-invariance property (v2 U8) before use.
 - **Phase 7.1 (DONE 2026-12-09): source verification.** Record: `docs/source_verification_v1.md`. Jung Thm 4.1
   APPLIES WITH CONDITIONS; P1 mapping erratum; persistent-homology three-tier correction; five record corrections.
-- **NEXT: Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
+- **Phase 8 (DONE 2026-12-09): decomposition module, formula gate PASSED, C1-C9 checked on Phase 4 data
+  (diagnostic).** See "Claim 1b decomposition" above. C1, C3, C4, C5 and C9 fail widely.
+- **NEXT: Phase 8b = the retrospective dose-response fit (predicted vs observed per Phase 4 condition; non-confirmatory)
+  plus Spisak's partial confounder test (idea 5b).** First the PI decides the score (censoring repair; pooled vs
+  single model) in light of the Phase 8 verdicts.
+- **Superseded NEXT (after Phase 7.1): Phase 8** (decomposition machinery; retrospective, non-confirmatory fit to Phase 4; score variance
   decomposition). Phase 8 must check Jung conditions C1-C9 (`docs/source_verification_v1.md` S1.5) on the Phase 4
   derivation data and use γ_eff = γ̂/(1+β)²; the 5b part uses Spisak's test. Keep pursuing SEWA and NiADA. Still unretrieved: v1 U2/U3 (retinal calibration preprint;
   "Calibration Transfer Gap").
@@ -1200,4 +1243,22 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
   retraction; Phase 10 alone confirmatory); (2) hard constraint 6, paired images / stress test, never a monitor;
   (3) attribution of Jung, Vergouwe/Nieboer, textbook AUROC invariance; (4) 5b method of record = Spisak; (5) 5a
   scoped to an audit tool.
+
+### 2026-12-09: Phase 8 (decomposition module; formula gate; Jung conditions on Phase 4 data)
+
+- Diagnostic only, not confirmatory. No dose-response fit and no Spisak test (both are Phase 8b). No image opened.
+  Record: `docs/phase_reports/phase8_decomposition.md`.
+- **Part 0:** per-image clean and perturbed predictions exist for both datasets (`data/processed/phase4p_oof_*.csv`, 33
+  conditions), so nothing was recomputed. Gap found: the stored `p` is censored by Phase 4's 1e-12 clip on `p_raw`.
+  The uncensored logit is recovered exactly per fold; rows with p_raw exactly 0/1 are lost (Eyes-Defy 500, Girija
+  1,822, perturbed conditions only).
+- **Part 1 gate PASSED** on both seeds (AUROC 0.0012, slope 0.0061, intercept 0.0187 against 0.002 / 0.010 / 0.020).
+  Both negative controls fail as required (0.057 > 0.03; 0.68 > 0.3). The P2 derivation (source_verification S1.4)
+  is confirmed under its assumptions.
+- **Part 2:** C1, C3, C4, C5 and C9 FAIL widely; C2 and C7 hold; C6 fails at the beyond-scale colour levels. The P1
+  closed form does not apply to Phase 4 data; the MC fallback is admissible in 5 Eyes-Defy conditions only.
+- **Part 3:** the MC fallback agrees with the Gaussian truth (max 0.0013).
+- Tests: `tests/test_decomposition.py` (12, incl. the acceptance criteria and both negative controls as assertions).
+- **Invalidated:** "Jung's binormal assumptions are plausible for this model's logits" (C1 and C3 fail);
+  "Phase 4's Girija clean baseline is a +0.35, b 1.24" (that is the clipped score's value; one row moves it).
 

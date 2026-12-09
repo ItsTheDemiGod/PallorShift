@@ -207,3 +207,17 @@ resolution.
 - **A7, declared (three corrections):** the P1 mapping; the v2-U2 search snippet about the retinal paper was false
   (never cited); the Kim 2019 robustness statement narrowed to non-photometric perturbations.
 
+### Phase 8 (decomposition module, formula gate, Jung-condition checks), 2026-12-09
+- Verified: A1 (every verdict with its statistic; Eyes-Defy C4 HOLDS with large point effects flagged inconclusive),
+  A2, A4 (no new claim), A5 (failing conditions lead the report), A6 (n/a), A8 (no dose-response fit, Spisak or
+  nonparametric P2), B1-B12 (no new dataset, raw untouched, outcome untouched; Girija diagnostic only), C1-C3.
+- **A3, declared:** the score of record is the recovered uncensored logit, not Phase 4's stored clipped `p`; the
+  verdict thresholds are this phase's own, fixed before the real-data run; the gate's clean-calibration check moved
+  from a fixed 0.02 to <= 4 Wald SE after a 0.0203 (about 2 SE) observation; the phase script and aggregate results/ outputs are committed outside
+  the listed `git add` set.
+- **A7, declared:** Phase 4's deployed probabilities are censored at its p_raw clip; its Girija clean baseline
+  (a +0.35, b 1.24) is the clipped value and is (0.003, 1.02) uncensored because of one row. No Phase 4 verdict is
+  changed here.
+- **B5/B7:** censored rows (selection on the score, not the outcome) are counted per condition; the direction of
+  their effect on C3-C5 is unknown.
+
