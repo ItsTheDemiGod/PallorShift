@@ -1,0 +1,2 @@
+rows,unique_ids,paired_complete,excluded_listed,hb_lt_110_gl,hb_lt_120_gl,ei_lx5_mean,ei_lx5_sd,ei_iphone_mean,ei_iphone_sd,spearman_lx5_iphone,wilcoxon_p_lx5_vs_iphone,spearman_hb_lx5,spearman_hb_iphone,hours_photo_to_blood_median,lighting_sheet_volunteers,lighting_sheet_conditions
+94,94,94,13,38,58,18.79278723404255,3.689626990711658,30.737287234042558,8.821443928355812,0.7490472457775483,3.809731963383853e-17,0.5515631779729255,0.6032831452006635,6.0,3,"fluorescent, daylight, incandescent; 5 repeats; pre/post standardisation (LX5)"

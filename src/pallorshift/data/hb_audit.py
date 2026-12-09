@@ -33,3 +33,15 @@ def granularity(hb: pd.Series) -> dict:
             "frac_on_whole": float(counts[0] / counts.sum()), "frac_on_half": float(counts[5] / counts.sum()),
             "chi2_uniform_tenths": float(chi2), "p_uniform_tenths": float(p),
             "n_distinct_values": int(hb.nunique())}
+
+
+def whole_number_share(hb) -> tuple[int, int]:
+    """(count, n) of values that are whole g/dL at 0.1 resolution (round(10*Hb) divisible by 10). Phase 8.6 H-DEF P1."""
+    tenths = np.round(np.asarray(hb, float) * 10).astype(int)
+    return int((tenths % 10 == 0).sum()), int(len(tenths))
+
+
+def distinct_per_gdl(hb) -> float:
+    """Distinct values per g/dL over the observed span: n_distinct / (max - min + 0.1). Phase 8.6 H-DEF P3."""
+    tenths = np.unique(np.round(np.asarray(hb, float) * 10).astype(int))
+    return float("nan") if not len(tenths) else len(tenths) / ((tenths[-1] - tenths[0] + 1) / 10)

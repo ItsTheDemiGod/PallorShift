@@ -415,3 +415,30 @@ that failed. No paper is named outside S2 and S3. No analysis was run; `data/` a
 - **v1-U1 Desai et al. 2026:** verified ABSENT from the eleven foundational PDFs. DO NOT CITE. The figures trace to a
   secondary local "literature analysis" document (8 Dec 2026). The only real Desai item is the SEWA protocol, medRxiv
   doi:10.1101/2025.04.10.25325591 (2025, no results). See CLAUDE.md.
+
+## Phase 8.6 addition (2026-12-10): radiomics-robustness check for Claim 3 (appended; earlier text unchanged)
+
+Question: has any published work compared the stability of CHROMATIC features against STRUCTURAL (shape, texture,
+topology) features on clinical photographs under photometric versus resolution/compression shifts? 12 searches (the
+cap; 10 web, 2 PubMed), listed in `docs/phase_reports/phase8_6_inputs_for_claim3.md` section 7. Verification levels
+use the S2 legend (abs = abstract or abstract-level summary only; meta = metadata).
+
+| # | Authors | Year | Title | Venue | DOI | Verified via | Level | What it compares; verdict |
+|---|---|---|---|---|---|---|---|---|
+| (v2-V40) | Zwanenburg A, Leger S, Agolli L, Pilz K, Troost EGC, Richter C, Löck S | 2019 | Assessing robustness of radiomic features by image perturbation | Sci Rep 9:614 | 10.1038/s41598-018-36938-4 | PubMed PMID 30679599 (PMC6345842) | abs | Already v2-V40. CT, 4,032 morphological/statistical/texture features; perturbations = noise, translation, rotation, volume, contour (NO photometric, NO resolution/compression arm); ICC(1,1), robust if the 95% CI lower bound ≥ 0.90; NTCV/TCV/RNCV/RCV chains approximate test-retest. **ADJACENT (method of record for D-081).** |
+| V47 | (PLOS ONE authors, not read) | 2025 | On the robustness of [18F]-FDG-PET radiomic features to variations in image acquisition and reconstruction settings: A phantom study | PLoS One (22 Oct 2025) | 10.1371/journal.pone.0335219 | web search result pages (PMC12543125, RePEc) | abs | PET phantom; shape and entropy features most robust; matrix size the most damaging parameter. Greyscale PET, no colour. **ADJACENT.** Author list not verified. |
+| V48 | Mäenpää T, Pietikäinen M | 2004 | Classification with color and texture: jointly or separately? | Pattern Recognit 37(8):1629-1640 | 10.1016/j.patcog.2003.11.011 | dblp record; abstract-level summaries | abs | Natural colour textures (not clinical): adding colour to texture raises accuracy under static illumination but NOT under varying illumination. Classification accuracy, not feature stability; no resolution/compression arm. **ADJACENT (closest found):** the photometric half of the crossover is anticipated qualitatively outside medicine. |
+| V49 | Andrade D, Gifford HC, Das M | 2025 | Assessment of Influencing Factors and Robustness of Computable Image Texture Features in Digital Images | Tomography 11(8):87 | 10.3390/tomography11080087 | MDPI / PMC12390353 result pages | abs | GLCM features vs quantisation, offset, ROI size in DBT; vendor post-processing shifts texture. No colour. **NOT RELEVANT** to the colour-vs-structure question (supports texture = Tier 3, not invariant). |
+
+Seen but not added (title or snippet only, not verified, NOT to be cited): a 2015 arXiv study of colour texture
+descriptors under controlled lighting variation (arXiv 1508.01108); a JPEG2000 pathology texture study (Diagn Pathol
+2010, 5(Suppl 1):S15) reporting that texture descriptors are compression-sensitive; smartphone melanoma and wound
+feature papers that use colour and texture features but do not measure their stability.
+
+**Verdict: no SAME QUESTION hit.** Closest: V48 (colour vs texture under illumination, non-clinical, accuracy not
+stability) and v2-V40 (perturbation-chain ICC, CT, no photometric or resolution arm).
+**Narrowest accurate novelty statement for Claim 3 (as far as searched):** no published work found measures, on
+clinical photographs of a pallor site, the stability of chromatic against structural features under BOTH photometric
+and resolution/compression perturbations in a crossed design, or reports that stability beside each family's
+discriminative signal. Feature-robustness testing by perturbation (Zwanenburg 2019) and the instability of colour
+under illumination change in natural textures (Mäenpää 2004) are prior art and are cited, not claimed.

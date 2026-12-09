@@ -1,0 +1,290 @@
+{
+ "yakimov": {
+  "inventory": {
+   ".csv": 1,
+   ".jpg": 251
+  },
+  "recon": {
+   "metadata_rows": 250,
+   "unique_patient_ids": 250,
+   "images": 251,
+   "image_ids": 251,
+   "images_without_metadata": 1,
+   "metadata_without_image": 0,
+   "names_off_rule": 0
+  },
+  "malformed": {},
+  "repeats": {
+   "patient_ids_on_more_than_one_row": 0,
+   "images_per_patient_max": 1,
+   "measurement_date_hashes": 20,
+   "patients_per_hash_median": 12.5,
+   "patients_per_hash_max": 26,
+   "hashes_with_lt_10_patients": 8
+  },
+  "dup": {
+   "exact_groups_size_gt1": 0,
+   "exact_groups_cross_patient": 0,
+   "dhash_pairs_le5_incl_mirror": 2795,
+   "dhash_pairs_cross_patient": 2795
+  },
+  "hb": {
+   "n": 250,
+   "mean": 12.7592,
+   "sd": 2.670953261534392,
+   "median": 13.149999999999999,
+   "q1": 11.825000000000001,
+   "q3": 14.6,
+   "iqr": 2.7749999999999986,
+   "min": 4.4,
+   "max": 16.9,
+   "missing_or_malformed": 0,
+   "gl_values_integer": true,
+   "distinct_gl_values": 87
+  },
+  "prevalence": [
+   {
+    "threshold_gdl": 12.0,
+    "n": 250,
+    "below": 69,
+    "prevalence": 0.276,
+    "wilson_lo": 0.2242945999169993,
+    "wilson_hi": 0.3344851182569598
+   },
+   {
+    "threshold_gdl": 12.5,
+    "n": 250,
+    "below": 92,
+    "prevalence": 0.368,
+    "wilson_lo": 0.3106374013678842,
+    "wilson_hi": 0.42935778969891303
+   },
+   {
+    "threshold_gdl": 13.0,
+    "n": 250,
+    "below": 118,
+    "prevalence": 0.472,
+    "wilson_lo": 0.4110100538102362,
+    "wilson_hi": 0.5338374109615085
+   }
+  ],
+  "gate": [
+   {
+    "kind": "nail",
+    "boxes": 750,
+    "invalid": 0,
+    "in_bounds_alt_reading": 506,
+    "median": 48.0,
+    "p10": 39.0,
+    "p90": 58.0,
+    "min": 25,
+    "max": 75,
+    "share_lt_128": 1.0,
+    "class": "INFEASIBLE",
+    "median_index": 46.0,
+    "median_middle": 50.0,
+    "median_ring": 47.0
+   },
+   {
+    "kind": "skin",
+    "boxes": 750,
+    "invalid": 0,
+    "in_bounds_alt_reading": 17,
+    "median": 47.0,
+    "p10": 35.900000000000006,
+    "p90": 61.0,
+    "min": 20,
+    "max": 76,
+    "share_lt_128": 1.0,
+    "class": "INFEASIBLE",
+    "median_index": 45.0,
+    "median_middle": 51.0,
+    "median_ring": 45.5
+   }
+  ]
+ },
+ "hdef": {
+  "groups": [
+   {
+    "group": "LOW_lt_12.5",
+    "n": 219,
+    "whole_number": 83,
+    "share": 0.3789954337899543,
+    "wilson_lo": 0.3173508879464786,
+    "wilson_hi": 0.4448118609401833,
+    "n_at_13.0": 0,
+    "n_distinct": 36,
+    "min": 6.0,
+    "max": 12.4,
+    "distinct_per_gdl": 5.538461538461538
+   },
+   {
+    "group": "HIGH_ge_12.5",
+    "n": 1260,
+    "whole_number": 1141,
+    "share": 0.9055555555555556,
+    "wilson_lo": 0.8881527483499496,
+    "wilson_hi": 0.9204929823840624,
+    "n_at_13.0": 1050,
+    "n_distinct": 32,
+    "min": 12.5,
+    "max": 18.7,
+    "distinct_per_gdl": 5.079365079365079
+   }
+  ],
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": {
+   "below_12.0_12.4": 53,
+   "above_12.5_12.9": 66
+  },
+  "windows": {
+   "window_10.5_12.5": 10.0,
+   "window_12.5_14.5": 10.0
+  },
+  "verdict": "SUPPORTED"
+ },
+ "manifests": {
+  "palm": {
+   "cross_groups": 53
+  },
+  "eye": {
+   "cross_groups": 50
+  },
+  "palm_and_eye_after": {
+   "Anemia": 195,
+   "Non-Anemia": 1131
+  },
+  "summary": [
+   {
+    "site": "palm",
+    "class": "Anemia",
+    "images_before": 380,
+    "participants_before": 200,
+    "excluded_unreadable": 0,
+    "excluded_cross_participant_duplicate": 6,
+    "excluded_within_participant_copy": 3,
+    "participants_losing_all_images": 3,
+    "images_after": 371,
+    "participants_after": 197,
+    "participants_both_sides_after": 174,
+    "near_dup_pairs_for_review": NaN,
+    "near_dup_participants_for_review": NaN
+   },
+   {
+    "site": "palm",
+    "class": "Non-Anemia",
+    "images_before": 2438,
+    "participants_before": 1234,
+    "excluded_unreadable": 0,
+    "excluded_cross_participant_duplicate": 126,
+    "excluded_within_participant_copy": 3,
+    "participants_losing_all_images": 63,
+    "images_after": 2309,
+    "participants_after": 1171,
+    "participants_both_sides_after": 1138,
+    "near_dup_pairs_for_review": NaN,
+    "near_dup_participants_for_review": NaN
+   },
+   {
+    "site": "palm",
+    "class": "ALL",
+    "images_before": 2818,
+    "participants_before": 1434,
+    "excluded_unreadable": 0,
+    "excluded_cross_participant_duplicate": 132,
+    "excluded_within_participant_copy": 6,
+    "participants_losing_all_images": 66,
+    "images_after": 2680,
+    "participants_after": 1368,
+    "participants_both_sides_after": 1312,
+    "near_dup_pairs_for_review": 14.0,
+    "near_dup_participants_for_review": 20.0
+   },
+   {
+    "site": "eye",
+    "class": "Anemia",
+    "images_before": 434,
+    "participants_before": 217,
+    "excluded_unreadable": 0,
+    "excluded_cross_participant_duplicate": 6,
+    "excluded_within_participant_copy": 0,
+    "participants_losing_all_images": 3,
+    "images_after": 428,
+    "participants_after": 214,
+    "participants_both_sides_after": 214,
+    "near_dup_pairs_for_review": NaN,
+    "near_dup_participants_for_review": NaN
+   },
+   {
+    "site": "eye",
+    "class": "Non-Anemia",
+    "images_before": 2430,
+    "participants_before": 1215,
+    "excluded_unreadable": 19,
+    "excluded_cross_participant_duplicate": 110,
+    "excluded_within_participant_copy": 1,
+    "participants_losing_all_images": 59,
+    "images_after": 2300,
+    "participants_after": 1156,
+    "participants_both_sides_after": 1144,
+    "near_dup_pairs_for_review": NaN,
+    "near_dup_participants_for_review": NaN
+   },
+   {
+    "site": "eye",
+    "class": "ALL",
+    "images_before": 2864,
+    "participants_before": 1432,
+    "excluded_unreadable": 19,
+    "excluded_cross_participant_duplicate": 116,
+    "excluded_within_participant_copy": 1,
+    "participants_losing_all_images": 62,
+    "images_after": 2728,
+    "participants_after": 1370,
+    "participants_both_sides_after": 1358,
+    "near_dup_pairs_for_review": 9770.0,
+    "near_dup_participants_for_review": 1015.0
+   }
+  ]
+ },
+ "collings": {
+  "rows": 94,
+  "unique_ids": 94,
+  "paired_complete": 94,
+  "excluded_listed": 13,
+  "hb_lt_110_gl": 38,
+  "hb_lt_120_gl": 58,
+  "ei_lx5_mean": 18.79278723404255,
+  "ei_lx5_sd": 3.689626990711658,
+  "ei_iphone_mean": 30.737287234042558,
+  "ei_iphone_sd": 8.821443928355812,
+  "spearman_lx5_iphone": 0.7490472457775483,
+  "wilcoxon_p_lx5_vs_iphone": 3.809731963383853e-17,
+  "spearman_hb_lx5": 0.5515631779729255,
+  "spearman_hb_iphone": 0.6032831452006635,
+  "hours_photo_to_blood_median": 6.0,
+  "lighting_sheet_volunteers": 3,
+  "lighting_sheet_conditions": "fluorescent, daylight, incandescent; 5 repeats; pre/post standardisation (LX5)"
+ },
+ "raw_hash_check": {
+  "girija": {
+   "manifest_files": 18483,
+   "files_on_disk": 18482,
+   "absent_from_disk": [
+    "ARCHIVE/Dataset.7z"
+   ],
+   "hash_mismatches": 0
+  },
+  "eyes_defy": {
+   "manifest_files": 2321,
+   "files_on_disk": 2320,
+   "absent_from_disk": [
+    "ARCHIVE/dataset anemia.zip"
+   ],
+   "hash_mismatches": 0
+  },
+  "yakimov_fingerprint_files": 252
+ }
+}

@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-10, Phase 8.5 (Girija site audit, resolution gate, dataset leads).** Read this at the start of every session,
+**Last updated: 2026-12-10, Phase 8.6 (Yakimov audit, Girija deferral-label test, palm/eye exclusions, Collings, radiomics prior art).** Read this at the start of every session,
 after `CLAUDE.md`, whose top sections (STATUS BOARD, PHASE CHECKLIST, DECISION LEDGER) are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -109,6 +109,15 @@ corrupt colour. Structural and morphological features should carry the physiolog
 - **Phase 8.5 gate (D-074):** Girija palm (median 1,061 px) and Eyes-Defy conjunctiva (1,329 native) FEASIBLE; Girija
   eye FEASIBLE by box (273) but tissue thickness 130 (marginal); Girija nail INFEASIBLE (127, also pre-compressed q≈75).
   Site choice is the PI's (D-078). Girija has NO same-tissue repeat captures (D-075).
+- **Phase 8.6 (D-079 to D-093):** sites chosen by the PI: Eyes-Defy conjunctiva and Girija palm primary, Girija eye
+  secondary, Girija nails out; families compared within site only. Primary analysis = perturbation chains with ICC
+  (Zwanenburg 2019, D-081); real shifts supporting. Yakimov fails the gate (nail 48 / skin 47 px), so it is not a Claim
+  3 site (D-087) and has no repeats (D-088). H-DEF SUPPORTED (D-089), so Girija's binary class may be used for a
+  RELATIVE informativeness check on palm and eye, limitation adjacent. Exclusion manifests: palm 1,368 participants,
+  eye 1,370 (D-090). Collings: paired LX5/iPhone erythema index, chromatic-only supporting evidence if the PI agrees
+  (D-091). Prior art: no SAME QUESTION; novelty narrowed to the crossed photometric × resolution/compression design on
+  a pallor site, beside informativeness (D-092). Wemyss V46 read by the PI: motivation, not competing (D-085).
+  **Open:** D-093 (PI confirms sites and label use), then the v2 registration.
 - Sites: conjunctiva, palm, nail bed. **Tongue dropped** (no dataset).
 - Structural features must have their invariance tier (1/2/3) pre-specified before anything is computed.
 - Power at real sizes: label-dependent Claim 3 is untestable (≤ 0.27 at slope 0.7). The label-free feature-stability
@@ -146,6 +155,8 @@ Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative co
   - Deposit: conjunctiva, both palms, up to 10 nail-bed images per participant. **All three sites audited (palm and
     nail in Phase 8.5):** 1,320 participants have all three; palm/nail have no crop fill; class = Hb < 12.5 at every
     site (53 differ from the stated Hb < 12); no same-tissue repeats; some nail files are crops of one photograph.
+  - Phase 8.6: H-DEF SUPPORTED: whole-number Hb 90.6% at ≥ 12.5 vs 37.9% below; a spike of 53 at exactly 12.5
+    (D-089). Exclusion manifests for palm and eye (D-090).
   - Defects:
     - 1,479 participants, not the stated 1,485;
     - 71% of Hb exactly 13.0 g/dL, with 82.8% whole numbers;
@@ -161,8 +172,15 @@ Claim 1b gate verdict (Phase 7): ADJACENT, close to TAKEN on its quantitative co
 - **Leads screened (Phase 8.5, protocol B.5):** the 250-fingernail set is Yakimov et al. 2024 Sci Data (250 patients,
   venous CBC, 27.6% Hb < 120 g/L): CANDIDATE, licence unverified, not downloaded. Collings (tabular) and Kaggle
   Bangladesh (CSV only, licence unknown) EXCLUDED. ImageHB (4,430 paediatric, 4 sites) PENDING on request.
+- **Yakimov et al. 2024** (Sci Data 11:1070; figshare, CC0): **INCLUDED WITH RESTRICTIONS (Phase 8.6, D-087).** 250
+  patients, one 800×600 hand image each (PNG despite `.jpg`), fixed webcam box, venous CBC Hb 4.4-16.9 g/dL; prevalence
+  < 12.0 / 12.5 / 13.0 = 27.6 / 36.8 / 47.2%; no sex/age; nail and skin boxes ~48 px (gate INFEASIBLE).
+- **Collings 2016** (Dataverse, CC0): EXCLUDED (no images), but holds paired LX5/iPhone palpebral erythema index for
+  94 patients (D-091).
+- **Requested 2026-12-10 (D-083):** ImageHB; Hong et al. 2025 multi-device conjunctiva data.
 - **Pending:** SEWA Rural (gated HF; protocol medRxiv 10.1101/2025.04.10.25325591); NiADA (release unknown).
-- Leave-one-dataset-out cannot run yet: only one dataset passes for label-dependent analysis.
+- Leave-one-dataset-out: two datasets now pass for label-dependent analysis (Eyes-Defy, Yakimov), but they differ in
+  body site, so transfer between them confounds site with dataset.
 - Scarcity corroborated in print: Ramos-Soto et al. 2025, "no additional publicly available conjunctiva-sclera datasets
   with clinical hemoglobin ground truth currently exist".
 - Full log: `docs/dataset_inclusion_protocol_v1.md` B.4.

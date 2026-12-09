@@ -285,3 +285,16 @@ resolution.
   description of the earlier Claim 3 design; both recorded in D-068.
 - **A7, declared:** Phases 8.3 and the addendum missed that the Phase 2 report recorded the Girija archive's size and
   SHA-256 (size = the record's listed 1018.69 MiB). Detail: `docs/phase_reports/phase8_5_girija_site_audit.md` §10.
+
+### Phase 8.6 (Yakimov audit, Girija deferral-label test, palm/eye exclusions, Collings, radiomics prior art), 2026-12-10
+- Verified: A1 (Wilson CIs on prevalences and H-DEF shares), A2/B11, A4 (12 searches, no SAME QUESTION, residuals
+  named), A5 (Yakimov gate INFEASIBLE and P3 weakness at full weight), A6 (n/a), A8, A9 (D-079 to D-086 at start;
+  D-087 to D-093 at close; D-007, D-016, D-078 updated), B1 (Yakimov audited before any use), B2-B5, B6 (Girija role
+  stated), B9/B10/B12, C1-C3.
+- **A3, declared:** Collings aggregates, the P4 decomposition, the LOW-group heaping and the decoded-format check are
+  post hoc and descriptive. Prompt premises not verified: the CDSCO FAQ does not mention copper sulphate; Yakimov files
+  are PNG, not JPEG. The paper was read via Europe PMC because doi.org/PMC were blocked. The audit script was re-run
+  four times (five runs) (archive pseudo-path in the hash check, Collings step, small-cell suppression, format column); no rule or
+  verdict changed. Detail: `docs/phase_reports/phase8_6_inputs_for_claim3.md` §1 run record and §8.
+- **A7, declared:** none new. Phase 8.5's "Yakimov licence NOT VERIFIED" and "Collings CC0 not verified" are resolved
+  (CC0 both), with their verdicts unchanged in kind.

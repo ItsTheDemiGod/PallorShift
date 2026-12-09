@@ -1,0 +1,7 @@
+site,class,images_before,participants_before,excluded_unreadable,excluded_cross_participant_duplicate,excluded_within_participant_copy,participants_losing_all_images,images_after,participants_after,participants_both_sides_after,near_dup_pairs_for_review,near_dup_participants_for_review
+palm,Anemia,380,200,0,6,3,3,371,197,174,,
+palm,Non-Anemia,2438,1234,0,126,3,63,2309,1171,1138,,
+palm,ALL,2818,1434,0,132,6,66,2680,1368,1312,14.0,20.0
+eye,Anemia,434,217,0,6,0,3,428,214,214,,
+eye,Non-Anemia,2430,1215,19,110,1,59,2300,1156,1144,,
+eye,ALL,2864,1432,19,116,1,62,2728,1370,1358,9770.0,1015.0

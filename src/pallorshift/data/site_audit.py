@@ -130,3 +130,21 @@ def shared_pixel_hit(gray_a: np.ndarray, box_a, gray_b: np.ndarray, patch: int =
                 out["hit"] = True
     out["best_corr"] = best if out["n_patches"] else np.nan
     return out
+
+
+def exclusion_reason(df) -> "pd.Series":
+    """Phase 8.6 pre-specified manifest rule (report S1.4) on a frame with path, participant, sha256, readable.
+    'unreadable'; 'cross_participant_duplicate' (byte group spans >= 2 participants: ownership unknown, all copies out);
+    'within_participant_copy' (same participant, same bytes: keep the first path in sorted order); '' = kept."""
+    import pandas as pd
+
+    d = df.sort_values("path")
+    reason = pd.Series("", index=d.index, dtype=object)
+    ok = d["readable"].astype(bool)
+    reason[~ok] = "unreadable"
+    r = d[ok]
+    n_owners = r.groupby("sha256")["participant"].transform("nunique")
+    reason[n_owners[n_owners > 1].index] = "cross_participant_duplicate"
+    single = r[n_owners == 1]
+    reason[single.index[single.duplicated("sha256", keep="first")]] = "within_participant_copy"
+    return reason.reindex(df.index)

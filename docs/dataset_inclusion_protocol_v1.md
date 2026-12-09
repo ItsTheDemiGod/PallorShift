@@ -237,3 +237,16 @@ leads are now identified records: Yakimov 2024, Collings 2016, Kaggle nahiyan140
 (Yakimov, licence unverified), two EXCLUDED (Collings: 2; Kaggle: 2, 4, 6). New: ImageHB PENDING (on request); AI Hub
 skin EXCLUDED (1). The PI's independent IEEE DataPort survey (2026-12-10) found no anaemia dataset beyond the four in
 this log (Girija, Eyes-Defy, Blood_Dataset(HH), Sabir): corroborates scarcity (D-073).
+
+### B.6 Phase 8.6 audit and re-check (added 2026-12-10; Part A unchanged)
+
+Detail: `docs/phase_reports/phase8_6_inputs_for_claim3.md` §2 (Yakimov), §5 (Collings).
+
+| Dataset | Identifier | Part A result | Verdict |
+|---|---|---|---|
+| **Yakimov et al. 2024** | Sci Data 11:1070, doi:10.1038/s41597-024-03895-9; figshare item doi:10.6084/m9.figshare.25867432 (collection c.6760179) | 1-6 all MET; licence **CC0** (figshare page, PI screenshot 2026-12-10). Integrity audit (B1): 250 unique IDs, one orphan image excluded, 0 byte duplicates, 0 corrupt, no repeat captures, no EXIF, files are PNG despite `.jpg` names | **INCLUDED WITH RESTRICTIONS** (CANDIDATE → INCLUDED). R-Y1: resolution gate INFEASIBLE for nail (median 48 px) and skin (47 px) boxes, so no structural family or downsampling arm (not a Claim 3 site); R-Y2: no sex or age, so no WHO sex-specific label; R-Y3: one fixed capture system; R-Y4: body site differs from Eyes-Defy, so transfer between them confounds site with dataset; R-Y5: orphan image excluded |
+| Collings et al. 2016 | Harvard Dataverse doi:10.7910/DVN/L4MDKC | 2 NOT MET (re-checked: two xlsx files, no images); licence **CC0 1.0** now verified (Dataverse API) | **EXCLUDED (unchanged).** Holds paired per-patient palpebral erythema index from a Panasonic DMC-LX5 and an iPhone 5S (n = 94) with venous Hb, and a 3-volunteer × 3-lighting repeat sheet. Proposed for the PI as supporting published tabular evidence (chromatic only) for Claim 3's real-shift arm |
+
+PRISMA-style flow update (2026-12-10): identified n = 19 (unchanged). Full integrity audit n = 3 (Eyes-Defy, Girija,
+Yakimov). INCLUDED WITH RESTRICTIONS n = 2 (Eyes-Defy, Yakimov). SCOPED n = 1 (Girija). Requested and awaiting
+reply: ImageHB, and Hong et al. 2025 multi-device data (not a public release; CLAUDE.md D-083).

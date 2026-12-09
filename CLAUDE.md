@@ -2,17 +2,21 @@
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 8.5 (Girija site audit, resolution gate for Claim 3, dataset leads): ✅ COMPLETE (2026-12-10).
-- **Last commit:** the commit "phase 8.5: Girija palm and nail-bed audit, resolution gate for Claim 3, dataset leads"
-  (hash in `git log`). Before it: `b2a26f0` "docs: phase 8.3 addendum"; `5f1bffd` "docs: phase 8.3 decision ledger…".
-- **Next action:** Claim 3 v2 registration (D-068 design), after the PI's site choice (D-078).
-- **Open PI decisions:** D-078 (Claim 3 sites); D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish);
+- **Current phase:** 8.6 (Yakimov audit, Girija deferral-label test, palm/eye exclusions, Collings re-check, radiomics
+  prior art): ✅ COMPLETE (2026-12-10).
+- **Last commit:** the commit "phase 8.6: Yakimov audit, Girija deferral-label test, palm exclusions, Collings re-check,
+  radiomics prior art" (hash in `git log`). Before it: `3d0ea90` "phase 8.5: …".
+- **Next action:** Claim 3 v2 registration (D-068 design, D-081 primary analysis), after the PI confirms sites and
+  label use (D-093).
+- **Open PI decisions:** D-093 (Claim 3 site list and label use after Phase 8.6); D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish);
   D-053 (precision-aware reproduction check, Phase 8.1).
 - **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (outstanding
-  repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown).
+  repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown); D-083 (ImageHB and Hong data requests,
+  awaiting reply).
 - **Blocked items:** none (D-020 resolved by D-072).
-- **Dataset candidates awaiting action:** Yakimov 2024 (licence unverified, not downloaded); ImageHB (on request).
-- **Last updated:** 2026-12-10, Phase 8.5.
+- **Dataset candidates awaiting action:** ImageHB and Hong et al. 2025 (requested 2026-12-10, D-083). Yakimov 2024
+  audited: INCLUDED WITH RESTRICTIONS, not a Claim 3 site (D-087).
+- **Last updated:** 2026-12-10, Phase 8.6.
 
 ## LEDGER PROTOCOL
 
@@ -58,7 +62,9 @@ section or quotes the anchor where that matters.)
   leads (D-062 to D-067) (commit "docs: phase 8.3 addendum")
 - [x] ✅ Phase 8.5 — Girija palm and nail-bed audit; resolution gate for Claim 3; dataset leads (D-067); exclusion log
   (D-074 to D-078; commit "phase 8.5: …")
-- [ ] ⏳ Claim 3 v2 registration (D-068 design; PI site choice from the Phase 8.5 gate)
+- [x] ✅ Phase 8.6 — Yakimov audit (INCLUDED WITH RESTRICTIONS, gate INFEASIBLE); H-DEF SUPPORTED; Girija palm/eye
+  exclusion manifests; Collings re-check; radiomics prior art (D-079 to D-093; commit "phase 8.6: …")
+- [ ] ⏳ Claim 3 v2 registration (D-068 design, D-081 primary analysis; PI confirmation D-093)
 - [ ] ⏳ Claim 3 build and run — structural extractor with three-tier invariance stratification; 2×2 feature family ×
   shift family with the crossover prediction; informativeness check on Eyes-Defy; real shifts
 - [ ] ⏳ Claim 1 finish — recompute bootstrap CIs, ICI, benefit-forgone on censoring-repaired numbers; fold-repeat
@@ -153,6 +159,9 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   docs/dataset_inclusion_protocol_v1.md:168; commit `e8fd3be`
 - Outcome: palm and nail audit scheduled in Phase 8.5
 - Status history: 2026-12-09 ✅ Phase 8.2
+- 2026-12-10 (Phase 8.6): NARROWED by D-080: the binary class may be used for a RELATIVE informativeness check
+  (chromatic vs structural) on Girija palm and eye, only if the Phase 8.6 deferral-label test supports H-DEF, with the
+  limitation stated adjacent (B11). Continuous Girija Hb remains unusable.
 
 ### D-008 ✅ DONE — CP-AnemiC dropped
 - Decided: 2026-12-05 · By: PI on Claude Code finding · Phase: 1b
@@ -270,6 +279,8 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   docs/prior_art_v1.md:153
 - Outcome: both added to "Related work and positioning" (Phase 8.3)
 - Status history: 2026-12-09 ✅ Phase 8.3
+- 2026-12-10 (Phase 8.6): Wemyss V46 READ by the PI and reclassified as MOTIVATION for Claim 3, not competing work
+  (D-085). The "must be read before Claim 3 is written" requirement is closed. V45 still not read.
 
 ### D-017 ✅ DONE — Erratum (A7): commit 19d7aa9's message overstates Phase 8.1
 - Decided: 2026-12-09 · By: PI on Claude Code finding · Phase: 8.3
@@ -1004,7 +1015,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: confirmed; a Claim 2 definition-axis item (stated vs implemented label)
 - Status history: 2026-12-10 ✅ Phase 8.5
 
-### D-078 ⏳ OPEN — PI to choose Claim 3 sites from the resolution-gate recommendation
+### D-078 ✅ DONE — PI to choose Claim 3 sites from the resolution-gate recommendation
 - Decided: — (open) · By: PI · Phase: 8.5
 - Earlier: sites conjunctiva, palm, nail bed (D-006)
 - Now: recommendation (D-074): Girija palm and Eyes-Defy conjunctiva; Girija eye marginal (box FEASIBLE, thickness
@@ -1014,7 +1025,205 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Supersedes: — · Superseded by: —
 - Evidence: docs/phase_reports/phase8_5_girija_site_audit.md §8
 - Outcome: pending; needed before the Claim 3 v2 registration
-- Status history: 2026-12-10 ⏳ Phase 8.5
+- Status history: 2026-12-10 ⏳ Phase 8.5; 2026-12-10 ✅ Phase 8.6 (chosen by the PI: D-079)
+
+### D-079 ✅ DONE — Claim 3 sites chosen; feature families compared WITHIN each site, never site against site
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: D-078 open (recommendation D-074)
+- Now: primary = Eyes-Defy conjunctiva and Girija palm; Yakimov nails and finger skin = CANDIDATE labelled site,
+  pending the Phase 8.6 audit; Girija eye = secondary; Girija nails = excluded from Claim 3 (resolution gate
+  INFEASIBLE). Rule: chromatic vs structural is compared within each site, never site against site (site and dataset
+  are confounded)
+- Why: resolution gate (D-074); site and dataset confounded
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: in force; Yakimov's status set by the Phase 8.6 audit
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-080 ✅ DONE — Girija binary class allowed for a RELATIVE informativeness check, conditional on the deferral-label test
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: D-007: Girija label-free only
+- Now: the binary class may be used for a RELATIVE informativeness check (chromatic vs structural) on Girija palm and
+  eye ONLY IF the Phase 8.6 deferral-label test (H-DEF) is SUPPORTED; the limitation is stated adjacent to every such
+  result (B11). Continuous Girija Hb remains unusable. Narrows D-007 (dated line there)
+- Why: the D-068 informativeness check otherwise has no labelled palm data (D-078 design point)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: conditional; see the H-DEF entry
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-081 ✅ DONE — Claim 3 primary analysis = synthetic perturbation chains, robustness by ICC with CIs (Zwanenburg 2019); real shifts supporting
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: D-068 listed synthetic and real shifts without ranking them
+- Now: primary = synthetic perturbation chains in the 2×2 (chromatic vs structural × photometric vs
+  resolution/compression), robustness by ICC with confidence intervals, following Zwanenburg et al. 2019 (Sci Rep 9:614,
+  doi 10.1038/s41598-018-36938-4), who validated perturbation chains as an alternative to test-retest imaging. Real
+  shifts (Eyes-Defy India vs Italy; Girija left vs right palm; Collings paired devices if usable; Yakimov repeats if
+  any) are SUPPORTING evidence
+- Why: no dataset has same-tissue repeat captures (D-075); perturbation chains are a validated substitute
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: to be written into the Claim 3 v2 registration
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-082 ✅ DONE — Replication slot: ImageHB or Hong et al. multi-device data, if they arrive, run the frozen Claim 3 analysis unchanged
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: —
+- Now: pre-registered replication; written formally into the registration next phase
+- Why: replication on data not seen at registration
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: pending the data (D-083)
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-083 ⏳ OPEN — Data requests sent 2026-12-10, awaiting reply: ImageHB; Hong et al. 2025 (Prof. Young L. Kim, Purdue)
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: ImageHB PENDING (on request, protocol B.5)
+- Now: (i) ImageHB (Panjab University, https://bdtd.github.io/ImageHB; 27,259 images of conjunctiva, palm, tongue,
+  nail bed from 4,430 paediatric subjects; access by request, licence unstated); (ii) Hong et al. 2025 (Biophotonics
+  Discovery, doi 10.1117/1.BIOS.2.2.022303; >24,000 conjunctiva images, 565 children, three Android phone models)
+- Why: replication slot (D-082)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: awaiting reply
+- Status history: 2026-12-10 ⏳ Phase 8.6
+
+### D-084 ✅ DONE — Yakimov et al. 2024 acquired by the PI; inclusion verdict from the Phase 8.6 audit
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: CANDIDATE, licence NOT VERIFIED, not downloaded (D-067, protocol B.5)
+- Now: Sci Data 11:1070, doi 10.1038/s41597-024-03895-9; figshare deposit in `data/raw/yakimov/`; licence screenshot
+  `docs/evidence/yakimov_figshare_licence_2026-12-10.png.png` (local only)
+- Why: candidate labelled nail/skin site (D-079)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: audited in Phase 8.6 (verdict entry below)
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-085 ✅ DONE — Wemyss, Rajendram, Leung (EMBC 2025, V46) READ by the PI: MOTIVATION for Claim 3, not competing work
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: D-016: competing/adjacent, not read, must be read before Claim 3 is written
+- Now: Monte Carlo light-transport simulation of scleral vessels; redness (r-chromaticity) depends on Hb, vessel
+  diameter, density, depth and scleral melanin; identical mean r-chromaticity (0.400) reached at Hb 2.35 and 15 g/dL by
+  varying structure. Physiological confounding, not acquisition-shift stability: Claim 3 novelty unaffected. Carry into
+  the registration: vessel depth alters colour and contrast without altering visible geometry, so intensity-derived
+  structural features (Tier 2, e.g. persistence lifetimes) are not independent of the same optics: state explicitly.
+  Optional SECONDARY analysis to register: whether chromatic features become more informative when structural features
+  are added. Citation limits: simulation only; sclera, not palpebral conjunctiva (authors expect similar effects);
+  vessels without walls; order-of-magnitude intent
+- Why: closes the D-016 reading requirement
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10 (PI's reading; not re-read by Claude Code)
+- Outcome: D-016 annotated; "Related work and positioning" annotated
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-086 ✅ DONE — Collings re-check and radiomics-robustness prior-art check approved for Phase 8.6
+- Decided: 2026-12-10 · By: PI · Phase: 8.6
+- Earlier: Collings EXCLUDED as tabular (protocol B.5), Dataverse page unread
+- Now: re-check the Dataverse record for paired per-device values; time-boxed (≤ 12 searches) prior-art check on
+  chromatic vs structural feature robustness
+- Why: Collings could be a real device-shift source for chromatic features; A4 reopens for Claim 3's redesigned test
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: done in Phase 8.6 (entries below)
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-087 ✅ DONE — Yakimov 2024 INCLUDED WITH RESTRICTIONS; resolution gate INFEASIBLE (nail 48 px, skin 47 px): NOT a Claim 3 site
+- Decided: 2026-12-10 · By: Claude Code, declared (gate rule pre-specified, Phase 8.5 rule unchanged) · Phase: 8.6
+- Earlier: CANDIDATE, licence unverified (D-067); D-079: CANDIDATE labelled site pending this audit
+- Now: Part A criteria 1-6 all MET (licence CC0 from the PI's figshare screenshot); integrity audit clean (250 IDs, 0
+  duplicates, 0 corrupt; one orphan image excluded; files are PNG despite `.jpg` names; no EXIF). Hb 4.4-16.9 g/dL;
+  prevalence < 12.0 / 12.5 / 13.0 = 27.6% / 36.8% / 47.2%. Gate on native 800×600 images: nail-box median short side
+  48 px, skin 47 px, 100% < 128: INFEASIBLE for both. Restrictions R-Y1 (no structural family or downsampling arm),
+  R-Y2 (no sex or age, so no WHO sex-specific label), R-Y3 (one fixed capture system), R-Y4 (site differs from
+  Eyes-Defy, so transfer between them confounds site with dataset), R-Y5 (orphan image; PNG)
+- Why: B1 audit before use; the gate decides structural feasibility
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §2; `results/tables/phase8_6_yakimov_*.csv`
+- Outcome: second dataset passing for label-dependent analysis (chromatic only at nail/skin); removed from the Claim 3
+  site list unless the PI decides otherwise (D-093)
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-088 ✅ DONE — Yakimov has NO repeat captures (one image per patient); the project still has no same-tissue repeats
+- Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.6
+- Earlier: D-081 listed "Yakimov repeats if any" as a supporting real shift
+- Now: 250 IDs on one row each, one image each; the paper says 2-3 photos were taken and the best one kept. 20
+  MEASUREMENT_DATE hashes (session labels; median 12.5 patients each). Index/middle/ring are different tissues
+  (a between-finger floor only)
+- Why: Step 2.6
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §2.6
+- Outcome: D-081's real-shift arm cannot use Yakimov repeats
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-089 ✅ DONE — H-DEF (Girija class is a donor-deferral label) SUPPORTED by the pre-specified rule; D-080 conditional use applies
+- Decided: 2026-12-10 · By: Claude Code, declared (rule and predictions pre-specified) · Phase: 8.6
+- Earlier: D-077: class = Hb < 12.5 exactly; cause not tested
+- Now: P1 whole-number share HIGH 90.6% (88.8-92.0) vs LOW 37.9% (31.7-44.5), Wilson CIs disjoint: holds. P2 1,050
+  values at 13.0, all HIGH: holds (by arithmetic, non-diagnostic). P3 distinct values per g/dL 5.54 vs 5.08: holds
+  narrowly; the equal-width-window companion shows EQUAL resolution (10.0 vs 10.0), so P3 is weak. P4 (descriptive):
+  53 vs 66, with 53 of the 66 at exactly 12.5 and < 10 at each of 12.6-12.9. CDSCO FAQ p2 verified: "Hb- >or
+  =12.5g/dL"; copper sulphate is NOT mentioned there (prompt premise unverified)
+- Why: decides D-080
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §3; `results/tables/phase8_6_hdef_*.csv`
+- Outcome: Girija binary class usable for a RELATIVE chromatic-vs-structural informativeness check on palm and eye,
+  limitation adjacent (donor pass/fail at 12.5; values ≥ 12.5 largely placeholders); continuous Hb unusable
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-090 ✅ DONE — Girija palm and eye exclusion manifests (pre-specified rule)
+- Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.6
+- Earlier: Phase 3 dropped 72 duplicate-group IDs (eye only); palm duplicates counted in Phase 8.5 (53 groups)
+- Now: palm 2,818 → 2,680 images (132 cross-participant in 53 groups, 6 within-participant copies), participants
+  1,434 → 1,368 (Anaemia 200 → 197; Non-anaemia 1,234 → 1,171), 1,312 with both palms. Eye 2,864 → 2,728 (116
+  cross-participant in 50 groups, 1 copy, 19 unreadable), participants 1,432 → 1,370 (214 / 1,156). Palm AND eye:
+  195 / 1,131. dHash candidates for PI review (not excluded): palm 14 pairs / 20 participants; eye 9,770 pairs (the
+  fill-outline artefact, not reviewable pair by pair)
+- Why: ownership of cross-participant byte duplicates cannot be determined
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §4; `results/tables/phase8_6_girija_exclusions.csv`; manifests in `data/interim/phase8_6_*` (git-ignored)
+- Outcome: in force for Claim 3
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-091 ✅ DONE — Collings re-check: CC0 verified, tabular only, paired device EI per patient; verdict unchanged (EXCLUDED, criterion 2)
+- Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.6
+- Earlier: EXCLUDED (criterion 2), Dataverse page unreadable, CC0 not verified (protocol B.5)
+- Now: Dataverse API read: CC0 1.0; two xlsx files (about 57 KB), downloaded to `data/raw/collings/`; no images. 94
+  patients with palpebral erythema index from a Panasonic DMC-LX5 AND an iPhone 5S (paired, 94/94), venous Hb (g/L);
+  EI mean 18.8 vs 30.7, Spearman 0.75 between devices. A reproducibility sheet: 3 volunteers × 3 lights × 5 repeats
+  (structure only; n < 10). Proposed role for the PI: SUPPORTING published tabular evidence for Claim 3's real-shift
+  arm, CHROMATIC side only, labelled as published measurement
+- Why: D-086
+- Supersedes: — · Superseded by: — (verdict unchanged, so no ⛔/✅ pair)
+- Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §5; `results/tables/phase8_6_collings_summary.csv`
+- Outcome: role awaiting the PI (D-093)
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-092 ✅ DONE — Radiomics-robustness prior art: no SAME QUESTION; Claim 3 novelty narrowed
+- Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.6
+- Earlier: F10 NOVEL AS FAR AS SEARCHED (Phase 6)
+- Now: 12 searches; ADJACENT: Zwanenburg 2019 (v2-V40), PLoS One 2025 PET phantom (V47), Mäenpää & Pietikäinen 2004
+  (V48, closest: colour adds accuracy under static but not varying illumination, natural textures); NOT RELEVANT:
+  Andrade 2025 (V49). Narrowed statement: no published work found measures, on clinical photographs of a pallor site,
+  chromatic vs structural feature stability under BOTH photometric and resolution/compression perturbations in a
+  crossed design, beside each family's discriminative signal. Colour's illumination fragility is prior art
+- Why: A4 for the redesigned test (D-068)
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §7; docs/prior_art_v1.md (Phase 8.6 addition)
+- Outcome: no C1 trigger
+- Status history: 2026-12-10 ✅ Phase 8.6
+
+### D-093 ⏳ OPEN — PI to confirm the Claim 3 site list and label use in light of Phase 8.6, then the Claim 3 v2 registration
+- Decided: — (open) · By: PI · Phase: 8.6
+- Earlier: D-079 (sites), D-080 (label use)
+- Now: Yakimov fails the gate (D-087), so the labelled-site candidate falls away; H-DEF SUPPORTED (D-089), so a
+  relative informativeness check on Girija palm/eye is allowed. Points for the PI: keep Yakimov out of Claim 3 (or
+  chromatic-only)?; Collings as supporting chromatic evidence (D-091)?; eye near-duplicate review needs the fill-free
+  control
+- Why: the inputs changed the site picture
+- Supersedes: — · Superseded by: —
+- Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §6
+- Outcome: pending; precedes the registration
+- Status history: 2026-12-10 ⏳ Phase 8.6
 
 ### Unsourced — PI to confirm
 
@@ -1328,6 +1537,8 @@ detection from conjunctiva and sclera images using vision transformer with atten
 women", *Physiol Meas* 2025, doi:10.1088/1361-6579/adab4d; V46, "Pitfalls in Using Pallor of the Eye to Detect Anaemia
 with Digital Cameras", *Annu Int Conf IEEE EMBS* 2025, doi:10.1109/EMBC58623.2025.11253991. V46 bears directly on the
 chromatic half of Claim 3. **Must be read before any Claim 3 text is written.**
+*2026-12-10 (Phase 8.6, D-085):* V46 READ by the PI; reclassified as MOTIVATION for Claim 3 (physiological confounding
+of redness by vessel structure, Monte Carlo simulation, sclera), not competing work. Requirement closed. V45 not read.
 
 **Contrary evidence (not competing work; D-016).**
 - Rahat SRUI, Shaikh MH, Sorna IJ, Mahajan M. Calibration failure and limited-label recalibration of retinal image
@@ -1435,8 +1646,8 @@ currently exist". Cite it in the limitations section.
 | NiADA (NRS Medical College, Cureus 2025) | **PENDING** (release not established) | 2,476 participants reported |
 | Blood_Dataset / Blood_Dataset(HH) (IEEE DataPort, doi:10.21227/gxve-m143, 10.21227/v2xc-4626) | **DECLINED** (2026-12-09) | Fingertip PPG video, n = 108. Wrong modality: a temporal signal sharing no feature space with the pipeline, serving none of the three claims, and smaller than Eyes-Defy. PI caution: the same author has a third entry with NO files uploaded, so confirm file presence before relying on any entry. *2026-12-10 (D-073):* that third entry is titled "bbb"; its page reports no files uploaded. The PI's independent DataPort survey found no anaemia dataset beyond Girija, Eyes-Defy, this one and Sabir. |
 | Sabir et al., Fingertip Video Dataset (IEEE Access 2024) | **DECLINED** (2026-12-09) | PPG. Hb range 4.3-12.4 g/dL against a WHO cutoff of 12.0, so prevalence is above roughly 90%: not a screening population, and calibration cannot be meaningfully assessed with almost no non-anaemic range. |
-| Yakimov et al. 2024, skin and fingernails (Sci Data, doi:10.1038/s41597-024-03895-9; figshare doi:10.6084/m9.figshare.c.6760179) (= the former "250-fingernail" lead) | **CANDIDATE** (Phase 8.5; licence NOT VERIFIED, figshare 403) | 250 patients, one hand photo each (webcam in a closed LED box), venous CBC Hb; Hb < 120 g/L 69/250 = 27.6%; Moscow. Passes criteria 1, 2, 3, 5, 6 at record level. Not downloaded; needs licence + B1 audit. Protocol B.5 |
-| Collings et al. 2016 (PLoS ONE), Harvard Dataverse doi:10.7910/DVN/L4MDKC | **EXCLUDED** (Phase 8.5; criterion 2) | tabular only per the paper's data statement (Hb, erythema index, reproducibility, clinician values); Dataverse page unreadable, CC0 not verified. Protocol B.5 |
+| Yakimov et al. 2024, skin and fingernails (Sci Data 11:1070, doi:10.1038/s41597-024-03895-9; figshare doi:10.6084/m9.figshare.c.6760179 / item 10.6084/m9.figshare.25867432) (= the former "250-fingernail" lead) | **INCLUDED WITH RESTRICTIONS** (Phase 8.6, D-087; licence CC0; R-Y1-5: gate INFEASIBLE, nail 48 / skin 47 px, so NOT a Claim 3 site; no sex/age; fixed capture; site differs from Eyes-Defy). *Earlier (Phase 8.5):* CANDIDATE, licence NOT VERIFIED, figshare 403 | 250 patients, one hand photo each (webcam in a closed LED box), venous CBC Hb; Hb < 120 g/L 69/250 = 27.6%; Moscow. Passes criteria 1, 2, 3, 5, 6 at record level. Not downloaded; needs licence + B1 audit. Protocol B.5 |
+| Collings et al. 2016 (PLoS ONE), Harvard Dataverse doi:10.7910/DVN/L4MDKC | **EXCLUDED** (Phase 8.5; criterion 2; re-checked Phase 8.6, D-091: CC0 verified, 94 patients with PAIRED LX5/iPhone palpebral erythema index + venous Hb, no images; proposed SUPPORTING chromatic tabular evidence, PI to confirm; local `data/raw/collings/`) | tabular only per the paper's data statement (Hb, erythema index, reproducibility, clinician values); Dataverse page unreadable, CC0 not verified. Protocol B.5 |
 | Kaggle nahiyan1402/anemiadataset (104 conjunctiva images, three Bangladeshi hospitals) | **EXCLUDED** (Phase 8.5; criteria 2, 4, 6) | release is one 4.4 KB CSV of RGB pixel percentages, no images; licence "Unknown"; Hb method not stated. Protocol B.5 |
 | ImageHB (Panjab University / PGIMER, bdtd.github.io/ImageHB) | **PENDING (on request)** (Phase 8.5) | 4,430 paediatric subjects, 27,259 images: conjunctiva, palm, tongue, nail bed; lab Hb; no licence, no DOI, low-reliability page. Protocol B.5 |
 | Korean Skin Condition Measurement (AI Hub) | **EXCLUDED** (criterion 1, no Hb) | same 965 subjects on DSLR, tablet, phone (facial skin); restricted access; label-free Claim 3 use only by PI decision. Protocol B.5 |
@@ -1446,6 +1657,9 @@ Provenance of the 2026-12-09 entries: the Girija licence and site content, both 
 supplied by the PI from their own screening. This phase did not re-fetch those records; the DOIs are as the PI gave
 them.
 
+*2026-12-10 (Phase 8.6):* TWO datasets now pass for label-dependent analysis: Eyes-Defy (conjunctiva) and Yakimov
+(nail/finger skin, D-087). They differ in body site, so transfer between them confounds site with dataset. Girija's
+binary class is allowed for a relative informativeness check only (D-080, D-089).
 **Current reality (2026-12-09, Phase 8.3; D-007):** ONE dataset is included for label-dependent analysis (Eyes-Defy),
 so leave-one-dataset-out cannot yet run. Girija is SCOPED: included for label-free analysis only (B6), excluded
 from every label-dependent analysis. The interim transfer experiment is India ↔ Italy inside Eyes-Defy (tiny). Phase 2
@@ -2594,6 +2808,24 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - **Invalidated:** "Girija offers within-participant repeat captures as a noise floor" (it has none); "the Girija
   archive was never characterised" (Phase 2 recorded its size and hash; A7, report §10); "palm and nail crops carry
   the eye's fill artefact" (they carry none).
+
+### 2026-12-10: Phase 8.6 (Yakimov audit; Girija deferral-label test; palm/eye exclusions; Collings; radiomics prior art)
+
+- Step 1 (ledger first): D-078 closed by D-079 (Claim 3 sites: Eyes-Defy conjunctiva and Girija palm primary, Girija
+  eye secondary, Girija nails out, Yakimov candidate; families compared within site only); D-080 conditional Girija
+  label use (narrows D-007); D-081 primary analysis = perturbation chains with ICC (Zwanenburg 2019); D-082
+  replication slot; D-083 ⏳ ImageHB/Hong requests; D-084 Yakimov acquired; D-085 Wemyss V46 read by the PI
+  (motivation, not competing; D-016 closed); D-086 Collings and prior-art checks approved.
+- Pre-specified rules written into `docs/phase_reports/phase8_6_inputs_for_claim3.md` §1 before computing. Code:
+  `src/pallorshift/data/yakimov.py`, helpers in `hb_audit.py` and `site_audit.py`, `scripts/phase8_6_audit.py`; tests
+  `tests/test_phase8_6.py` (3). Raw fingerprints unchanged; Girija and Eyes-Defy re-hashed, 0 mismatches.
+- **Findings:** Yakimov INCLUDED WITH RESTRICTIONS but gate INFEASIBLE (nail 48 / skin 47 px; files are PNG; licence
+  CC0; no repeats) (D-087, D-088); H-DEF SUPPORTED (P1 90.6% vs 37.9% whole numbers; P3 weak) (D-089); palm 1,434 →
+  1,368 participants, eye 1,432 → 1,370 (D-090); Collings CC0, tabular, paired device EI, verdict unchanged (D-091); no
+  SAME QUESTION prior art, novelty narrowed to the crossed design (D-092). OPEN: D-093.
+- **Invalidated:** "Yakimov nails can be a labelled Claim 3 site" (gate INFEASIBLE); "Yakimov may hold repeat captures"
+  (one image each); "Yakimov images are JPEG" (PNG); "Collings is unreadable / CC0 unverified" (CC0, paired device
+  EI); "the CDSCO FAQ mentions the copper-sulphate test" (it gives only Hb ≥ 12.5 g/dL).
 
 ## ARCHIVE — superseded plans (verbatim, do not act on)
 
