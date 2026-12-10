@@ -35,6 +35,9 @@ Physical / device interpretation (and limits) of each:
   bilinear for the image, nearest for the mask, outside filled black / False. Colour unchanged except interpolation.
 8 translation(m = pixels):            control. Integer shift of length m in a direction drawn from the seed; vacated
   area black / False. Colour exactly unchanged.
+9 gaussian_blur(m = sigma px):        Claim 3 resolution family (registration v2 §5.2): skimage Gaussian per channel.
+10 downsample(m = factor k):          Claim 3: BOX down by k (sensor-binning-like), BICUBIC back up; floor_allowed()
+  enforces the 64 px tissue floor.
 """
 from __future__ import annotations
 
@@ -217,8 +220,72 @@ def translation(img, magnitude: float, mask=None, seed: int = RANDOM_SEED):
     return out, m, {"perturbation": "translation", "magnitude": magnitude, "dy": dy, "dx": dx}
 
 
+# ------------------------------------------------------------------------------------------------ resolution (Claim 3)
+# Claim 3 registration v2 §5.2 (tag claim3-v2-registration; §14 K16). Deterministic; the seed is unused.
+def gaussian_blur(img, magnitude: float, mask=None, seed: int = RANDOM_SEED):
+    """m = sigma in px: skimage gaussian per channel (mode "nearest", truncate 4), rounded and clipped to uint8."""
+    from skimage.filters import gaussian as _gaussian
+
+    img = _check(img)
+    if magnitude == 0:
+        return _identity(img, mask, "gaussian_blur", 0.0)
+    out = _gaussian(img.astype(np.float64), sigma=float(magnitude), channel_axis=-1, preserve_range=True)
+    out = np.clip(np.rint(out), 0, 255).astype(np.uint8)
+    return out, mask, {"perturbation": "gaussian_blur", "magnitude": magnitude, "sigma": float(magnitude)}
+
+
+def downsample(img, magnitude: float, mask=None, seed: int = RANDOM_SEED):
+    """m = integer factor k: PIL BOX down to (ceil(W/k), ceil(H/k)), then BICUBIC back up to (W, H)."""
+    img = _check(img)
+    if magnitude == 0 or magnitude == 1:
+        return _identity(img, mask, "downsample", float(magnitude))
+    k = int(magnitude)
+    if k != magnitude or k < 1:
+        raise ValueError("downsample magnitude must be an integer factor >= 1")
+    h, w = img.shape[:2]
+    small = Image.fromarray(img).resize((-(-w // k), -(-h // k)), Image.BOX)
+    out = np.asarray(small.resize((w, h), Image.BICUBIC)).copy()
+    return out, mask, {"perturbation": "downsample", "magnitude": magnitude, "factor": k,
+                       "small_size": list(small.size)}
+
+
+def claim3_levels(member: str, strong: float) -> list[float]:
+    """Mild, moderate, strong (registration §5.1): 1/3 and 2/3 of the strong log-gain. Exposure (EV) and gamma (log2
+    exponent) are log-gains already; for white balance, the kelvin shift whose ln(g_R / g_B) is 1/3 and 2/3 of the
+    strong one's (bisection between 0 and the strong shift; ln(g_R/g_B) is monotone in the temperature)."""
+    if member in ("exposure", "gamma"):
+        return [strong / 3, 2 * strong / 3, strong]
+    if member != "white_balance":
+        raise ValueError(member)
+    lg = lambda m: float(np.log(wb_gains(m)[0] / wb_gains(m)[2]))
+    out = []
+    for f in (1 / 3, 2 / 3):
+        lo, hi, target = 0.0, float(strong), f * lg(strong)
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if (lg(mid) - target) * (lg(lo) - target) <= 0:
+                hi = mid
+            else:
+                lo = mid
+        out.append((lo + hi) / 2)
+    return out + [float(strong)]
+
+
+TISSUE_FLOOR_PX = 64
+
+
+def floor_allowed(name: str, magnitude: float, tissue_short_side: float) -> bool:
+    """Registration §5.2 floor (§14 K9): only downsampling changes the pixel scale; it is blocked for an image whose
+    tissue short side / k < 64 px. Callers count and report blocked images; nothing is skipped silently."""
+    if name != "downsample" or magnitude in (0, 1):
+        return True
+    return tissue_short_side / magnitude >= TISSUE_FLOOR_PX
+
+
 PERTURBATIONS = {f.__name__: f for f in (white_balance, illuminant_change, exposure, gamma, melanin, jpeg, rotation,
-                                         translation)}
+                                         translation, gaussian_blur, downsample)}
+RESOLUTION = ("gaussian_blur", "downsample", "jpeg")
+PHOTOMETRIC_CLAIM3 = ("white_balance", "exposure", "gamma")
 
 
 def apply(name: str, img, magnitude: float, mask=None, seed: int = RANDOM_SEED):

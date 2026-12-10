@@ -12,6 +12,7 @@ filelock==4.2.4
 fonttools==4.69.1
 formulaic==1.2.2
 fsspec==2026.9.0
+gudhi==3.13.0  # Phase 10: Claim 3 persistence (CubicalComplex)
 h11==0.16.0
 hf-xet==1.8.0
 httpcore2==2.18.0

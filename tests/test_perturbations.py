@@ -10,7 +10,7 @@ from pallorshift.features import perturbations as P  # noqa: E402
 
 ALL = list(P.PERTURBATIONS)
 MAG = {"white_balance": -1500.0, "illuminant_change": 0.6, "exposure": 0.5, "gamma": 0.3, "melanin": 0.2,
-       "jpeg": 40.0, "rotation": 4.0, "translation": 7.0}
+       "jpeg": 40.0, "rotation": 4.0, "translation": 7.0, "gaussian_blur": 1.5, "downsample": 4}
 
 
 def scene(seed=0, shape=(64, 80)):

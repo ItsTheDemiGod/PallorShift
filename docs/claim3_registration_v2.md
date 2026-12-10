@@ -476,3 +476,25 @@ not replaced.
     clipped to uint8. (b): the same geometry and noise realisation rendered at each depth factor. (c): "below" =
     strictly less. The registered verdict uses the 512 × 512 phantoms only; larger phantoms (short sides ≈ 1,329 and
     1,061 px) are used for engineering checks and timing, not for (a)-(d).
+
+- **2026-12-10 (Phase 10 Step 5) — §11 instrument validation: FAILED; the one fix NOT used; awaiting the PI.**
+  Synthetic phantoms only (`scripts/phase10_validation.py provisional`; 50 phantoms 512 × 512 per §11 and K18; (a) at
+  the Phase 4 fallback levels per K17). No real image, no label. Results against the registered thresholds:
+  (a) FAILED: white balance and exposure pass at every level (ICC(A,1) = 1.000 for 24/24 Tier 1 features); gamma fails
+  at every level (share of Tier 1 features with ICC(A,1) ≥ 0.99: mild 0.917, moderate 0.667, strong 0.375, against
+  ≥ 0.95; minimum ICC 0.985 / 0.281 / −0.268). Cause: the compressive gamma (exponent 0.80 at strong) merges 8-bit
+  levels (68 → 62 occupied G levels in one phantom), which changes the noise-dominated pairings, and the phantoms are so
+  alike that Tier 1 features have little between-phantom variance, so small changes give low ICC(A,1). (b) PASSED
+  (Spearman ρ = 1.0 in 50/50 phantoms). (c) FAILED: `st1_h1_npairs` falls in 100% of phantoms under both strong
+  members, but `st3_frangi_density` RISES in 100% (median ratio 1.48 at k = 8, 1.88 at σ = 3.5): blur and resampling
+  widen the dark ridges (mean Frangi width 2.0 → 3.4 px in one phantom), so the vessel share of R grows. The
+  registered expectation for this feature is physically wrong under the registered phantom; it is not a code bug.
+  (d) PASSED (Shrout & Fleiss ICC(2,1) 0.2898, ICC(3,1) 0.7148; hand example exact; generic formula 4e-16).
+  Engineering checks (not registered): 0 non-finite values over 50 × 19 settings; deterministic across two runs.
+  **The one allowed fix was NOT used.** Declared post hoc diagnostic (`scripts/phase10_diagnostic.py`,
+  `results/tables/phase10_posthoc_noise_diagnostic.csv`; a `noise_sd` argument added to `vessel_phantom`, default 4
+  unchanged): at phantom noise SD 4 / 1 / 0, gamma-strong (a) shares are 0.375 / 0.750 / 0.292 and Frangi density rises
+  in 100% of phantoms at every noise level. So no single admissible change (an implementation bug, or one phantom
+  parameter) can make both (a) and (c) pass; spending the fix would add a post hoc change with a known failure.
+  Consequences under §11: §5.1 anchoring NOT run (no real image opened); no real-data Claim 3 analysis. The decision
+  (spend the one fix, amend with PI approval, or report Claim 3 with the instrument failure, A5) is the PI's (D-106).

@@ -1,0 +1,41 @@
+{
+  "a_pass": false,
+  "b_share_rho_ge_0_9": 1.0,
+  "b_pass": true,
+  "c_pass": false,
+  "d": {
+    "shrout_fleiss_icc21": 0.2898,
+    "shrout_fleiss_icc31": 0.7148,
+    "sf_pass": 1.0,
+    "hand_icc_c1": 0.9090909090909091,
+    "hand_expected_c1": 0.9090909090909091,
+    "hand_icc_a1": 0.8571428571428572,
+    "hand_expected_a1": 0.8571428571428572,
+    "hand_pass": true,
+    "generic_max_abs_diff": 4.440892098500626e-16,
+    "generic_pass": 1.0,
+    "pass": true
+  },
+  "engineering_deterministic": true,
+  "engineering_nonfinite_values": 0,
+  "engineering_nonfinite_by_setting": {},
+  "levels": {
+    "white_balance": [
+      378.2235706048609,
+      807.7499388416859,
+      1300.5
+    ],
+    "exposure": [
+      0.1471,
+      0.2942,
+      0.4413
+    ],
+    "gamma": [
+      -0.10873333333333333,
+      -0.21746666666666667,
+      -0.3262
+    ]
+  },
+  "minutes": 5.968704903125763,
+  "verdict_pass": false
+}

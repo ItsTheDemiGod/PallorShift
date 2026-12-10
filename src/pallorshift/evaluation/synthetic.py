@@ -386,3 +386,37 @@ def make_confounded_cohort(n_per_stratum: int = 1000, n_strata: int = 4, strengt
     params["confounding_strength"] = strength
     params["capillary_share_by_stratum"] = [float(c) for c in shares]
     return df, params
+
+
+# ================================================================================================ Claim 3 phantoms
+def vessel_phantom(seed: int = RANDOM_SEED, size: int = 512, radius: int | None = None,
+                   depth_factor: float = 1.0, noise_sd: float = 4.0) -> tuple[np.ndarray, np.ndarray]:
+    """Synthetic uint8 RGB vessel phantom of registration v2 §11 (details fixed in its §14 K18): background
+    (190, 150, 140) + i.i.d. Gaussian noise SD 4; 20-40 dark cubic-Bezier vessels, depth U(10, 40) in G (0.25 x in R,
+    0.5 x in B), width U(1, 3) px with Gaussian cross-section SD width/2, overlaps combine by the maximum; tissue region
+    = disc of `radius` (default 230 at size 512, scaled with size). `depth_factor` rescales every depth while geometry
+    and noise stay fixed (§11(b)). Returns (rgb, region)."""
+    from scipy.ndimage import distance_transform_edt
+
+    rng = np.random.default_rng(seed)
+    radius = radius if radius is not None else int(round(230 * size / 512))
+    c = (size - 1) / 2.0
+    yy, xx = np.mgrid[:size, :size]
+    region = (yy - c) ** 2 + (xx - c) ** 2 <= radius ** 2
+    noise = rng.normal(0.0, noise_sd, (size, size, 3))
+    depth = np.zeros((size, size))
+    t = np.linspace(0, 1, int(8 * size))[:, None]
+    for _ in range(int(rng.integers(20, 41))):
+        r = radius * np.sqrt(rng.random(4))
+        a = 2 * np.pi * rng.random(4)
+        P = np.c_[c + r * np.sin(a), c + r * np.cos(a)]
+        curve = ((1 - t) ** 3 * P[0] + 3 * (1 - t) ** 2 * t * P[1] + 3 * (1 - t) * t ** 2 * P[2] + t ** 3 * P[3])
+        line = np.ones((size, size), bool)
+        iy, ix = np.clip(np.rint(curve).astype(int), 0, size - 1).T
+        line[iy, ix] = False
+        dist = distance_transform_edt(line)
+        d, w = rng.uniform(10, 40), rng.uniform(1, 3)
+        depth = np.maximum(depth, d * np.exp(-dist ** 2 / (2 * (w / 2) ** 2)))
+    depth *= depth_factor
+    rgb = np.array([190.0, 150.0, 140.0]) - depth[..., None] * np.array([0.25, 1.0, 0.5]) + noise
+    return np.clip(np.rint(rgb), 0, 255).astype(np.uint8), region

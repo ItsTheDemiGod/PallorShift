@@ -1,0 +1,4 @@
+noise_sd,a_gamma_strong_share_icc_ge_099,a_gamma_strong_min_icc,c_gaussian_blur_st1_h1_npairs_share_below,c_gaussian_blur_st3_frangi_density_share_below,c_downsample_st1_h1_npairs_share_below,c_downsample_st3_frangi_density_share_below
+4.0,0.375,-0.26798850585945977,1.0,0.0,1.0,0.0
+1.0,0.75,0.8861413253836548,1.0,0.0,1.0,0.0
+0.0,0.2916666666666667,0.9562483286373529,1.0,0.0,1.0,0.0

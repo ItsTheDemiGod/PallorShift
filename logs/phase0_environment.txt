@@ -1,4 +1,4 @@
-PallorShift environment check  2026-12-05T17:29:23
+PallorShift environment check  2026-12-10T19:45:19
 
 == describe_hardware() ==
 {

@@ -448,3 +448,23 @@
 - **Invalidated:** "factor 8 matches the Eyes-Defy / Girija-eye tissue scale" (ratio 4.9); "q75 matches Girija palm and
   eye compression" (they are q95; q75 is the nails); "LBP is order-based, so Tier 1" (skimage interpolates: Tier 2);
   "white balance perturbs every channel" (G gain is 1 in `perturbations.white_balance`).
+
+### 2026-12-10: CLAUDE.md split (PI decision; D-102)
+
+- CLAUDE.md (247,051 characters, 3,020 lines) split losslessly: ledger → `docs/DECISION_LEDGER.md`, changelog → this
+  file, archive → `docs/ARCHIVE_superseded_plans.md`, other sections → `docs/project_record/` (verbatim, tag
+  `claude-md-pre-split`). Check: 2,730 original non-blank lines, 0 missing. CLAUDE.md ≤ 40,000 characters
+  (`tests/test_claude_md_size.py`). A9 amendment line in `docs/PROJECT_COMMITMENTS.md`. Commit `0aa81cc`.
+
+### 2026-12-10: Phase 10 (Claim 3 build; §11 synthetic instrument validation FAILED; anchor not calibrated)
+
+- Step 1: registration §14 "Clarification before real data" K1-K18 (D-103), commit `8fce77b`, before any data.
+- Step 2: gudhi 3.13.0 pinned (D-104). Steps 3-4: `features/structural.py` (73 features, tier asserts),
+  `perturbations.gaussian_blur`, `downsample`, `floor_allowed`, `claim3_levels`; `synthetic.vessel_phantom`.
+- Step 5 (synthetic only): (a) FAILED for gamma (Tier 1 share ≥ 0.99: 0.917 / 0.667 / 0.375; 8-bit level merging,
+  homogeneous phantoms); (b) passed; (c) FAILED for Frangi density (rises under blur/downsampling: vessels widen);
+  (d) passed. One fix NOT used: a declared post hoc noise diagnostic shows no single change fixes either (D-105).
+- Step 6 not run (no real image opened); `scripts/phase10_anchor.py` written, never executed. Step 7: ≈ 86 h serial
+  for the real run (Eyes-Defy 10.1, Girija palm 72.3, eye 4.1). PI decision D-106.
+- **Invalidated:** "Tier 1 features are invariant (ICC ≥ 0.99) to the registered gamma maps on 8-bit images" (level
+  merging breaks it on noisy phantoms); "blur and downsampling lower Frangi vessel density" (they raise it).

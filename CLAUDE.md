@@ -25,26 +25,27 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
   covariate axis (Spisak test, D-004) and instrument axis (Locks 2024 labelled simulation, D-005) not run.
 - **Claim 3: chromatic features carry the shift; structural features carry the physiology.** Test of record:
   `docs/claim3_registration_v2.md`, FROZEN at `ccca847` (tag `claim3-v2-registration`): 2×2 feature family ×
-  shift family, crossover prediction, ICC robustness beside informativeness. Status: build + synthetic instrument
-  validation (Phase 10), then the real-data run.
+  shift family, crossover prediction, ICC robustness beside informativeness. Status: built (Phase 10), but the §11
+  synthetic instrument validation FAILED ((a) gamma, (c) Frangi density; D-105); no real data run; PI decision D-106.
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 9 (Claim 3 v2 registration + Collings paired-device analysis): ✅ COMPLETE (2026-12-10).
-  Registration frozen at `ccca847` (tag `claim3-v2-registration`).
-- **Last commit:** the commit "phase 9: Collings paired-device analysis" (hash in `git log`). Before it: `ccca847`
-  "phase 9: Claim 3 v2 registration (frozen)".
-- **Next action:** Claim 3 build: structural extractor, perturbation levels (anchor r = 1.636), §11 synthetic
-  instrument validation BEFORE any real image (D-101).
-- **Open PI decisions:** D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish);
-  D-053 (precision-aware reproduction check, Phase 8.1).
+- **Current phase:** 10 (Claim 3 build + §11 synthetic instrument validation): ❌ validation FAILED (2026-12-10).
+  Extractor (73 features) and perturbations built; (a) gamma and (c) Frangi density failed, (b) and (d) passed; the
+  one allowed fix NOT used; anchor (Step 6) NOT run; no real image opened (D-105).
+- **Last commit:** "phase 10: Claim 3 build, synthetic instrument validation FAILED (anchor not calibrated)" (hash in
+  `git log`). Before it: `8fce77b` (registration clarifications), `0aa81cc` (CLAUDE.md split).
+- **Next action:** PI decision D-106 (spend the one fix / PI-approved amendment / report the instrument failure).
+  No Claim 3 real-data work until then.
+- **Open PI decisions:** D-106 (Claim 3 after the instrument failure); D-012 (Claim 1b, deferred until after Claim 3
+  and the Claim 1 finish); D-053 (precision-aware reproduction check, Phase 8.1).
 - **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (outstanding
   repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown); D-083 (ImageHB and Hong data requests,
   awaiting reply).
-- **Blocked items:** none (D-020 resolved by D-072).
+- **Blocked items:** Claim 3 real-data run (on D-106).
 - **Dataset candidates awaiting action:** ImageHB and Hong et al. 2025 (requested 2026-12-10, D-083). Yakimov 2024
   audited: INCLUDED WITH RESTRICTIONS, not a Claim 3 site (D-087).
-- **Last updated:** 2026-12-10, Phase 9.
+- **Last updated:** 2026-12-10, Phase 10.
 
 ## LEDGER PROTOCOL (short form; full text in `docs/DECISION_LEDGER.md`; commitment A9)
 
@@ -65,8 +66,8 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - D-057 ⏳ Outstanding repairs on censoring-repaired Phase 4 numbers (CIs, ICI, benefit-forgone, C3-C5, dose-response).
 - D-063 ⏳ Girija "Dataset_zip" folder contents unknown (archive part answered: no predictions).
 - D-083 ⏳ ImageHB and Hong et al. 2025 data requests, awaiting reply.
-- D-101 ⏳ Claim 3 build: structural extractor, perturbation levels, §11 synthetic instrument validation.
-- BLOCKED: none.
+- D-106 ⏳ PI decision after the Claim 3 §11 instrument failure (D-105; one fix unused).
+- BLOCKED: Claim 3 real-data run, on D-106.
 
 ## PHASE CHECKLIST
 
@@ -101,9 +102,9 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - [x] ✅ Phase 9 — Claim 3 v2 registration frozen (`ccca847`, tag `claim3-v2-registration`); precision simulation;
   Collings paired-device analysis (D-094 to D-101; commit "phase 9: Collings paired-device analysis")
 - [x] ✅ CLAUDE.md split into compact memory + `docs/` (D-102; tag `claude-md-pre-split`)
-- [ ] ⏳ Claim 3 build — structural extractor (73 features, three tiers), perturbation levels, §11 instrument
-  validation on synthetic phantoms (D-101)
-- [ ] ⏳ Claim 3 run — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
+- [x] ❌ Phase 10 — Claim 3 build: extractor (73) + perturbations built; §11 synthetic validation FAILED ((a) gamma,
+  (c) Frangi density); fix unused; anchor not run (D-101, D-103 to D-106; commits `8fce77b`, "phase 10: …")
+- [ ] ⏳ Claim 3 run (blocked on D-106) — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
 - [ ] ⏳ Claim 1 finish — recompute bootstrap CIs, ICI, benefit-forgone on censoring-repaired numbers; fold-repeat
   Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE evidential bounds
 - [ ] ⏳ Claim 2 — definition axis (incl. Girija stated-vs-implemented label); Spisak partial confounder test
@@ -212,7 +213,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - `docs/repair_log.md` — every repair decision.
 - `docs/prior_art_v1.md`, `docs/prior_art_v2_decomposition.md`, `docs/source_verification_v1.md` — prior art,
   verified citations, Jung Thm 4.1 verdict, persistent-homology proof (three tiers).
-- `docs/phase_reports/` — one report per phase; `docs/evidence/` — local-only screenshots.
+- `docs/phase_reports/` — one report per phase (latest `phase10_claim3_build.md`); `docs/evidence/` — local-only screenshots.
 - `docs/project_record/` (moved verbatim from CLAUDE.md at the split):
   - `project.md`, `research_thesis.md` — project framing and thesis;
   - `the_three_claims_under_test.md` — full claim wording, Claim 1b registration text, invariance tiers;

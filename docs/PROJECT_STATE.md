@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-10, Phase 9 (Claim 3 v2 registration frozen at `ccca847`, tag `claim3-v2-registration`; Collings paired-device analysis).** Read this at the start of every session,
+**Last updated: 2026-12-10, Phase 10 (Claim 3 build; §11 synthetic instrument validation FAILED, D-105; PI decision D-106).** Read this at the start of every session,
 after `CLAUDE.md` (STATUS BOARD, PHASE CHECKLIST) and `docs/DECISION_LEDGER.md` (moved out of CLAUDE.md 2026-12-10, D-102), which are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -19,7 +19,7 @@ corrupt colour. Structural and morphological features should carry the physiolog
 | **1** | Calibration transfers worse than discrimination, and the field's metrics are blind to it | Tested in part: prior-shift axis confirmed; strong-chromatic-shift prediction FAILED |
 | **1b** | A paired per-image score-displacement decomposition (Δ = α + β·s + ε) predicts in advance whether a shift is calibration-only or ranking-degrading, and predicts ΔAUROC and (a, b) | Registered, data-derived, UNTESTED; generalised method FAILED its own synthetic validation |
 | **2** | The label instrument is part of the domain (covariate, label and concept shift are distinct) | Definition axis partly shown; covariate and instrument axes not yet run |
-| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested; v2 registration FROZEN (Phase 9); build + synthetic instrument validation next |
+| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested; registration FROZEN; Phase 10 instrument validation FAILED (D-105); PI decision D-106 |
 
 ---
 
@@ -129,6 +129,11 @@ corrupt colour. Structural and morphological features should carry the physiolog
   Eyes-Defy conjunctiva and Girija palm; MDE80 Δ ≈ 0.05-0.08 (Eyes-Defy), 0.02-0.04 (Girija palm). Synthetic
   instrument validation (§11) before any real image. Collings device ICC(A,1) 0.21 vs ICC(C,1) 0.52: the chromatic
   side shifts in level more than in rank under a real device change (D-100).
+- **Phase 10 (D-101 to D-106): built, validation FAILED.** Structural extractor (73 features) and the
+  resolution/compression perturbations implemented after 18 clarifications (§14 K1-K18, D-103). §11 synthetic
+  validation: (a) FAILED for gamma (8-bit level merging; Tier 1 share ≥ 0.99 only 0.375 at strong), (c) FAILED for
+  Frangi density (blur widens vessels, so density rises), (b) and (d) passed. The one fix was NOT used; anchor not
+  calibrated; no real image opened. Real run ≈ 86 h serial. **Next: PI decision D-106.**
 - Sites: conjunctiva, palm, nail bed. **Tongue dropped** (no dataset).
 - Structural features must have their invariance tier (1/2/3) pre-specified before anything is computed.
 - Power at real sizes: label-dependent Claim 3 is untestable (≤ 0.27 at slope 0.7). The label-free feature-stability
@@ -247,7 +252,7 @@ against Claim 1's strong form (CLAUDE.md D-016).
 The PHASE CHECKLIST in CLAUDE.md is the current version of this list. **Since 2026-12-10 (D-069) the order is:** Claim 3
 v2 registration → Claim 3 build and run → Claim 1 finish (repaired CIs/ICI/benefit-forgone, fold-repeat dose-response,
 ECE bounds) → Claim 2 → Claim 1b decision → reproductions → synthesis (one paper, D-070) → derived screening pipeline.
-Phase 9 completed the registration; next is the Claim 3 build (D-101). The text below is the superseded Phase 8.2
+Phase 9 completed the registration; Phase 10 built the instrument but its §11 validation FAILED (D-105); next is the PI decision D-106. The text below is the superseded Phase 8.2
 wording, kept for the record.
 
 1. **Phase 8.5:** screen the three dataset leads with the Phase 2 protocol; run the full B1 audit on Girija's palm and

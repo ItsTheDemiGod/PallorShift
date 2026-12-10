@@ -1,0 +1,10 @@
+run,perturbation,level,n_features,share_ge_099,min_icc_a1,pass
+provisional,exposure,mild,24,1.0,1.0,True
+provisional,exposure,moderate,24,1.0,1.0,True
+provisional,exposure,strong,24,1.0,1.0,True
+provisional,gamma,mild,24,0.9166666666666666,0.9846828779453473,False
+provisional,gamma,moderate,24,0.6666666666666666,0.28100948979396606,False
+provisional,gamma,strong,24,0.375,-0.26798850585945977,False
+provisional,white_balance,mild,24,1.0,1.0,True
+provisional,white_balance,moderate,24,1.0,1.0,True
+provisional,white_balance,strong,24,1.0,1.0,True

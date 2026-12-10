@@ -1259,7 +1259,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   devices, EI only, whole-pipeline shift)
 - Status history: 2026-12-10 🔄 Phase 9; 2026-12-10 ✅ Phase 9
 
-### D-101 ⏳ OPEN — Claim 3 build: structural extractor, perturbation levels (anchor r = 1.636), §11 instrument validation
+### D-101 ❌ FAILED — Claim 3 build: structural extractor, perturbation levels (anchor r = 1.636), §11 instrument validation
 - Decided: 2026-12-10 · By: PI (D-069 order) · Phase: 9 (recorded); next phase
 - Earlier: —
 - Now: implement exactly the frozen registration (§4 features, §5 levels calibrated on Eyes-Defy clean tissue, §11
@@ -1268,7 +1268,10 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Supersedes: — · Superseded by: —
 - Evidence: docs/claim3_registration_v2.md §4, §5, §11
 - Outcome: pending
-- Status history: 2026-12-10 ⏳ Phase 9
+- Status history: 2026-12-10 ⏳ Phase 9; 2026-12-10 ❌ Phase 10 (validation gate failed, D-105)
+- 2026-12-10 (Phase 10): built: `features/structural.py` (73 features, tier asserts), `perturbations.gaussian_blur`,
+  `downsample`, `floor_allowed`, `claim3_levels`; §11 validation FAILED (D-105); anchor not calibrated; PI decision
+  D-106. Status ❌ (the build's validation gate failed).
 
 ### D-102 ✅ DONE — CLAUDE.md split into a compact working memory plus docs/ files, lossless (tag claude-md-pre-split); size limit 40,000 characters enforced by test
 - Decided: 2026-12-10 · By: PI · Phase: 10 (addendum, run before Step 0)
@@ -1300,6 +1303,47 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: in force. Declared (A3): the structural-extractor and perturbation code was drafted in the working tree
   while this entry was being written, before its commit; no data of any kind was opened
 - Status history: 2026-12-10 ✅ Phase 10
+
+### D-104 ✅ DONE — Claim 3 build dependencies installed and pinned
+- Decided: 2026-12-10 · By: Claude Code, declared (registration §4.2 names the libraries) · Phase: 10
+- Earlier: gudhi not installed ("installed and pinned in the build phase")
+- Now: gudhi 3.13.0 installed and pinned in `requirements.txt`; already pinned: scikit-image 0.26.0, scipy 1.18.1,
+  pillow 13.0.0; `scripts/verify_environment.py` re-run (CUDA matmul PASSED)
+- Why: registration §4.2
+- Supersedes: — · Superseded by: —
+- Evidence: `requirements.txt`; `logs/phase0_environment.txt`
+- Outcome: in force
+- Status history: 2026-12-10 ✅ Phase 10
+
+### D-105 ❌ FAILED — Claim 3 §11 synthetic instrument validation
+- Decided: 2026-12-10 · By: Claude Code, declared (registered rule applied) · Phase: 10
+- Earlier: registration §11 required (a)-(d) to pass before any real image
+- Now: (a) FAILED for gamma (share of Tier 1 ICC(A,1) ≥ 0.99: 0.917 / 0.667 / 0.375 vs ≥ 0.95; white balance and
+  exposure 1.000); (b) PASSED (ρ = 1.0, 50/50); (c) FAILED for `st3_frangi_density` (rises in 100% of phantoms under
+  k = 8 and σ = 3.5; `st1_h1_npairs` falls in 100%); (d) PASSED. Thresholds not changed. The one allowed fix was NOT
+  used: a declared post hoc diagnostic shows no single phantom-noise change fixes either failure, and the Frangi
+  expectation is physically wrong (blur widens vessels), not a bug
+- Why: registered rule (§11): no real data until the instrument passes
+- Supersedes: — · Superseded by: —
+- Evidence: docs/claim3_registration_v2.md §14 (Phase 10 Step 5 entry); `results/tables/phase10_validation_*.csv`;
+  `logs/phase10_validation_provisional.json`; `results/tables/phase10_posthoc_noise_diagnostic.csv`;
+  docs/phase_reports/phase10_claim3_build.md
+- Outcome: Step 6 (anchor calibration) NOT run; no real image opened in Phase 10; decision D-106
+- Status history: 2026-12-10 ❌ Phase 10
+
+### D-106 ⏳ OPEN — PI decision after the §11 instrument failure (one fix unused)
+- Decided: — (open) · By: PI · Phase: 10
+- Earlier: D-101 (build) expected to end with anchored levels and a validated instrument
+- Now: options for the PI: (1) spend the one registered fix on one cause, knowing the other check still fails; (2) a
+  PI-approved amendment (C1/A3) of the (a) criterion for compressive gamma (8-bit level merging) and/or of the (c)
+  expectation for Frangi density, declared as post-failure; (3) report Claim 3 with the instrument failure (A5), no
+  real-data verdict. Information for the decision: synthetic compute estimate for the real run ≈ 86 h serial
+  (Eyes-Defy 10.1 h, Girija palm 72.3 h, Girija eye 4.1 h; 32 logical cores, parallel workers available)
+- Why: §11 and the phase rule give the decision to the PI
+- Supersedes: — · Superseded by: —
+- Evidence: D-105; docs/phase_reports/phase10_claim3_build.md §5, §7
+- Outcome: pending
+- Status history: 2026-12-10 ⏳ Phase 10
 
 ### Unsourced — PI to confirm
 

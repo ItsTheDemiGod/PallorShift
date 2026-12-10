@@ -1,0 +1,5 @@
+perturbation,magnitude,feature,share_below_clean,median_ratio,pass
+downsample,8.0,st1_h1_npairs,1.0,0.011209225450783459,True
+downsample,8.0,st3_frangi_density,0.0,1.4785318769774447,False
+gaussian_blur,3.5,st1_h1_npairs,1.0,0.006660106355905251,True
+gaussian_blur,3.5,st3_frangi_density,0.0,1.8752856839566685,False

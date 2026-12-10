@@ -311,3 +311,12 @@ resolution.
   green LBP moved Tier 1 → Tier 2 before the freeze; Collings script re-run once after the freeze for §10(i) CIs (§14).
 - **A7, declared:** D-098, Phase 8.6 H-DEF P2 was tautological (origin: the planning brief). Detail:
   `docs/phase_reports/phase9_claim3_registration.md` §5.
+
+### CLAUDE.md split (D-102) and Phase 10 (Claim 3 build; §11 validation FAILED), 2026-12-10
+- Verified: A1, A2/B11, A4 (no new claim), A5 (validation failure at full weight; fix not spent to chase a pass), A8,
+  A9 (ledger moved to `docs/DECISION_LEDGER.md`; D-102 to D-106; D-101 ❌), B1-B12 (no dataset touched; no real image
+  opened), C1 (no threshold, feature or rule changed).
+- **A3, declared:** code drafted before the clarification commit (no data opened); post hoc noise diagnostic and the
+  `noise_sd` phantom argument; timing phantoms at real sizes are not part of the verdict; Step 6 not run. Detail:
+  `docs/phase_reports/phase10_claim3_build.md` §2, §5, §10.
+- **A7, declared:** none new.
