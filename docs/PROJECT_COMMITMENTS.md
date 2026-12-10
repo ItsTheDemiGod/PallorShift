@@ -59,6 +59,7 @@ changed position gets a new entry, and the old one is marked SUPERSEDED with a
 pointer. Each phase adds its decisions at its start and updates their status at
 its end, before its commit. A phase is not complete until the ledger, phase
 checklist and status board are current.
+2026-12-10, PI decision: the ledger's location moved from CLAUDE.md to docs/DECISION_LEDGER.md because CLAUDE.md exceeded the context limit. The rule is otherwise unchanged.
 
 ## Part B — Dataset correctness policy
 

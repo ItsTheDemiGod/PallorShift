@@ -1,7 +1,7 @@
 # PallorShift: project state (handoff document)
 
 **Last updated: 2026-12-10, Phase 9 (Claim 3 v2 registration frozen at `ccca847`, tag `claim3-v2-registration`; Collings paired-device analysis).** Read this at the start of every session,
-after `CLAUDE.md`, whose top sections (STATUS BOARD, PHASE CHECKLIST, DECISION LEDGER) are the current state of every
+after `CLAUDE.md` (STATUS BOARD, PHASE CHECKLIST) and `docs/DECISION_LEDGER.md` (moved out of CLAUDE.md 2026-12-10, D-102), which are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
 
@@ -36,7 +36,7 @@ corrupt colour. Structural and morphological features should carry the physiolog
   - **A6** pipeline derived, not assumed;
   - **A7** own errors reported;
   - **A8** scope = the three claims (side questions are parked);
-  - **A9** decision ledger: every decision and change of position recorded in CLAUDE.md, never deleted or silently
+  - **A9** decision ledger: every decision and change of position recorded in `docs/DECISION_LEDGER.md` (in CLAUDE.md until 2026-12-10), never deleted or silently
     edited;
   - **B1-B12** dataset correctness: audit before build; repair the repairable; never impute the outcome; a dataset
     excluded from analysis may still be evidence (B6); report each defect's cost; masking mandatory; proceed on
