@@ -67,3 +67,17 @@ def test_precision_helpers():
                           "share_ci_above_0": [.02, .4, .9, 1.0]})
     assert m.mde80(cells) == pytest.approx(0.02 + 0.4 / 0.5 * 0.03)
     assert np.isnan(m.mde80(cells.assign(share_ci_above_0=[0, .1, .2, .3])))
+
+
+def test_bland_altman_and_threshold_helpers():
+    from pallorshift.evaluation.device_agreement import bland_altman, sens_spec, youden_threshold
+    ba = bland_altman([1, 2, 3, 4], [2, 4, 4, 6])  # differences 1, 2, 1, 2
+    assert ba["bias"] == pytest.approx(1.5) and ba["sd_diff"] == pytest.approx(np.std([1, 2, 1, 2], ddof=1))
+    assert ba["loa_high"] == pytest.approx(1.5 + 1.96 * ba["sd_diff"])
+    x, y = np.array([1, 2, 3, 4, 5, 6]), np.array([1, 1, 1, 0, 0, 0])
+    assert youden_threshold(x, y) == pytest.approx(3.5)  # perfect split, positive below
+    assert youden_threshold(-x, y, positive_below=False) == pytest.approx(-3.5)
+    s = sens_spec(x, y, 2.5)
+    assert (s["sens"], s["spec"]) == (pytest.approx(2 / 3), 1.0) and s["sens_ci_low"] < 2 / 3 < s["sens_ci_high"]
+    # tie in J broken toward higher sensitivity: x = [1,2,3,4], y = [1,0,1,0]: t=1.5 (J .5) and t=3.5 (J .5)
+    assert youden_threshold([1, 2, 3, 4], [1, 0, 1, 0]) == pytest.approx(3.5)

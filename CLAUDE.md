@@ -2,13 +2,13 @@
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 9 (Claim 3 v2 registration + Collings paired-device analysis): 🔄 registration FROZEN
-  (tag `claim3-v2-registration`); Collings analysis next (2026-12-10).
-- **Last commit:** the commit "phase 8.6: Yakimov audit, Girija deferral-label test, palm exclusions, Collings re-check,
-  radiomics prior art" (hash in `git log`). Before it: `3d0ea90` "phase 8.5: …".
-- **Next action:** Claim 3 v2 registration (D-068 design, D-081 primary analysis), after the PI confirms sites and
-  label use (D-093).
-- **Open PI decisions:** D-093 (Claim 3 site list and label use after Phase 8.6); D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish);
+- **Current phase:** 9 (Claim 3 v2 registration + Collings paired-device analysis): ✅ COMPLETE (2026-12-10).
+  Registration frozen at `ccca847` (tag `claim3-v2-registration`).
+- **Last commit:** the commit "phase 9: Collings paired-device analysis" (hash in `git log`). Before it: `ccca847`
+  "phase 9: Claim 3 v2 registration (frozen)".
+- **Next action:** Claim 3 build: structural extractor, perturbation levels (anchor r = 1.636), §11 synthetic
+  instrument validation BEFORE any real image (D-101).
+- **Open PI decisions:** D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish);
   D-053 (precision-aware reproduction check, Phase 8.1).
 - **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (outstanding
   repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown); D-083 (ImageHB and Hong data requests,
@@ -16,7 +16,7 @@
 - **Blocked items:** none (D-020 resolved by D-072).
 - **Dataset candidates awaiting action:** ImageHB and Hong et al. 2025 (requested 2026-12-10, D-083). Yakimov 2024
   audited: INCLUDED WITH RESTRICTIONS, not a Claim 3 site (D-087).
-- **Last updated:** 2026-12-10, Phase 8.6.
+- **Last updated:** 2026-12-10, Phase 9.
 
 ## LEDGER PROTOCOL
 
@@ -64,9 +64,11 @@ section or quotes the anchor where that matters.)
   (D-074 to D-078; commit "phase 8.5: …")
 - [x] ✅ Phase 8.6 — Yakimov audit (INCLUDED WITH RESTRICTIONS, gate INFEASIBLE); H-DEF SUPPORTED; Girija palm/eye
   exclusion manifests; Collings re-check; radiomics prior art (D-079 to D-093; commit "phase 8.6: …")
-- [ ] ⏳ Claim 3 v2 registration (D-068 design, D-081 primary analysis; PI confirmation D-093)
-- [ ] ⏳ Claim 3 build and run — structural extractor with three-tier invariance stratification; 2×2 feature family ×
-  shift family with the crossover prediction; informativeness check on Eyes-Defy; real shifts
+- [x] ✅ Phase 9 — Claim 3 v2 registration frozen (`ccca847`, tag `claim3-v2-registration`); precision simulation;
+  Collings paired-device analysis (D-094 to D-101; commit "phase 9: Collings paired-device analysis")
+- [ ] ⏳ Claim 3 build — structural extractor (73 features, three tiers), perturbation levels, §11 instrument
+  validation on synthetic phantoms (D-101)
+- [ ] ⏳ Claim 3 run — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
 - [ ] ⏳ Claim 1 finish — recompute bootstrap CIs, ICI, benefit-forgone on censoring-repaired numbers; fold-repeat
   Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE evidential bounds
 - [ ] ⏳ Claim 2 — definition axis (incl. Girija stated-vs-implemented label); Spisak partial confounder test
@@ -1297,16 +1299,36 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   24, Tier 2 20, Tier 3 29); MDE80 Δ ≈ 0.05-0.08 (Eyes-Defy), 0.02-0.04 (Girija palm). D-068 and D-081 stay ✅
   (implemented here); no Claim 3 test-of-record entry was still active to supersede (D-024 ⛔ since Phase 8.5)
 - Status history: 2026-12-10 🔄 Phase 9; 2026-12-10 ✅ Phase 9 (frozen)
+- 2026-12-10 (Phase 9 close-out): Claim 3 v2 registration frozen at `ccca847`, tag `claim3-v2-registration`
+  (pushed). Post-freeze notes go only to its §14 deviations log.
 
-### D-100 🔄 IN PROGRESS — Collings paired-device analysis per registration §10, run after the freeze
+### D-100 ✅ DONE — Collings paired-device analysis per registration §10, run after the freeze
 - Decided: 2026-12-10 · By: PI · Phase: 9
 - Earlier: Phase 8.6 descriptive aggregates (post hoc, declared)
 - Now: device agreement, threshold transfer, model transfer; device-mean ratio = §5 photometric anchor
 - Why: D-096
 - Supersedes: — · Superseded by: —
-- Evidence: PI decision in planning chat, 2026-12-10
+- Evidence: PI decision in planning chat, 2026-12-10; docs/phase_reports/phase9_claim3_registration.md §4;
+  `results/tables/phase9_collings_*.csv`
+- Outcome: n = 94, anaemia Hb < 110 g/L (38). ICC(A,1) 0.205 (0.156-0.257), ICC(C,1) 0.524 (0.440-0.600), Spearman
+  0.749; Bland-Altman bias iPhone − LX5 +11.94 (10.59-13.30), LoA −0.99 to +24.87. **Device-mean ratio r = 1.636
+  (1.573-1.703) = the registration §5.1 photometric anchor.** LX5 Youden threshold 17.95 transferred to iPhone:
+  sensitivity 0.684 → 0.132 (5/38), specificity 0.839 → 1.000. LX5 logistic model on iPhone: AUROC 0.819 → 0.817,
+  joint a +1.71 (1.03-2.66), b 0.46 (0.28-0.71). The Claim 1 signature (calibration and threshold fail, AUROC holds)
+  on a real paired device shift; supporting published measurement only (B11: n 94, haemato-oncology, 2013-era
+  devices, EI only, whole-pipeline shift)
+- Status history: 2026-12-10 🔄 Phase 9; 2026-12-10 ✅ Phase 9
+
+### D-101 ⏳ OPEN — Claim 3 build: structural extractor, perturbation levels (anchor r = 1.636), §11 instrument validation
+- Decided: 2026-12-10 · By: PI (D-069 order) · Phase: 9 (recorded); next phase
+- Earlier: —
+- Now: implement exactly the frozen registration (§4 features, §5 levels calibrated on Eyes-Defy clean tissue, §11
+  synthetic validation BEFORE any real image); install and pin gudhi
+- Why: next step of D-069
+- Supersedes: — · Superseded by: —
+- Evidence: docs/claim3_registration_v2.md §4, §5, §11
 - Outcome: pending
-- Status history: 2026-12-10 🔄 Phase 9
+- Status history: 2026-12-10 ⏳ Phase 9
 
 ### Unsourced — PI to confirm
 
@@ -1423,6 +1445,8 @@ cross-population failure is therefore not more data or a new body site, but chan
   costly one at screening thresholds, while the intercept component driven by local prevalence and label definition
   dominates the harm. Note that Hong et al. excluded shape features, so geometric and morphological features remain
   entirely unexamined in this literature.
+  *2026-12-10 (Phase 9, D-099): the test of record is now `docs/claim3_registration_v2.md`, frozen at `ccca847`
+  (tag `claim3-v2-registration`).*
   *2026-12-10 (D-068): the test design below is SUPERSEDED by the PI's redesign (2×2 feature family × shift family,
   crossover prediction, informativeness check, real shifts); the v2 registration is the next phase. Kept as the record.*
   *Test of record (settled Phase 5b):* the difference in |slope − 1| between the blocks, `d_slope_departure` =
@@ -1976,6 +2000,9 @@ src/pallorshift/evaluation/decomposition.py  Phase 8: Claim 1b formulas, MC fall
 docs/claim1b_registration_v2.md         Phase 8.1 registration (generalised method, D1-D4, success threshold)
 scripts/phase8_1_repairs.py             Phase 8.1 repairs (censoring refit; frozen model + held-out sensitivity)
 scripts/phase8_decomposition.py         Phase 8: gate | assumptions (C1-C9 on Phase 4 data)
+docs/claim3_registration_v2.md          Phase 9: Claim 3 v2 registration (frozen at ccca847, tag claim3-v2-registration)
+src/pallorshift/evaluation/device_agreement.py  Phase 9: ICC(A,1)/(C,1), Bland-Altman, Youden threshold transfer
+scripts/phase9_precision.py, scripts/phase9_collings.py   Phase 9: precision simulation (synthetic); Collings analysis
 docs/source_verification_v1.md          Phase 7.1 full-text source verification (Jung Thm 4.1 verdict, PH proof, three tiers)
 docs/PROJECT_COMMITMENTS.md             standing commitments A1-A8, B1-B12, C1-C3 + adherence log
 docs/PROJECT_STATE.md                   Phase 8.2 handoff: self-contained project state; read at session start, update every phase
@@ -2909,6 +2936,23 @@ Not parked (they bear on the claims), recorded here only to prevent double entry
 - **Invalidated:** "Yakimov nails can be a labelled Claim 3 site" (gate INFEASIBLE); "Yakimov may hold repeat captures"
   (one image each); "Yakimov images are JPEG" (PNG); "Collings is unreadable / CC0 unverified" (CC0, paired device
   EI); "the CDSCO FAQ mentions the copper-sulphate test" (it gives only Hb ≥ 12.5 g/dL).
+
+### 2026-12-10: Phase 9 (Claim 3 v2 registration, frozen; Collings paired-device analysis)
+
+- Step 1 (ledger first): D-093 closed; D-094 sites (Eyes-Defy conjunctiva and Girija palm primary, Girija eye
+  secondary, Yakimov out); D-095 Girija class for the relative check with a verbatim caveat; D-096 Collings as
+  supporting evidence; D-097 Yakimov to Claim 2's definition axis; D-098 A7 (H-DEF P2 tautological; dated line on
+  D-089).
+- Step 2 (synthetic only): `scripts/phase9_precision.py`; MDE80 of Δ median ICC ≈ 0.05-0.08 at n = 217, 0.02-0.04 at
+  n = 1,368 (ρ 0.5-0.9). ICC helpers `src/pallorshift/evaluation/device_agreement.py` (reproduce Shrout & Fleiss 1979).
+- Steps 3-4: `docs/claim3_registration_v2.md` frozen at `ccca847`, tag `claim3-v2-registration`, pushed before any
+  Claim 3 feature on a real image. Structural family 73 (Tier 1 24, Tier 2 20, Tier 3 29) on sRGB green; crossover
+  decision rule at the strong level on both primary sites; §11 synthetic instrument validation first.
+- Step 5: `scripts/phase9_collings.py` (after the freeze): AUROC unchanged across devices (0.82), calibration and
+  threshold broken (a +1.71, b 0.46; sensitivity 0.68 → 0.13); r = 1.636 is the photometric anchor (D-100).
+- **Invalidated:** "factor 8 matches the Eyes-Defy / Girija-eye tissue scale" (ratio 4.9); "q75 matches Girija palm and
+  eye compression" (they are q95; q75 is the nails); "LBP is order-based, so Tier 1" (skimage interpolates: Tier 2);
+  "white balance perturbs every channel" (G gain is 1 in `perturbations.white_balance`).
 
 ## ARCHIVE — superseded plans (verbatim, do not act on)
 

@@ -298,3 +298,15 @@ resolution.
   verdict changed. Detail: `docs/phase_reports/phase8_6_inputs_for_claim3.md` §1 run record and §8.
 - **A7, declared:** none new. Phase 8.5's "Yakimov licence NOT VERIFIED" and "Collings CC0 not verified" are resolved
   (CC0 both), with their verdicts unchanged in kind.
+
+### Phase 9 (Claim 3 v2 registration, frozen; Collings paired-device analysis), 2026-12-10
+- Verified: A1 (Claim 3 MDE simulated before any data; every Collings number with a CI), A2/B11, A4 (no new claim),
+  A5 (Collings reported in full, including partial ranking change), A6 (n/a), A8, A9 (D-093 closed; D-094 to D-100 at
+  start; D-099, D-100 ✅ and D-101 ⏳ at close), B1-B6, B8 (registration keeps colour inside the tissue mask), B9/B10/B12,
+  C1 (Claim 3 wording unchanged), C2-C3.
+- **A3, declared:** prompt anchors checked and not as stated (native/Girija-eye ratio 4.9, not 8; q75 is the Girija
+  nails, palm/eye are q95); green first-order statistics, mask geometry and green features under white balance kept
+  out of the structural contrast; chromatic read at native resolution on the combined mask; blur levels chosen;
+  green LBP moved Tier 1 → Tier 2 before the freeze; Collings script re-run once after the freeze for §10(i) CIs (§14).
+- **A7, declared:** D-098, Phase 8.6 H-DEF P2 was tautological (origin: the planning brief). Detail:
+  `docs/phase_reports/phase9_claim3_registration.md` §5.

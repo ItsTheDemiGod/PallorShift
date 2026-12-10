@@ -384,3 +384,11 @@ not replaced.
 ## 14. Deviations log
 
 (empty at freeze)
+
+- **2026-12-10 (Phase 9 Step 5, after the freeze at `ccca847`):** §10 run as `scripts/phase9_collings.py`.
+  (1) First run gave bootstrap CIs only for ICCs, Spearman, bias and ratio; §10(i) asks for bootstrap CIs on every
+  statistic, so the script was corrected and re-run, adding them for the SD of differences, the limits of agreement and
+  the two device means. No estimate changed. (2) Addition, descriptive: the slope-fixed calibration-in-the-large is
+  reported beside the joint (a, b). (3) Not pre-specified, therefore not computed: a paired test of the device AUROC
+  difference; the two AUROCs are reported with separate CIs only. (4) **§5.1 anchor r = 1.6356 (bootstrap 95% CI
+  1.5725-1.7030)**; the strong photometric levels are calibrated to it in the build phase.

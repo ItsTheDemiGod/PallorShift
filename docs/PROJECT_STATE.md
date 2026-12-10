@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-10, Phase 8.6 (Yakimov audit, Girija deferral-label test, palm/eye exclusions, Collings, radiomics prior art).** Read this at the start of every session,
+**Last updated: 2026-12-10, Phase 9 (Claim 3 v2 registration frozen at `ccca847`, tag `claim3-v2-registration`; Collings paired-device analysis).** Read this at the start of every session,
 after `CLAUDE.md`, whose top sections (STATUS BOARD, PHASE CHECKLIST, DECISION LEDGER) are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -19,7 +19,7 @@ corrupt colour. Structural and morphological features should carry the physiolog
 | **1** | Calibration transfers worse than discrimination, and the field's metrics are blind to it | Tested in part: prior-shift axis confirmed; strong-chromatic-shift prediction FAILED |
 | **1b** | A paired per-image score-displacement decomposition (Δ = α + β·s + ε) predicts in advance whether a shift is calibration-only or ranking-degrading, and predicts ΔAUROC and (a, b) | Registered, data-derived, UNTESTED; generalised method FAILED its own synthetic validation |
 | **2** | The label instrument is part of the domain (covariate, label and concept shift are distinct) | Definition axis partly shown; covariate and instrument axes not yet run |
-| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested; the project's only clean novelty; next in sequence |
+| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested; v2 registration FROZEN (Phase 9); build + synthetic instrument validation next |
 
 ---
 
@@ -70,6 +70,10 @@ corrupt colour. Structural and morphological features should carry the physiolog
 - **FAILED (pre-registered):** strong chromatic shift was expected to leave AUROC intact. On Eyes-Defy at
   dataset-scale magnitude it did not: ΔAUROC white balance −0.133, illuminant −0.309, exposure −0.152, melanin −0.105
   (gamma −0.027 [−0.076, +0.024] the exception). Beyond that scale the ranking inverted.
+- **Real paired device shift (Phase 9, Collings 2016, n = 94; published measurements, supporting only):** a
+  logistic model on palpebral EI fitted on the LX5 and applied to the iPhone 5S kept AUROC (0.819 → 0.817) but lost
+  calibration (joint a +1.71 [1.03, 2.66], b 0.46 [0.28, 0.71]); the transferred threshold's sensitivity fell 0.684 →
+  0.132. Limits: one haemato-oncology centre, two 2013-era devices, one chromatic summary, whole-pipeline shift.
 - **Calibration-only harm,** Eyes-Defy: up to 338 [291, 378] net true positives per 1,000 forgone (white balance 2×).
 - PI decision: Claim 1 is NOT reformulated; it is reported as tested, and Claim 1b is added.
 - Novelty: the concept is established in clinical prediction (Davis 2017; Steyerberg & Vergouwe 2014; Van Calster).
@@ -117,7 +121,14 @@ corrupt colour. Structural and morphological features should carry the physiolog
   eye 1,370 (D-090). Collings: paired LX5/iPhone erythema index, chromatic-only supporting evidence if the PI agrees
   (D-091). Prior art: no SAME QUESTION; novelty narrowed to the crossed photometric × resolution/compression design on
   a pallor site, beside informativeness (D-092). Wemyss V46 read by the PI: motivation, not competing (D-085).
-  **Open:** D-093 (PI confirms sites and label use), then the v2 registration.
+  D-093 closed in Phase 9 (D-094 to D-097).
+- **Phase 9: registration v2 FROZEN** (`docs/claim3_registration_v2.md`, `ccca847`, tag `claim3-v2-registration`).
+  Structural family 73 features on sRGB green (Tier 1 24, Tier 2 20, Tier 3 29); photometric (white balance,
+  exposure, gamma; strong level anchored to the Collings device-mean ratio r = 1.636) × resolution/compression (blur,
+  downsample k 2/4/8, JPEG 90/75/50); ICC(A,1) primary; CONFIRMED only if Δ_photo > 0 and Δ_res < 0 on both
+  Eyes-Defy conjunctiva and Girija palm; MDE80 Δ ≈ 0.05-0.08 (Eyes-Defy), 0.02-0.04 (Girija palm). Synthetic
+  instrument validation (§11) before any real image. Collings device ICC(A,1) 0.21 vs ICC(C,1) 0.52: the chromatic
+  side shifts in level more than in rank under a real device change (D-100).
 - Sites: conjunctiva, palm, nail bed. **Tongue dropped** (no dataset).
 - Structural features must have their invariance tier (1/2/3) pre-specified before anything is computed.
 - Power at real sizes: label-dependent Claim 3 is untestable (≤ 0.27 at slope 0.7). The label-free feature-stability
@@ -236,7 +247,8 @@ against Claim 1's strong form (CLAUDE.md D-016).
 The PHASE CHECKLIST in CLAUDE.md is the current version of this list. **Since 2026-12-10 (D-069) the order is:** Claim 3
 v2 registration → Claim 3 build and run → Claim 1 finish (repaired CIs/ICI/benefit-forgone, fold-repeat dose-response,
 ECE bounds) → Claim 2 → Claim 1b decision → reproductions → synthesis (one paper, D-070) → derived screening pipeline.
-The text below is the superseded Phase 8.2 wording, kept for the record.
+Phase 9 completed the registration; next is the Claim 3 build (D-101). The text below is the superseded Phase 8.2
+wording, kept for the record.
 
 1. **Phase 8.5:** screen the three dataset leads with the Phase 2 protocol; run the full B1 audit on Girija's palm and
    nail images (label-free use only).

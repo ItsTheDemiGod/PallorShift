@@ -58,3 +58,49 @@ def bootstrap_weights(n: int, n_boot: int, rng) -> np.ndarray:
     """(n_boot, n) participant-level bootstrap counts (each row sums to n)."""
     idx = rng.integers(0, n, (n_boot, n))
     return np.stack([np.bincount(r, minlength=n) for r in idx]).astype(float)
+
+
+def bland_altman(a, b) -> dict:
+    """Bland-Altman for paired measurements; difference = b - a. Bias t-interval and the Bland & Altman (1999)
+    approximate SE of each 95% limit of agreement, sqrt(3 s^2 / n)."""
+    from scipy import stats
+
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = b - a
+    n, bias, sd = len(d), d.mean(), d.std(ddof=1)
+    t = stats.t.ppf(0.975, n - 1)
+    se_bias, se_loa = sd / np.sqrt(n), np.sqrt(3 * sd ** 2 / n)
+    lo, hi = bias - 1.96 * sd, bias + 1.96 * sd
+    return {"n": n, "bias": bias, "sd_diff": sd, "bias_ci_low": bias - t * se_bias, "bias_ci_high": bias + t * se_bias,
+            "loa_low": lo, "loa_high": hi, "loa_low_ci": (lo - t * se_loa, lo + t * se_loa),
+            "loa_high_ci": (hi - t * se_loa, hi + t * se_loa)}
+
+
+def youden_threshold(x, y, positive_below: bool = True) -> float:
+    """Threshold t maximising Youden's J = sens + spec - 1 over midpoints between consecutive distinct values of x;
+    the rule is "positive if x < t" (positive_below) or "x > t". Ties in J go to the higher sensitivity."""
+    x, y = np.asarray(x, float), np.asarray(y).astype(bool)
+    u = np.unique(x)
+    if len(u) < 2 or y.all() or not y.any():
+        raise ValueError("need >= 2 distinct values and both classes")
+    best = None
+    for t in (u[:-1] + u[1:]) / 2:
+        pred = x < t if positive_below else x > t
+        sens, spec = pred[y].mean(), (~pred[~y]).mean()
+        key = (sens + spec - 1, sens)
+        if best is None or key > best[0]:
+            best = (key, t)
+    return float(best[1])
+
+
+def sens_spec(x, y, t: float, positive_below: bool = True) -> dict:
+    """Sensitivity and specificity of the rule at threshold t, with Wilson 95% CIs."""
+    from statsmodels.stats.proportion import proportion_confint
+
+    x, y = np.asarray(x, float), np.asarray(y).astype(bool)
+    pred = x < t if positive_below else x > t
+    out = {}
+    for name, hits, n in (("sens", int(pred[y].sum()), int(y.sum())), ("spec", int((~pred[~y]).sum()), int((~y).sum()))):
+        lo, hi = proportion_confint(hits, n, method="wilson")
+        out.update({name: hits / n, f"{name}_k": hits, f"{name}_n": n, f"{name}_ci_low": lo, f"{name}_ci_high": hi})
+    return out
