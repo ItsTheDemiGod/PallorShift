@@ -80,39 +80,18 @@ def summary_a(a: pd.DataFrame) -> pd.DataFrame:
     return s
 
 
-def provisional():
-    levels = photometric_levels(FALLBACK)
-    sett = settings_for(levels)
-    t0 = time.time()
-    rows = Parallel(n_jobs=-1)(delayed(feats)(s, sett) for s in SEEDS)
-    df = pd.DataFrame([r for rr in rows for r in rr])
-    # engineering: determinism (second run of 3 phantoms) and finiteness
-    again = pd.DataFrame([r for s in SEEDS[:3] for r in feats(s, sett)])
-    first = df[df.seed.isin(SEEDS[:3])].reset_index(drop=True)
-    determ = bool(np.array_equal(first[list(S.FEATURES)].values, again[list(S.FEATURES)].values, equal_nan=True))
-    finite = df[list(S.FEATURES)].apply(np.isfinite)
-    nonfinite = finite.groupby([df.perturbation, df.level]).apply(lambda x: int((~x).values.sum()))
-    # (a)
-    a = check_a(df, "provisional")
-    sa = summary_a(a)
-    # (b)
+def check_b():
+    """§11(b): Spearman ρ(depth factor, st2_h0_life_mean) per phantom; share of phantoms with ρ >= 0.9."""
     factors = [0.5, 0.75, 1.0, 1.5, 2.0]
     brows = Parallel(n_jobs=-1)(delayed(feats)(s, [("clean", "clean", 0.0)], depth_factor=f) for s in SEEDS
                                 for f in factors)
     b = pd.DataFrame([r[0] | {"factor": f} for r, (s, f) in zip(brows, [(s, f) for s in SEEDS for f in factors])])
     rho = b.groupby("seed").apply(lambda g: spearmanr(g.factor, g.st2_h0_life_mean).statistic)
-    b_share = float((rho >= 0.9).mean())
-    # (c)
-    clean = df[df.perturbation == "clean"].set_index("seed")
-    crows = []
-    for name, mag in (("downsample", 8), ("gaussian_blur", 3.5)):
-        p = df[(df.perturbation == name) & (df.magnitude == mag)].set_index("seed").loc[clean.index]
-        for f in ("st1_h1_npairs", "st3_frangi_density"):
-            below = p[f] < clean[f]
-            crows.append({"perturbation": name, "magnitude": mag, "feature": f, "share_below_clean": float(below.mean()),
-                          "median_ratio": float((p[f] / clean[f]).median()), "pass": bool(below.mean() >= 0.9)})
-    c = pd.DataFrame(crows)
-    # (d)
+    return rho, float((rho >= 0.9).mean())
+
+
+def check_d() -> dict:
+    """§11(d): Shrout & Fleiss (1979) ICC(2,1) 0.29 / ICC(3,1) 0.71, the Phase 9 hand example, generic formula."""
     SF = np.array([[9, 2, 5, 8], [6, 1, 3, 2], [8, 4, 6, 8], [7, 1, 2, 6], [10, 5, 6, 9], [6, 2, 4, 7]])
     sf = icc(SF)
     hand = icc([[1, 2], [3, 3], [5, 7]])
@@ -129,6 +108,38 @@ def provisional():
          "hand_pass": bool(np.isclose(hand["icc_c1"], 10 / 11) and np.isclose(hand["icc_a1"], 10 / (11 + 2 / 3))),
          "generic_max_abs_diff": float(gen), "generic_pass": gen < 1e-10}
     d["pass"] = bool(d["sf_pass"] and d["hand_pass"] and d["generic_pass"])
+    return d
+
+
+def provisional():
+    levels = photometric_levels(FALLBACK)
+    sett = settings_for(levels)
+    t0 = time.time()
+    rows = Parallel(n_jobs=-1)(delayed(feats)(s, sett) for s in SEEDS)
+    df = pd.DataFrame([r for rr in rows for r in rr])
+    # engineering: determinism (second run of 3 phantoms) and finiteness
+    again = pd.DataFrame([r for s in SEEDS[:3] for r in feats(s, sett)])
+    first = df[df.seed.isin(SEEDS[:3])].reset_index(drop=True)
+    determ = bool(np.array_equal(first[list(S.FEATURES)].values, again[list(S.FEATURES)].values, equal_nan=True))
+    finite = df[list(S.FEATURES)].apply(np.isfinite)
+    nonfinite = finite.groupby([df.perturbation, df.level]).apply(lambda x: int((~x).values.sum()))
+    # (a)
+    a = check_a(df, "provisional")
+    sa = summary_a(a)
+    # (b)
+    rho, b_share = check_b()
+    # (c)
+    clean = df[df.perturbation == "clean"].set_index("seed")
+    crows = []
+    for name, mag in (("downsample", 8), ("gaussian_blur", 3.5)):
+        p = df[(df.perturbation == name) & (df.magnitude == mag)].set_index("seed").loc[clean.index]
+        for f in ("st1_h1_npairs", "st3_frangi_density"):
+            below = p[f] < clean[f]
+            crows.append({"perturbation": name, "magnitude": mag, "feature": f, "share_below_clean": float(below.mean()),
+                          "median_ratio": float((p[f] / clean[f]).median()), "pass": bool(below.mean() >= 0.9)})
+    c = pd.DataFrame(crows)
+    # (d)
+    d = check_d()
     res = {"a_pass": bool(sa["pass"].all()), "b_share_rho_ge_0_9": b_share, "b_pass": b_share >= 0.9,
            "c_pass": bool(c["pass"].all()), "d": d, "engineering_deterministic": determ,
            "engineering_nonfinite_values": int(sum(nonfinite.values)),

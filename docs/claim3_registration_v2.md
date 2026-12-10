@@ -498,3 +498,87 @@ not replaced.
   parameter) can make both (a) and (c) pass; spending the fix would add a post hoc change with a known failure.
   Consequences under §11: §5.1 anchoring NOT run (no real image opened); no real-data Claim 3 analysis. The decision
   (spend the one fix, amend with PI approval, or report Claim 3 with the instrument failure, A5) is the PI's (D-106).
+
+- **2026-12-10 (Phase 10.1) — Post-failure amendment to §11 (before real data; consumes the one allowed fix;
+  one-shot).** PI decision D-106 (option 2), planning chat 2026-12-10. Written and committed BEFORE the amended checks
+  were executed, and when **no real image had been opened, no label loaded and no real-image feature (chromatic or
+  structural), ICC, Δ or AUROC computed** for Claim 3. It consumes the ONE fix §11 allows. It is ONE-SHOT: if the
+  amended validation fails, Claim 3 is reported with the instrument failure and no real-data verdict (option 3), the
+  anchor (§5.1) is not calibrated and §11 is not amended again. The body above is unchanged.
+  - **Original criteria (§11, verbatim).** "(a) Tier 1 invariance: under every §5.1 member and level, ICC(A,1) ≥ 0.99
+    for ≥ 95% of Tier 1 features across the 50 phantoms; the rounding / clipping shortfall is reported per feature."
+    "(c) Resolution direction: at downsample k = 8 and blur σ = 3.5, `st1_h1_npairs` and `st3_frangi_density` are
+    below their clean values in ≥ 90% of phantoms."
+  - **Observed failures (Phase 10, `docs/phase_reports/phase10_claim3_build.md` §4; D-105).** (a): white balance and
+    exposure 24/24 Tier 1 features ICC(A,1) = 1.000 at every level; gamma share ≥ 0.99 = 0.917 / 0.667 / 0.375 at
+    mild / moderate / strong (minimum ICC 0.985 / 0.281 / −0.268) against ≥ 0.95. (c): `st1_h1_npairs` below clean in
+    100% of phantoms at k = 8 and σ = 3.5 (pass); `st3_frangi_density` below clean in 0% (median ratio 1.48 at k = 8,
+    1.88 at σ = 3.5). (b) and (d) passed.
+  - **Reasons (A7, D-107; attributed to the planning-chat brief that specified §11).** (i) §11(a) conflated an
+    implementation test with a data property that §7 (H3-T1) already designates a FINDING to report: under 8-bit
+    rounding a compressive gamma map is not strictly increasing on the occupied grey levels (levels merge), which is
+    exactly the break condition of `docs/source_verification_v1.md` S4.4 ("Non-strict maps"). (ii) §11(c) stated that
+    blur reduces Frangi vessel density; that is physically wrong: blur widens vessels, so their area share rises. In
+    both cases the instrument behaved correctly. (iii) Theoretical basis (D-108): the persistence stability theorem
+    (Cohen-Steiner, Edelsbrunner & Harer 2007, DCG 37:103-120, doi 10.1007/s00454-006-1276-5) bounds the bottleneck
+    distance between diagrams by the sup-norm difference of the filtration functions; rounding after a map moves each
+    pixel by at most half a grey level relative to the exact mapped value, so only pairs with persistence at that scale
+    can appear or vanish, and threshold-free Tier 1 counts include them. This explains the 8-bit shortfall.
+  - **Amended criteria (thresholds exactly as decided by the PI).**
+    - **(a′) IMPLEMENTATION INVARIANCE (replaces (a)).** The registered phantoms generated WITHOUT the final 8-bit
+      quantisation (float64 in [0, 1]; same generator, seeds 42-91 and noise SD 4/255; quantisation step removed).
+      Strictly increasing maps applied WITHOUT clipping: gamma exponents on a grid covering 0.5 to 2.0 (including the
+      registered fallback levels and, after §5.1 calibration, the anchored levels); exposure as a positive gain
+      without clipping (including the registered fallback); white balance per-channel gains (including the registered
+      fallback). **PASS: for 100% of Tier 1 features on 100% of phantoms under every map, the value is identical to the
+      unmapped value (absolute difference ≤ 1e-9). Any failure = FAIL.**
+    - **(a″) STABILITY-THEOREM CHECK (new correctness check of the persistence pipeline).** For each phantom and each
+      map at 8 bit (registered quantised phantoms and the registered 8-bit perturbation functions): the H0 and H1
+      persistence diagrams of the clean and mapped green-channel filtrations, their bottleneck distance with gudhi,
+      and ‖f − g‖∞ on the filtration values. **PASS: bottleneck ≤ ‖f − g‖∞ + 1e-9 in 100% of cases. Any violation =
+      FAIL** (it would indicate a pipeline error).
+    - **(a‴) 8-BIT SHORTFALL: REPORTED, NOT A PASS/FAIL CRITERION.** The original (a) re-run on 8-bit phantoms:
+      per-feature ICC(A,1) and the share of Tier 1 features ≥ 0.99, as the measured cost of quantisation (carried
+      forward to H3-T1 on real data as a finding). Also, per map, the number of persistence pairs with persistence ≤
+      the maximum per-pixel change, against the change in Tier 1 counts.
+    - **(b) unchanged** (Tier 2 lifetimes rise monotonically with depth; registered threshold).
+    - **(c)-H1 unchanged:** `st1_h1_npairs` below its clean value under blur σ = 3.5 and downsampling k = 8 in ≥ 90%
+      of phantoms.
+    - **(c′) FRANGI KNOWN-ANSWER (replaces the Frangi-density half of (c)).** 50 known-answer phantoms with rasterised
+      vessels whose true vessel-area fraction is known exactly and spans about 0.05 to 0.40 (fixed seeds; the
+      registered background and noise model). The registered Frangi vessel density is computed on the clean images.
+      **PASS: Spearman ρ between measured density and true area fraction ≥ 0.90.** Reported, not criteria: mean
+      absolute error and bias; and, descriptively, the direction and size of the density change under each blur and
+      downsampling level (the earlier directional expectation is WITHDRAWN, not replaced).
+    - **(d) unchanged** (ICC reproduces Shrout & Fleiss and the Phase 9 hand example). Engineering checks unchanged
+      (finite values; determinism), reported, not criteria.
+    - **VERDICT RULE: VALIDATED only if (a′), (a″), (b), (c)-H1, (c′) and (d) all PASS.** Otherwise FAIL → option 3.
+  - **Implementation details fixed now, before execution** (`scripts/phase10_1_validation.py`, committed with this
+    entry; most literal reading, then the more conservative). (1) Float phantoms: `vessel_phantom(..., quantise=False)`
+    returns `clip(rgb, 0, 255) / 255` of the same draw (the clip never binds on registered phantoms; with rounding it
+    reproduces the registered uint8 phantom exactly, unit-tested). (2) Map grid for (a′), (a″), (a‴): the three
+    fallback levels of each member (K4: white balance 378.2 / 807.7 / 1300.5 K, exposure 0.1471 / 0.2942 / 0.4413 EV,
+    gamma log2-exponent −0.1087 / −0.2175 / −0.3262), plus gamma exponents {0.5, 0.625, 0.75, 0.875, 1.25, 1.5, 1.75,
+    2.0}, exposure {−1, −0.5, +0.5, +1} EV, white balance {−3000, −1500} K (warmer, the anchored direction): 23 maps.
+    After calibration, (a′) is re-run at the nine anchored levels (K17), criterion unchanged. (3) Float maps use the
+    registered formulas without clip or rounding: gamma v^(2^m); exposure and white balance decode sRGB, multiply by
+    2^m or the registered von Kries gains (G = 1), re-encode with the sRGB curve extended beyond 1. (4) Tier 1 on a
+    float channel: the frozen extractor's own code (`structural._persistence_features`), unchanged. (5) (a″): diagrams
+    = all pairs with finite birth and death > birth, essential classes kept (gudhi matches infinite points
+    separately); exact bottleneck (`gudhi.bottleneck_distance(a, b, e=0)`); ‖f − g‖∞ over pixels of R (outside R
+    both are +∞); per dimension; 50 phantoms × 23 maps × 2 dimensions = 2,300 cases. (6) (a‴) "maximum per-pixel
+    change" read as the change rounding makes: δ = max over R of |8-bit mapped G − exact mapped G| (grey levels), and
+    the pairs counted are those of the exact mapped filtration with persistence ≤ δ (also ≤ 2δ, the stability bound on
+    what can vanish), beside the change in `st1_h{0,1}_npairs` between clean and mapped 8-bit images; the (a‴) ICC
+    table reuses the Phase 10 code (`check_a`). (7) (c′) phantoms (`synthetic.known_area_phantom`): seeds 42-91 paired
+    in order with targets linspace(0.05, 0.40, 50); background (190, 150, 140), noise SD 4 per channel, vessels as
+    registered (cubic Bézier centre-lines uniform in the disc, depth U(10, 40) in G, 0.25 d in R, 0.5 d in B, width
+    U(1, 3)) but rasterised: a pixel is vessel iff its distance to the centre-line ≤ width/2, constant depth,
+    overlaps by maximum; vessels are added until the vessel share of R reaches the target; true fraction = vessel
+    pixels in R / |R|; density = the registered extractor's `st3_frangi_density` (K14). (8) (b), (c)-H1, (d) run the
+    Phase 10 code (`phase10_validation.check_b`, `feats`, `check_d`; (b) and (d) moved into functions without change).
+    (c) also reports the Frangi density at all three blur and downsampling levels, descriptively.
+  - **Declared before execution (A3):** a plumbing smoke test of the script was run on NON-registered inputs
+    (128 × 128 phantoms, seeds 1000-1001, a reduced map grid; outputs written outside the repository) to catch
+    crashes; no registered phantom was run, and nothing in the criteria or the code paths that compute them was
+    changed after it, other than printing in UTF-8.

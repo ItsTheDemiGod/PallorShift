@@ -1331,7 +1331,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: Step 6 (anchor calibration) NOT run; no real image opened in Phase 10; decision D-106
 - Status history: 2026-12-10 ❌ Phase 10
 
-### D-106 ⏳ OPEN — PI decision after the §11 instrument failure (one fix unused)
+### D-106 ✅ DONE — PI decision after the §11 instrument failure: option 2, a one-shot post-failure amendment of §11 before real data
 - Decided: — (open) · By: PI · Phase: 10
 - Earlier: D-101 (build) expected to end with anchored levels and a validated instrument
 - Now: options for the PI: (1) spend the one registered fix on one cause, knowing the other check still fails; (2) a
@@ -1343,7 +1343,127 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Supersedes: — · Superseded by: —
 - Evidence: D-105; docs/phase_reports/phase10_claim3_build.md §5, §7
 - Outcome: pending
-- Status history: 2026-12-10 ⏳ Phase 10
+- Status history: 2026-12-10 ⏳ Phase 10; 2026-12-10 ✅ Phase 10.1 (decided)
+- 2026-12-10 (Phase 10.1, decision): **option 2.** A post-failure amendment to §11, made BEFORE any real data, label
+  or real-image feature, recorded as a dated §14 entry ("Post-failure amendment to §11"); it CONSUMES the one allowed
+  fix; it is ONE-SHOT: if the amended validation fails, option 3 applies (Claim 3 reported with the instrument
+  failure, no real-data verdict), the anchor is not run and nothing is amended again. Amended criteria are committed
+  before they are executed. Evidence: PI decision in planning chat, 2026-12-10.
+
+### D-107 ✅ DONE — A7: two §11 criteria were mis-specified (gamma (a) conflated an implementation test with a data property; Frangi-density (c) direction physically wrong)
+- Decided: 2026-12-10 · By: PI (declaration); error attributed to the planning-chat brief that specified §11, not to
+  Claude Code · Phase: 10.1
+- Earlier: §11(a) required ICC(A,1) ≥ 0.99 for ≥ 95% of Tier 1 features under every §5.1 member and level on 8-bit
+  phantoms; §11(c) required `st3_frangi_density` to fall under k = 8 and σ = 3.5
+- Now: (i) §11(a) conflated an implementation test with a data property that §7 (H3-T1) had already designated a
+  FINDING to report: under 8-bit rounding a compressive gamma map is not strictly increasing on the occupied levels
+  (grey levels merge), which is exactly the break condition in `docs/source_verification_v1.md` S4.4 ("Non-strict
+  maps"). (ii) §11(c) stated that blur reduces Frangi vessel density, which is physically wrong: blur widens vessels,
+  so their area share rises. The instrument behaved correctly in both cases (Phase 10 report §4)
+- Why: A7 (our own errors are reported, not quietly fixed)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10; D-105; docs/phase_reports/phase10_claim3_build.md §4
+- Outcome: the amendment (D-112) replaces (a) by (a′)/(a″) and the Frangi half of (c) by (c′); (a) at 8 bit is kept
+  as a reported measurement (a‴)
+- Status history: 2026-12-10 ✅ Phase 10.1
+
+### D-108 ✅ DONE — Theoretical basis of the 8-bit shortfall: persistence stability theorem
+- Decided: 2026-12-10 · By: PI (brief); Claude Code (record) · Phase: 10.1
+- Earlier: S4.4 of `docs/source_verification_v1.md` listed quantisation as a break condition without bounding it
+- Now: Cohen-Steiner, Edelsbrunner & Harer, "Stability of Persistence Diagrams", Discrete & Computational Geometry
+  37:103-120 (2007), doi 10.1007/s00454-006-1276-5 (already verified, author copy read, Phase 7.1): the bottleneck
+  distance between persistence diagrams is bounded by the sup-norm difference of the filtration functions. 8-bit
+  rounding after a map moves each pixel by at most half a grey level (one level between the clean and the rounded
+  mapped image, as the brief states it), so only pairs with persistence at that scale can appear or vanish; the
+  threshold-free Tier 1 counts include those pairs. This explains the 8-bit shortfall of D-105; it is checked as
+  (a″) and measured as (a‴)
+- Why: a mechanism, not only a number, for the failure
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10; docs/source_verification_v1.md S4.4 item 4 and line 424
+- Outcome: in force
+- Status history: 2026-12-10 ✅ Phase 10.1
+
+### D-109 ⏳ OPEN — LIMITATION: the registered white-balance perturbation is applied to the finished sRGB image; optional exploratory check with a realistic in-camera WB emulator AFTER the primary Claim 3 run
+- Decided: 2026-12-10 · By: PI · Phase: 10.1 (recorded; nothing run)
+- Earlier: registration §5.1 white balance = von Kries gains in linear sRGB applied to the delivered image
+- Now: in-camera white balance is a diagonal matrix applied to raw sensor values BEFORE the colour conversion and tone
+  curve; Afifi & Brown (ICCV 2019, arXiv 1912.06960) released a realistic WB emulator. Recorded as a limitation of
+  the registered member; an optional EXPLORATORY check with that emulator may run after the primary run, labelled
+  outside the verdict. The registration is not changed
+- Why: B11 (limitation adjacent to the result); A8 (exploratory, outside the verdict)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: pending
+- Status history: 2026-12-10 ⏳ Phase 10.1
+
+### D-110 ⏳ OPEN — Within-subject coefficient of variation reported as DESCRIPTIVE only beside ICC in the Claim 3 run
+- Decided: 2026-12-10 · By: PI · Phase: 10.1 (recorded; nothing run)
+- Earlier: registration §6.1: ICC(A,1) primary, ICC(C,1) secondary
+- Now: within-subject CV per feature (clean vs perturbed) reported descriptively; the paper explains that ICC depends
+  on the between-participant spread (a homogeneous site lowers ICC at fixed measurement error). Not part of any
+  decision rule
+- Why: B11; reader interpretation of ICC across sites with different spreads
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: pending (Phase 11)
+- Status history: 2026-12-10 ⏳ Phase 10.1
+
+### D-111 ⏳ OPEN — Screening pipeline starting point: Godau et al.'s prevalence-aware workflow
+- Decided: 2026-12-10 · By: PI · Phase: 10.1 (recorded; nothing run)
+- Earlier: C3 (pipeline derived from the results); no design recorded
+- Now: the workflow estimate deployment prevalence → recalibrate → set the decision rule, without deployment labels
+  (Godau et al., prior_art_v1 V6), recorded as the starting point for the screening pipeline (deliverable phase 2)
+- Why: C3, A6 (derived, not assumed: a starting point to be tested, not a design)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10; docs/prior_art_v1.md V6
+- Outcome: pending
+- Status history: 2026-12-10 ⏳ Phase 10.1
+
+### D-112 🔄 IN PROGRESS — Post-failure amendment to §11 (one-shot; consumes the one fix) and its execution
+- Decided: 2026-12-10 · By: PI (criteria, thresholds); Claude Code (implementation) · Phase: 10.1
+- Earlier: §11 (a)-(d), FAILED (D-105)
+- Now: (a′) implementation invariance on unquantised float phantoms under strictly increasing maps without clipping
+  (|Δ| ≤ 1e-9 for 100% of Tier 1 × phantoms × maps); (a″) stability-theorem check (bottleneck ≤ ‖f − g‖∞ + 1e-9 in
+  100% of cases); (a‴) 8-bit shortfall REPORTED, not a criterion; (b), (c)-H1, (d) unchanged; (c′) Frangi known-answer
+  (Spearman ρ ≥ 0.90 between measured density and true area fraction over 50 phantoms). VALIDATED only if (a′), (a″),
+  (b), (c)-H1, (c′), (d) all pass; otherwise option 3 (D-106)
+- Why: D-106, D-107
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10; docs/claim3_registration_v2.md §14 (Phase 10.1 entry)
+- Outcome: pending (amendment committed before execution; hash recorded at close-out)
+- Status history: 2026-12-10 🔄 Phase 10.1
+
+### D-113 ⏳ OPEN — Anchor calibration on Eyes-Defy clean tissue (registration §5.1), only if D-112 validates
+- Decided: 2026-12-10 · By: PI (D-069 order; §5.1) · Phase: 10.1
+- Earlier: `scripts/phase10_anchor.py` written in Phase 10, never executed
+- Now: run exactly per §5.1 and §14 K4, K5, K9, K17; then (a′) re-run at the anchored levels; levels file
+  `config/claim3_perturbation_levels.json`
+- Why: §5.1; K17
+- Supersedes: — · Superseded by: —
+- Evidence: docs/claim3_registration_v2.md §5.1, §14 K17
+- Outcome: pending
+- Status history: 2026-12-10 ⏳ Phase 10.1
+
+### D-114 🔄 IN PROGRESS — Prior-art update: Godau 2023/2025 re-check and F-verdict re-grades; adjacent prior art (Turkeš 2021, stability theorem, Afifi & Brown 2019); TRIPOD+AI item 12e
+- Decided: 2026-12-10 · By: PI · Phase: 10.1
+- Earlier: prior_art_v1 (Phase 6), prior_art_v2 (Phase 7), source_verification_v1 (Phase 7.1)
+- Now: at most 10 web searches, every query listed; re-grades appended as dated lines, old verdicts untouched
+- Why: A4
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: pending
+- Status history: 2026-12-10 🔄 Phase 10.1
+
+### D-115 ⏳ OPEN — Run-readiness: resumable Claim 3 runner (synthetic end-to-end test only), only if D-112 validates
+- Decided: 2026-12-10 · By: PI · Phase: 10.1
+- Earlier: Phase 10 compute estimate ≈ 86 h serial
+- Now: `scripts/phase11_claim3_run.py`: per-unit atomic outputs, skip-done, failure log, N workers with RAM guard,
+  environment and commit hash per unit; tested on synthetic phantoms with a simulated interruption; NOT run on real data
+- Why: a long run must survive interruption without changing any result
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: pending
+- Status history: 2026-12-10 ⏳ Phase 10.1
 
 ### Unsourced — PI to confirm
 
