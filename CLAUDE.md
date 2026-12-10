@@ -37,7 +37,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
   Prior art: Godau already V6 (not missed); F1/F2/F6/F8 unchanged. Runner `scripts/phase11_claim3_run.py` (synthetic
   test only). The one §11 fix is now CONSUMED: no further amendment of §11 is possible.
 - **Last commit:** "phase 10.1: amended validation result, anchor, prior-art update, run-readiness (close-out
-  resumed after interruption)" (hash: see `git log`). Before it: `aafe6be` (anchor valid range), `14a46aa`
+  resumed after interruption)" `29b80de`. Before it: `aafe6be` (anchor valid range), `14a46aa`
   (execution deviation), `c65840a` (amendment, committed before execution).
 - **Next action:** Phase 11: Claim 3 real-data run (D-116) with `scripts/phase11_claim3_run.py` and the frozen levels
   `config/claim3_perturbation_levels.json`; then ICC / Δ analysis per registration §6-§7.
