@@ -1519,6 +1519,90 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: pending
 - Status history: 2026-12-10 ⏳ Phase 10.1
 
+### D-117 ✅ DONE — Analysis-before-data rule: the complete Claim 3 analysis code is committed and pushed before any real-image feature is computed
+- Decided: 2026-12-11 · By: PI · Phase: 11a
+- Earlier: registration §6-§10 written (frozen `ccca847`); no analysis code existed; the runner computes features only
+- Now: `src/pallorshift/evaluation/claim3_analysis.py` and `scripts/phase11_analyse.py` (registration §6-§10 with every
+  §14 clarification), tested on synthetic features only, are committed AND pushed before any real-image feature is
+  computed (the Phase 11a dry run included). The commit time is the evidence
+- Why: the analysis cannot be shaped by the data if it exists, frozen and public, before the data
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-11
+- Outcome: in force (commit hash and push time recorded below at the Step 3 commit)
+- Status history: 2026-12-11 ✅ Phase 11a
+
+### D-118 ✅ DONE — Girija palm near-duplicate pairs (Phase 8.6: 14 pairs among 20 participants) stay IN; declared as a limitation
+- Decided: 2026-12-11 · By: PI · Phase: 11a
+- Earlier: D-090: dHash near-duplicate candidates listed for PI review, not excluded
+- Now: the frozen registration §3 applies the Phase 8.6 manifest, which excludes byte-identical duplicates only; the
+  14 dHash near-duplicate pairs (20 participants) therefore stay in the Claim 3 analysis. LIMITATION (B11): if some
+  are the same palm under two IDs, those participants are not independent, which narrows the bootstrap CIs slightly
+  (20 of 1,368 participants, 1.5%)
+- Why: the registration is frozen; a post hoc exclusion would be a change made with the data in view
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-11
+- Outcome: stated beside every Girija palm result
+- Status history: 2026-12-11 ✅ Phase 11a
+
+### D-119 ✅ DONE — PRE-RUN NOTES, recorded before any Claim 3 result so they cannot be post hoc explanations
+- Decided: 2026-12-11 · By: PI · Phase: 11a
+- Earlier: D-113 (anchored levels), registration §5.1-§5.2
+- Now: (i) the anchored photometric shifts go in ONE direction only (warmer white balance, gamma exponent above 1:
+  the direction of the Collings iPhone shift); paler/cooler shifts are untested: a stated limitation. (ii) Exposure
+  could not reach r (achieved 0.987) because the erythema index is ratio-based; ratio-type chromatic features may be
+  near-invariant to exposure while structural lifetimes scale with brightness, so the exposure member may push
+  Δ_photo AGAINST the predicted direction. This is an expected possibility, not a flaw, and the verdict rule is
+  unchanged. (iii) Girija eye's resolution arm is effectively k = 2 only (the 64 px floor blocks 48% at k = 4 and 99%
+  at k = 8), as declared in §5.2
+- Why: A3; a note written after the result would read as an excuse
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-11
+- Outcome: in force; repeated in the Phase 11b report beside the results
+- Status history: 2026-12-11 ✅ Phase 11a
+
+### D-120 ✅ DONE — Pre-existing uncommitted runner edit (`--only`, `--synthetic-n`) kept
+- Decided: 2026-12-11 · By: PI · Phase: 11a (Step 0)
+- Earlier: `scripts/phase11_claim3_run.py` as committed at `29b80de`
+- Now: pre-existing uncommitted edit from an interrupted earlier attempt at Phase 11a, saved 2026-12-11 00:26; no
+  real-image feature computed; kept by PI decision. The edit adds `--only <file.json>` (restrict the run to named
+  images per site; raises on an ID not in the site's list) and the test-only `--synthetic-n` (default 4, IDs
+  1000-1003 as before). Reviewed before commit (Phase 11a report §2): with no new flag the runner's behaviour and unit
+  output format are unchanged; tests added for both options. Committed with the analysis code, before any real image
+- Why: Step 0 found the tree not clean; the PI chose to keep the edit (the dry run needs `--only`)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-11; `git diff` quoted in docs/phase_reports/phase11a_analysis_code_and_dry_run.md
+- Outcome: in force
+- Status history: 2026-12-11 ✅ Phase 11a
+
+### D-121 🔄 IN PROGRESS — Phase 11a: Claim 3 analysis code (registration §6-§10), synthetic known-answer tests, then a 9-image dry run of the real loaders (no outcome computed)
+- Decided: 2026-12-11 · By: PI · Phase: 11a
+- Earlier: D-116 (real-data run, open)
+- Now: analysis module + script; tests with planted answers; commit and push; then a dry run on 3 Eyes-Defy, 3 Girija
+  palm and 3 Girija eye participants (fixed seed, no labels) into `data/processed/phase11_dryrun/`, checks of files,
+  masks, feature counts, finiteness, timing, memory and the 64 px floor; no ICC, Δ, AUROC or verdict on it
+- Why: D-117; the full run should start only on verified loaders
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-11
+- Outcome: pending
+- Status history: 2026-12-11 🔄 Phase 11a
+
+### D-122 ✅ DONE — Claim 3 registration: analysis clarifications before real data (§14 AC1-AC23)
+- Decided: 2026-12-11 · By: Claude Code, declared (rule set by the PI: most literal reading, then the more
+  conservative) · Phase: 11a (Step 2)
+- Earlier: §14 K1-K18 (D-103) fixed the build; §6-§10 left computational details of the analysis open
+- Now: 23 points fixed with the analysis code, before its commit. Main ones: AC2 a failed unit counts as NaN for every
+  feature in the §3 rule; AC4 undefined ICC (constant / < 2 pairs / zero denominator) never 1, full-data-undefined
+  features out of every resample; AC9 "one half on both sites" = the same half (diagonal = NOT CONFIRMED); AC10 MDE =
+  §8 upper ends (Eyes-Defy 0.083, Girija palm and eye 0.041); AC11 undefined Tier 1 ICC counts as failing H3-T1;
+  AC13 inner CV grouped by participant; AC19 every Eyes-Defy result repeated in the Italy strata with the site-level
+  drops and floor; AC21 GAP: the §4.1 mask-scale chromatic sensitivity needs an extraction the runner does not make,
+  not implemented, put to the PI before Phase 11b; AC23 the analysis script refuses dry-run output
+- Why: the analysis must not make silent choices that could move a result (A3)
+- Supersedes: — · Superseded by: —
+- Evidence: docs/claim3_registration_v2.md §14 (Phase 11a entry); `src/pallorshift/evaluation/claim3_analysis.py`
+- Outcome: in force
+- Status history: 2026-12-11 ✅ Phase 11a
+
 ### Unsourced — PI to confirm
 
 Items that look like decisions but have no earlier source in the repository. They first appear in the Phase 8.3 prompt

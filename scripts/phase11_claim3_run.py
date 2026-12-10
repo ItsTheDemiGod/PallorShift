@@ -12,7 +12,8 @@ phantoms only; it computes features (structural 73 + chromatic 191) and nothing 
 
 Usage:
   python scripts/phase11_claim3_run.py --sites eyes_defy_conjunctiva girija_palm girija_eye [--workers 12]
-  python scripts/phase11_claim3_run.py --sites synthetic --out <dir>      (test path; phantoms only)
+  python scripts/phase11_claim3_run.py --sites synthetic --out <dir> [--synthetic-n 4]   (test path; phantoms only)
+  --only <file.json>: {site: [image ids]} restricts the run to those images (Phase 11a dry run).
 """
 import argparse
 import json
@@ -34,15 +35,15 @@ from pallorshift import config  # noqa: E402
 LEVELS_FILE = ROOT / "config" / "claim3_perturbation_levels.json"
 MEMBERS = ("white_balance", "exposure", "gamma", "gaussian_blur", "downsample", "jpeg")
 LEVEL_NAMES = ("mild", "moderate", "strong")
-SYNTHETIC_SEEDS = range(1000, 1004)  # never the §11 validation seeds
+SYNTHETIC_SEEDS = range(1000, 1004)  # never the §11 validation seeds (42-91)
 
 
 # ------------------------------------------------------------------------------------------------ sites
-def image_ids(site: str) -> list[str]:
+def image_ids(site: str, n_synthetic: int = len(SYNTHETIC_SEEDS)) -> list[str]:
     import pandas as pd
 
     if site == "synthetic":
-        return [str(s) for s in SYNTHETIC_SEEDS]
+        return [str(1000 + i) for i in range(n_synthetic)]
     if site == "eyes_defy_conjunctiva":
         m = pd.read_csv(config.DATA_PROCESSED / "phase3_eyes_defy_masks.csv", usecols=["participant", "kind", "used"])
         return sorted(m[(m.kind == "forniceal_palpebral") & m.used.astype(bool)].participant.unique())
@@ -148,6 +149,8 @@ def main(argv=None):
     ap.add_argument("--out", default=str(config.DATA_PROCESSED / "phase11_claim3_units"))
     ap.add_argument("--levels", default=str(LEVELS_FILE))
     ap.add_argument("--stop-after", type=int, default=0, help="test only: hard-exit after this many units")
+    ap.add_argument("--synthetic-n", type=int, default=len(SYNTHETIC_SEEDS), help="test only: number of phantoms")
+    ap.add_argument("--only", default=None, help="JSON {site: [image ids]}: run only these images")
     a = ap.parse_args(argv)
 
     out = Path(a.out)
@@ -156,9 +159,16 @@ def main(argv=None):
         stale.unlink()
     levels = json.loads(Path(a.levels).read_text())["levels"]
     env = _env()
+    only = json.loads(Path(a.only).read_text()) if a.only else None
     todo = []
     for site in a.sites:
-        for iid in image_ids(site):
+        ids = image_ids(site, a.synthetic_n)
+        if only is not None:
+            missing = set(only.get(site, [])) - set(ids)
+            if missing:
+                raise ValueError(f"--only names images not in the {site} list: {sorted(missing)}")
+            ids = [i for i in ids if i in set(only.get(site, []))]
+        for iid in ids:
             d = out / site / iid.replace("/", "__")
             for member, level, mag in settings(levels):
                 p = d / f"{member}_{level}.json"

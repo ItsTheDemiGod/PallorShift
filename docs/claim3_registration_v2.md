@@ -608,3 +608,85 @@ not replaced.
   restricted ranges are written to the levels file (`defined_range`). Nothing else in the anchor procedure changed.
   Also (declared): the floor check now reads only the needed non-label columns of the Girija tables (`usecols`), so no
   class column is loaded in this phase.
+
+- **2026-12-11 (Phase 11a Step 2) — Analysis clarification before real data.** Written with the analysis code
+  (`src/pallorshift/evaluation/claim3_analysis.py`, `scripts/phase11_analyse.py`) and committed with it, when **no
+  real-image Claim 3 feature, ICC, Δ, AUROC or verdict existed** and no label had been loaded for Claim 3 (D-117).
+  Rule as in K1-K18: the most literal reading, then the more conservative one. The body above is unchanged.
+  - **AC1 (input).** A unit file with status "ok" gives values; "blocked" = the 64 px floor; a unit with no file is a
+    failed unit (`failures.jsonl`). A unit file must match its path (site, image, member, level) or the analysis stops.
+    Image → participant: Eyes-Defy image ID = participant; Girija from the Phase 8.6 manifest (`participant`, `side`;
+    the `csv_class` column is read only by the label loader).
+  - **AC2 (§3 NaN rule, K6 i).** Share of NaN per feature over the non-blocked images at each evaluated setting,
+    clean included; a failed unit counts as NaN for every feature (literal: the feature is undefined for that image).
+    A feature over 5% at any evaluated setting is dropped from every family summary of the site and listed. If the
+    rule drops a whole family, the site has no Δ and the analysis reports it (the decision is the PI's, §0).
+  - **AC3 (K9 in the analysis).** Blocked share per setting over the site's listed images; > 10% → the setting is not
+    evaluated; otherwise blocked images are left out of that setting's ICCs.
+  - **AC4 (K6 ii-iii, undefined ICC).** Undefined = fewer than 2 complete pairs, a total sum of squares ≤ 1e-20 × n ×
+    the feature's mean square (numerically constant), or a zero denominator; values are centred per feature first
+    (ICC is location-invariant) so the sums do not cancel. A feature undefined on the full data for a member-level is
+    left out of that member-level's medians in every resample; within a resample an undefined ICC is left out of that
+    resample's median. Never set to 1.
+  - **AC5 (CIs).** Percentile 2.5 / 97.5 over the resamples where the statistic is defined; the number undefined is
+    reported. Every resample uses `bootstrap_weights` with a fresh `default_rng(42)`, so per-feature ICCs, members and
+    arms of one site share the same resamples (K8).
+  - **AC6 (class).** Robust if the ICC(A,1) lower limit ≥ 0.90, non-robust if the upper limit < 0.90, indeterminate
+    otherwise, "undefined" if the point ICC is undefined.
+  - **AC7 (within-subject CV, D-110, descriptive).** √(mean over images of (clean − perturbed)² / 2) / |mean of all
+    clean and perturbed values|; no CI; not in any rule.
+  - **AC8 (Δ per tier, descriptive).** Structural set = the member's eligible set ∩ tier (minus drops) against the
+    same chromatic set; a tier arm is undefined when a member has no feature of that tier (e.g. white balance has no
+    Tier 1 or Tier 2 feature).
+  - **AC9 (§7 wording).** "One half on both sites" = the SAME half (photometric at both primary sites, or resolution
+    at both); a photometric half at one site with the resolution half at the other is NOT CONFIRMED (literal, and the
+    more conservative reading). Status of each half: holds; opposite direction (CI excludes 0 against the
+    prediction); INCONCLUSIVE (CI contains 0 and |Δ̂| < MDE); not detected (CI contains 0, |Δ̂| ≥ MDE); undefined
+    (K2). Named outcomes per site: structural dominance (both arm CIs > 0), chromatic dominance (both < 0).
+  - **AC10 (MDE, A1).** The upper end of the §8 MDE of record, the ρ = 0.9 case §8 calls realistic: Eyes-Defy 0.083,
+    Girija palm 0.041; Girija eye (secondary, ≈ 1,370 participants) uses Girija palm's 0.041. The larger MDE labels
+    more non-detections INCONCLUSIVE rather than "not detected" (conservative). Applied per arm at every level.
+  - **AC11 (H3-T1).** Denominator = Tier 1 features left after the §3 drops; an undefined ICC counts as NOT ≥ 0.99;
+    evaluated at every site (secondary included), photometric member and level; PASS only if every one passes.
+  - **AC12 (univariate informativeness).** Feature averaged over a participant's clean images (Girija: both sides;
+    NaN images ignored) before the AUROC, as §6.3 does for predictions; CI of |AUROC − 0.5| from the bootstrap of
+    |AUROC − 0.5| itself.
+  - **AC13 (nested CV).** Inner folds GROUPED by participant at every site (`StratifiedGroupKFold(5, shuffle=True,
+    random_state=42)` on the outer-training rows; §6.3 does not say so, but ungrouped inner folds would put the two
+    palms of one Girija participant on both sides); `GridSearchCV` scoring AUROC, refit with the chosen C on the whole
+    outer-training set. Model = the project's pipeline (median imputer with indicator → `shift.default_model()`:
+    StandardScaler + LogisticRegression L2, lbfgs, max_iter 2000). All features of the family enter the model (the §3
+    drop applies to family SUMMARIES, §3). Eyes-Defy: participants without a fold of record are not in the CV.
+    Convergence warnings are counted and reported.
+  - **AC14 (Girija aggregation).** Participant prediction = mean of its image-level predicted probabilities.
+  - **AC15 (§6.5 model level).** Each outer fold's clean-trained model is applied to the held-out participants'
+    perturbed images; a participant whose unit at that setting is not "ok" is left out of both the clean and the
+    perturbed side for that setting. Joint (a, b) by Newton steps (identical to the MLE of
+    `calibration_intercept_and_slope`, unit-tested), predictions clipped to [1e-6, 1 − 1e-6], non-convergence → NaN.
+    Paired participant bootstrap (B = 2,000) of the perturbed values and of perturbed − clean. Descriptive.
+  - **AC16 (H3-S).** Difference = AUROC(chromatic + structural, all 73) − AUROC(chromatic), same outer folds, paired
+    bootstrap; a CI containing 0 is INCONCLUSIVE with its width stated.
+  - **AC17 (§9a).** Hedges g = (India − Italy) / pooled SD (ddof 1) × (1 − 3 / (4(n1 + n2) − 9)), within each WHO
+    class; groups with < 10 participants suppressed. Domain classifier: outcome Italy = 1, §6.3 nested CV on the
+    folds of record (participants with Hb), AUROC with participant bootstrap CI; stratum comparisons use the pooled
+    out-of-fold predictions without refitting.
+  - **AC18 (§9b).** Participants with a left and a right palm image, both clean "ok"; per-feature ICC(A,1) (left,
+    right); median per family and tier with participant bootstrap CI; site-level §3 drops and undefined ICCs excluded.
+  - **AC19 (amendment v2.1 strata).** Eyes-Defy strata India / Italy 1-31 / Italy 32-123 from the participant ID
+    number (no label). Every Eyes-Defy result is repeated per stratum: per-feature ICC, family summaries, Δ (members,
+    arms, all levels), H3-T1, univariate and family informativeness, matched-information Δ, model level and H3-S. The
+    site-level §3 drops and floor decisions are used in every stratum (K6 i, K9: once per site); the bootstrap is
+    redrawn within the stratum (seed 42). A label-dependent statistic in a stratum with < 10 events or < 10 non-events
+    is reported as "not computable", never omitted. The H3-X verdict uses the pooled site only.
+  - **AC20 (outputs).** `results/tables/phase11_*.csv` (flow, nan, icc, family_summary, delta, h3t1, left_right,
+    informativeness_features, informativeness_families, matched_information, model_level, h3s, india_italy_smd,
+    india_italy_domain), strict-JSON `phase11_verdict.json` (NaN → null), figure `phase11_delta`; all aggregate.
+  - **AC21 (gap, declared).** The §4.1 descriptive sensitivity (Eyes-Defy chromatic ICCs at mask scale, Phase 3
+    pipeline) needs a separate extraction on perturbed images that the runner does not produce. It is NOT implemented
+    in Phase 11a and is put to the PI before Phase 11b; the runner and the primary analysis are not changed for it.
+  - **AC22 (§6.4).** Per member and family, the 10 most informative features (clean univariate |AUROC − 0.5| at the
+    site, pooled) drawn from that member's eligible, non-dropped set (white balance: the 18 luminance features;
+    exposure and gamma: the 49 non-Tier 1), ties broken by feature name; then the §6.2 Δ and the §7 rule, reported as
+    a sensitivity, never as the verdict.
+  - **AC23 (dry-run guard).** The analysis script refuses a units directory whose path contains "dryrun", so no
+    outcome can be computed on the Phase 11a dry-run output.
