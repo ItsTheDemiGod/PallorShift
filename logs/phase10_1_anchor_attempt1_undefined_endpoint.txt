@@ -1,0 +1,49 @@
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\_utils.py", line 109, in __call__
+    return self.func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\scripts\phase10_anchor.py", line 74, in <lambda>
+    delayed(lambda px: ei(P.apply(member, px, m)[0]))(px) for px in pix)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\scripts\phase10_anchor.py", line 41, in ei
+    f = C.valid_pixels(px_n13, np.ones(px_n13.shape[:2], bool)).astype(np.float64)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\src\pallorshift\features\chromatic.py", line 69, in valid_pixels
+    raise ValueError(f"only {len(px)} valid masked pixels (< {min_pixels})")
+ValueError: only 26 valid masked pixels (< 50)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\PallorShift\scripts\phase10_anchor.py", line 135, in <module>
+    main()
+  File "C:\PallorShift\scripts\phase10_anchor.py", line 81, in main
+    flo, fhi = f(lo), f(hi)
+               ^^^^^
+  File "C:\PallorShift\scripts\phase10_anchor.py", line 80, in <lambda>
+    f = lambda m: mean_ei(member, m) / target - 1
+                  ^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\scripts\phase10_anchor.py", line 73, in mean_ei
+    return float(np.mean(Parallel(n_jobs=8, prefer="threads")(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+ValueError: only 26 valid masked pixels (< 50)

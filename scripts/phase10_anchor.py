@@ -67,16 +67,37 @@ def main():
     r = float(pd.read_csv(TAB / "phase9_collings_agreement.csv").query("statistic == 'ratio_iph_over_lx5'")
               .estimate.iloc[0])
 
+    def ei_or_nan(px):
+        try:
+            return ei(px)
+        except ValueError:  # < 50 valid (non-black, non-clipped) pixels: the frozen EI is undefined
+            return np.nan
+
     def mean_ei(member, m):
         if m == 0:
             return float(np.mean([ei(px) for px in pix]))
-        return float(np.mean(Parallel(n_jobs=8, prefer="threads")(
-            delayed(lambda px: ei(P.apply(member, px, m)[0]))(px) for px in pix)))
+        v = Parallel(n_jobs=8, prefer="threads")(delayed(lambda px: ei_or_nan(P.apply(member, px, m)[0]))(px)
+                                                 for px in pix)
+        return float(np.mean(v)) if np.isfinite(v).all() else np.nan  # never a mean over a reduced set
+
+    def defined_end(member, end):
+        """§14 (Phase 10.1): the outermost magnitude between 0 and `end` at which the anchored statistic is defined
+        for EVERY participant (bisection, 30 steps); `end` itself if it is defined."""
+        if np.isfinite(mean_ei(member, end)):
+            return end, False
+        ok, bad = 0.0, end
+        for _ in range(30):
+            mid = (ok + bad) / 2
+            ok, bad = (mid, bad) if np.isfinite(mean_ei(member, mid)) else (ok, mid)
+        return ok, True
 
     ei0 = mean_ei("gamma", 0.0)
     target = r * ei0
     trace, strong, status = [], {}, {}
+    shrunk = {}
     for member, (lo, hi) in RANGES.items():
+        (lo, s_lo), (hi, s_hi) = defined_end(member, lo), defined_end(member, hi)
+        shrunk[member] = {"lo": lo, "lo_shrunk": s_lo, "hi": hi, "hi_shrunk": s_hi}
         f = lambda m: mean_ei(member, m) / target - 1
         flo, fhi = f(lo), f(hi)
         trace += [{"member": member, "magnitude": lo, "rel_error": flo}, {"member": member, "magnitude": hi,
@@ -105,15 +126,16 @@ def main():
            "clean_mean_erythema": ei0, "n_participants": len(pix), "tolerance": TOL,
            "units": {"white_balance": "kelvin shift from 6504 K", "exposure": "EV", "gamma": "log2 exponent",
                      "gaussian_blur": "sigma px", "downsample": "factor k", "jpeg": "100 - quality"},
-           "status": status, "achieved_ratio_of_mean_erythema": achieved, "levels": levels}
+           "status": status, "defined_range": shrunk, "achieved_ratio_of_mean_erythema": achieved, "levels": levels}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(cfg, indent=2))
     pd.DataFrame(trace).to_csv(TAB / "phase10_anchor_bisection.csv", index=False)
     # 64 px floor (downsampling member only, §14 K9)
-    gi = pd.read_csv(PROC / "phase8_5_girija_images.csv")
+    gi = pd.read_csv(PROC / "phase8_5_girija_images.csv", usecols=["path", "tissue_short_side"])  # no class column
     sides = {"eyes_defy_conjunctiva": pd.Series([d[1] for d in data])}
     for site in ("palm", "eye"):
-        man = pd.read_csv(config.DATA_INTERIM / f"phase8_6_exclusion_manifest_girija_{site}.csv")
+        man = pd.read_csv(config.DATA_INTERIM / f"phase8_6_exclusion_manifest_girija_{site}.csv",
+                          usecols=["path", "readable", "exclusion_reason"])  # no csv_class
         keep = man[man.exclusion_reason.isna() & man.readable.astype(bool)].path
         sides[f"girija_{site}"] = gi.set_index("path").loc[keep, "tissue_short_side"].reset_index(drop=True)
     rows = []

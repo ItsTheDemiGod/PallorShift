@@ -593,3 +593,18 @@ not replaced.
   e = 0: its error is a factor (1 + e) ≈ 1 + 1e-308 on the distance, far inside the 1e-9 tolerance of (a″); on the
   seed-1000 phantom both give 21.0 for H0, peak memory 10 MB against 10 GB; (ii) at most 8 parallel workers. Results
   are per phantom and deterministic, so the worker count cannot change any value.
+
+- **2026-12-10 (Phase 10.1, after the amended validation was VALIDATED; declared BEFORE any anchored value
+  existed) — §5.1 anchor: valid range where the anchored statistic is undefined.** The first run of
+  `scripts/phase10_anchor.py` stopped while evaluating the white-balance range end-point (6504 − 4837 = 1667 K): for
+  at least one participant the perturbed combined-mask pixels kept only 26 non-black, non-clipped pixels, and the
+  frozen `chr_idx_erythema` requires 50 (`chromatic.valid_pixels`), so the anchored statistic (K5: mean over ALL 212
+  participants) is undefined there. No anchored magnitude, mean or ratio had been computed (log kept:
+  `logs/phase10_1_anchor_attempt1_undefined_endpoint.txt`). Reading adopted (literal, conservative): a member's
+  "valid range" (§5.1) is the registered range restricted to magnitudes at which the anchored statistic is defined
+  for every participant. If a range end-point is undefined, the outermost defined magnitude between 0 and that end is
+  found by bisection (30 steps) and used as the bracket end; the per-image EI is never averaged over a reduced set of
+  participants; if r is not bracketed inside the restricted range, the member falls back (K4) exactly as before. The
+  restricted ranges are written to the levels file (`defined_range`). Nothing else in the anchor procedure changed.
+  Also (declared): the floor check now reads only the needed non-label columns of the Girija tables (`usecols`), so no
+  class column is loaded in this phase.
