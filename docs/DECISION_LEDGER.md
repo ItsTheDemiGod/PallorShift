@@ -1283,6 +1283,24 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: done; the historical Phase 8.3 report still says "top of CLAUDE.md" and is left as written
 - Status history: 2026-12-10 ✅ Phase 10 (addendum)
 
+### D-103 ✅ DONE — Claim 3 v2 registration: clarifications before real data (§14 K1-K18)
+- Decided: 2026-12-10 · By: Claude Code, declared (rule set by the PI: most literal reading, then the more
+  conservative) · Phase: 10 (Step 1)
+- Earlier: frozen registration body (`ccca847`, tag `claim3-v2-registration`)
+- Now: 18 points audited; UNAMBIGUOUS (detail fixed): K1 Δ formation, K2 both sites, K3 eligible sets, K4 fallback
+  values, K5 anchored EI, K7 Girija eye fill, K8 bootstrap, K11 pairs/Betti, K15 luminance, K16 resolution
+  implementation; AMBIGUOUS (reading adopted): K6 NaN/undefined ICC (never set to 1), K9 64 px floor scope
+  (downsampling only), K10 mid-rank ECDF, K12 LBP neighbourhood, K13 GLCM, K14 Frangi on R's box + 40 px, K17
+  validation (a) run at fallback AND re-run at anchored levels, K18 phantom details. Recorded in the registration's
+  §14 as "Clarification before real data"; the body is unchanged
+- Why: the build must not make silent choices that could move a result (A3)
+- Supersedes: — · Superseded by: —
+- Evidence: docs/claim3_registration_v2.md §14 (Phase 10 Step 1 entry); commit "phase 10: registration
+  clarifications before real data"
+- Outcome: in force. Declared (A3): the structural-extractor and perturbation code was drafted in the working tree
+  while this entry was being written, before its commit; no data of any kind was opened
+- Status history: 2026-12-10 ✅ Phase 10
+
 ### Unsourced — PI to confirm
 
 Items that look like decisions but have no earlier source in the repository. They first appear in the Phase 8.3 prompt

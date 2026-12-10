@@ -392,3 +392,87 @@ not replaced.
   reported beside the joint (a, b). (3) Not pre-specified, therefore not computed: a paired test of the device AUROC
   difference; the two AUROCs are reported with separate CIs only. (4) **§5.1 anchor r = 1.6356 (bootstrap 95% CI
   1.5725-1.7030)**; the strong photometric levels are calibrated to it in the build phase.
+
+- **2026-12-10 (Phase 10 Step 1) — Clarification before real data.** Written before any code of the build phase,
+  and when **no real data, no labels and no real-image feature (chromatic or structural) had been computed** for
+  Claim 3. Audit of every point where two competent implementations could differ. Rule: the most literal reading;
+  where two remain, the more conservative (harder to reach CONFIRMED). The body above is unchanged.
+  - **K1 (§6.2) Δ_photo / Δ_res: UNAMBIGUOUS.** "Δ_member = median ICC(A,1) over the eligible structural features −
+    median over the chromatic features"; "Δ_photo = mean of Δ_member over white balance, exposure and gamma; Δ_res =
+    mean over blur, downsampling and JPEG, at the same level". Implemented as written: one Δ per member (difference of
+    two medians), the arm Δ = arithmetic mean of its three members; no pooled median over member × feature.
+  - **K2 (§7) both primary sites: UNAMBIGUOUS.** The verdict uses the four arm-level CIs (2 arms × 2 sites) at the
+    strong level; per-member Δ values are reported only. A member that is not evaluable at a site (K9) makes that
+    site's arm mean undefined, so that half counts as NOT holding (conservative; literal: the mean of three is not
+    computable from two).
+  - **K3 (§2, §6.2) eligible sets per member: UNAMBIGUOUS, stated per member.** Chromatic: all 191 frozen features for
+    every member. Structural: white balance = the 18 luminance Tier 3 features (GLCM y 8, LBP y 4, first-order y 6);
+    exposure, gamma = Tier 2 + Tier 3 = 49; blur, downsampling, JPEG = all 73. Minus §3 NaN drops (K6).
+  - **K4 (§5.1) fallback values: UNAMBIGUOUS.** White balance +1300.5 K, exposure +0.4413 EV, gamma −0.3262
+    (`results/tables/phase4p_magnitude_calibration.csv`, level `eyes_defy_to_girija`: the magnitudes that moved the
+    tissue-masked log(B/R) and L* medians by the Eyes-Defy → Girija difference, Phase 4). Operational reading of "cannot
+    reach r inside its range": bisection over the full registered range; if the target is not bracketed by the range
+    end-points, the member falls back. Mild / moderate of a fallback member = 1/3, 2/3 of its log-gain (exposure 0.1471,
+    0.2942 EV). Note (literal, not changed): the white-balance fallback is in the cooler direction, opposite to the
+    anchored (warmer) direction; it applies only if white balance cannot reach r.
+  - **K5 (§5.1) the anchored statistic: UNAMBIGUOUS, detail fixed.** Per-image EI = `chr_idx_erythema` exactly as the
+    frozen extractor computes it (mean over valid pixels of log10 R − log10 G; black and clipped pixels excluded; R, G
+    > 0), on the native oriented photo inside the combined mask (PIL NEAREST upsampling of the mask); participant set =
+    the 212 usable combined masks (Phase 3 table). Target = r × clean mean; r = 1.6356 (§14 Phase 9 entry).
+  - **K6 (§3, §6.1) NaN and undefined ICCs: AMBIGUOUS.** Adopted (literal extension of §3): (i) the > 5% NaN test is
+    applied once per site on the full data, over every evaluated member and level, and a feature dropped by it is
+    dropped from ALL of that site's family summaries and listed; the dropped set is held fixed in every bootstrap
+    resample; (ii) otherwise ICCs use, per feature, the images where both clean and perturbed values are finite;
+    (iii) a feature whose full-data ICC is undefined (zero variance, 0/0) for a member and level is listed and left out
+    of that member-level median; in a bootstrap resample, an undefined ICC is left out of that resample's median.
+    No undefined ICC is ever set to 1 (which would count a constant feature as perfectly stable).
+  - **K7 (§3, §4.2) Girija eye fill: UNAMBIGUOUS, detail fixed.** R = `repairs.girija_tissue_mask` computed on the
+    CLEAN image and held fixed under every perturbation (§5: "the tissue region R is unchanged"); perturbations act on
+    the whole image, fill included, so blur and resampling mix fill into the tissue border; that is the literal reading
+    and is not corrected. Structural features do not apply the chromatic extractor's black/clipped-pixel exclusion
+    (none is registered for them); they use every pixel of R.
+  - **K8 (§6.1, §6.2) bootstrap: UNAMBIGUOUS.** Participant-cluster percentile bootstrap, B = 2,000, seed 42; feature
+    sets fixed (K6); every ICC of every member and family recomputed on the same resample (paired).
+  - **K9 (§5.2) 64 px floor: AMBIGUOUS in scope.** Literal: it applies per image to the downsampling member only (blur
+    and JPEG do not change the size, so they always pass); tissue short side = the tissue bounding-box short side at
+    native resolution (Eyes-Defy: combined mask box in native photo px; Girija palm: crop short side; Girija eye:
+    Phase 8.5 `tissue_short_side`); blocked if short side / k < 64; a level is not evaluated at a site if > 10% of its
+    images are blocked; blocked counts are reported, never silently skipped.
+  - **K10 (§4.2) rank transform: AMBIGUOUS.** Adopted: q(v) = (#{G < v} + ½ #{G = v}) / |R| over pixels of R (the
+    mid-rank empirical CDF, literal). Strictly increasing maps leave it unchanged either way.
+  - **K11 (§4.2, §4.3) pairs and Betti levels: UNAMBIGUOUS, detail fixed.** gudhi CubicalComplex on the image with
+    +∞ outside R; essential pairs excluded everywhere (incl. Betti counts at rank levels); "positive" = finite
+    death > birth; Betti at level q counts positive pairs with q(b) ≤ q < q(d). Medians, IQRs: numpy defaults (linear
+    interpolation). Empty set → NaN (handled by K6).
+  - **K12 (§4.4) LBP neighbourhood: AMBIGUOUS.** "whole neighbourhood lies in R" adopted as: every pixel the
+    bilinear sampling can touch, i.e. R eroded by a (2⌈radius⌉ + 1)-square (3×3 at radius 1, 7×7 at radius 3).
+  - **K13 (§4.5) GLCM: AMBIGUOUS.** Quantisation level = min(⌊v · 32 / 256⌋, 31) for v ∈ [0, 255] (G uint8; Y float);
+    outside R = level 32. Per distance and angle: symmetric count matrix (skimage, levels = 33), drop row/column 32,
+    normalise to sum 1, then `graycoprops`; the four angle values of each property are averaged. An empty matrix →
+    NaN.
+  - **K14 (§4.5) Frangi: AMBIGUOUS.** "the image" could be the whole photograph or the tissue neighbourhood; with
+    `gamma=None` skimage sets the scale from the maximum Hessian norm over the image, so scene content far from the
+    tissue (eyelids, lashes, background) would change the feature. Adopted: `frangi` on the green channel (float64,
+    0-255, not rescaled) of the image cropped to R's bounding box padded by 40 px (≥ 4 × the largest sigma; clipped at
+    the image border), then restricted to R; Otsu threshold on the vesselness values of R; vessel = vesselness > threshold within R.
+    Width: Euclidean distance transform of the vessel mask (distance to the nearest non-vessel pixel; outside R counts
+    as non-vessel), sampled on `skeletonize(vessel)`, mean × 2. Branch: skeleton pixels with ≥ 3 skeleton
+    8-neighbours per 10^4 pixels of R. Constant vesselness or empty skeleton → NaN.
+  - **K15 (§4.2, §4.5) luminance: UNAMBIGUOUS, detail fixed.** Y = `rgb2gray(img) · 255` (float64); Tier 3 luminance
+    LBP on float Y; first-order Y statistics by `chromatic._summ` (population SD, Fisher kurtosis, 0 for constant).
+  - **K16 (§5.2) resolution/compression implementation: UNAMBIGUOUS, detail fixed.** Blur: skimage `gaussian`
+    defaults otherwise (mode "nearest", truncate 4.0), then `np.rint` and clip. Down/up: PIL `resize` of the RGB image
+    with BOX to (⌈W/k⌉, ⌈H/k⌉), then BICUBIC to (W, H). JPEG: the existing `perturbations.jpeg` (Pillow encoder,
+    `subsampling=2` = 4:2:0, default quantisation tables, quality 90 / 75 / 50).
+  - **K17 (§11) validation levels: AMBIGUOUS (ordering).** §11(a) tests "every §5.1 member and level", but the
+    anchored white-balance and gamma levels are calibrated after validation. Adopted (conservative, two chances to
+    fail): (a) is run first at the Phase 4 fallback magnitudes (strong) with their 1/3 and 2/3, and RE-RUN on the same
+    phantoms at the final anchored levels after calibration; the instrument counts as validated only if (a) passes at
+    both. A failure at the re-run is a validation failure under §11's one-fix rule.
+  - **K18 (§11) phantom details left open: AMBIGUOUS.** Fixed now: background (R, G, B) = (190, 150, 140), i.i.d.
+    Gaussian noise SD 4 per channel; per vessel: depth d ~ U(10, 40) in G, 0.25 d in R and 0.5 d in B ("proportionally
+    less": haemoglobin absorbs least in red); width w ~ U(1, 3) px with a Gaussian cross-section of SD w/2; overlapping
+    vessels combine by the maximum depth; centre-line control points uniform in the tissue disc; values rounded and
+    clipped to uint8. (b): the same geometry and noise realisation rendered at each depth factor. (c): "below" =
+    strictly less. The registered verdict uses the 512 × 512 phantoms only; larger phantoms (short sides ≈ 1,329 and
+    1,061 px) are used for engineering checks and timing, not for (a)-(d).
