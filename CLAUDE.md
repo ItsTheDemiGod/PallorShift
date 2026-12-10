@@ -2,8 +2,8 @@
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 8.6 (Yakimov audit, Girija deferral-label test, palm/eye exclusions, Collings re-check, radiomics
-  prior art): ✅ COMPLETE (2026-12-10).
+- **Current phase:** 9 (Claim 3 v2 registration + Collings paired-device analysis): 🔄 registration FROZEN
+  (tag `claim3-v2-registration`); Collings analysis next (2026-12-10).
 - **Last commit:** the commit "phase 8.6: Yakimov audit, Girija deferral-label test, palm exclusions, Collings re-check,
   radiomics prior art" (hash in `git log`). Before it: `3d0ea90` "phase 8.5: …".
 - **Next action:** Claim 3 v2 registration (D-068 design, D-081 primary analysis), after the PI confirms sites and
@@ -1169,6 +1169,10 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: Girija binary class usable for a RELATIVE chromatic-vs-structural informativeness check on palm and eye,
   limitation adjacent (donor pass/fail at 12.5; values ≥ 12.5 largely placeholders); continuous Hb unusable
 - Status history: 2026-12-10 ✅ Phase 8.6
+- 2026-12-10 (Phase 9, A7, D-098): P2 ("all 13.0 values lie in the ≥ 12.5 group") was tautological by arithmetic and
+  could not have failed; the error originated in the planning-chat brief, not in Claude Code (Phase 8.6 §1.3 already
+  flagged it as non-diagnostic). H-DEF support rests mainly on P1; P3 held only narrowly and the pre-specified
+  equal-width comparison showed no difference. Verdict wording unchanged; this line is the qualification.
 
 ### D-090 ✅ DONE — Girija palm and eye exclusion manifests (pre-specified rule)
 - Decided: 2026-12-10 · By: Claude Code, declared · Phase: 8.6
@@ -1212,7 +1216,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: no C1 trigger
 - Status history: 2026-12-10 ✅ Phase 8.6
 
-### D-093 ⏳ OPEN — PI to confirm the Claim 3 site list and label use in light of Phase 8.6, then the Claim 3 v2 registration
+### D-093 ✅ DONE — PI to confirm the Claim 3 site list and label use in light of Phase 8.6, then the Claim 3 v2 registration
 - Decided: — (open) · By: PI · Phase: 8.6
 - Earlier: D-079 (sites), D-080 (label use)
 - Now: Yakimov fails the gate (D-087), so the labelled-site candidate falls away; H-DEF SUPPORTED (D-089), so a
@@ -1222,8 +1226,87 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Why: the inputs changed the site picture
 - Supersedes: — · Superseded by: —
 - Evidence: docs/phase_reports/phase8_6_inputs_for_claim3.md §6
-- Outcome: pending; precedes the registration
-- Status history: 2026-12-10 ⏳ Phase 8.6
+- Outcome: closed by D-094 to D-097 (Phase 9)
+- Status history: 2026-12-10 ⏳ Phase 8.6; 2026-12-10 ✅ Phase 9 (PI confirmed sites and label use: D-094 to D-097)
+
+### D-094 ✅ DONE — Claim 3 sites confirmed: PRIMARY Eyes-Defy conjunctiva and Girija palm; SECONDARY Girija eye; Yakimov not a Claim 3 site
+- Decided: 2026-12-10 · By: PI · Phase: 9
+- Earlier: D-079 (sites, Yakimov candidate); D-093 open
+- Now: PRIMARY = Eyes-Defy conjunctiva (Hb labels of record) and Girija palm (relative check with the binary
+  deferral label); SECONDARY = Girija eye. Yakimov is not a Claim 3 site (resolution gate INFEASIBLE, D-087)
+- Why: Phase 8.6 inputs (D-087, D-089)
+- Supersedes: — (refines D-079, which stays ✅) · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: written into `docs/claim3_registration_v2.md` §3
+- Status history: 2026-12-10 ✅ Phase 9
+
+### D-095 ✅ DONE — Girija binary class approved for the RELATIVE informativeness check on palm and eye, with a mandatory adjacent caveat
+- Decided: 2026-12-10 · By: PI · Phase: 9
+- Earlier: D-080 (conditional on H-DEF); D-089 (H-DEF SUPPORTED)
+- Now: approved. Mandatory caveat beside every such result, verbatim: "H-DEF supported by the pre-registered rule, but
+  resting mainly on P1 (whole-number heaping); class = probable donor-deferral label at Hb <12.5; continuous Hb
+  unusable."
+- Why: D-080's condition met; D-098 qualifies the strength of the support
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: in the registration (§3, §6)
+- Status history: 2026-12-10 ✅ Phase 9
+
+### D-096 ✅ DONE — Collings 2016 used as SUPPORTING real-device evidence (chromatic side of Claim 3; Claim 1 mechanism); image-dataset status stays EXCLUDED
+- Decided: 2026-12-10 · By: PI · Phase: 9
+- Earlier: D-091 (role proposed)
+- Now: CC0, paired LX5 / iPhone 5S palpebral erythema index, n = 94, venous Hb. Supporting published-measurement
+  evidence only; still EXCLUDED as an image dataset (criterion 2, no images)
+- Why: the only real paired-device chromatic data available
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: analysis plan in registration §10; run after the freeze (D-100)
+- Status history: 2026-12-10 ✅ Phase 9
+
+### D-097 ✅ DONE — Yakimov assigned to Claim 2's definition axis (cutoffs 12.0 / 12.5 / 13.0 on venous Hb), optionally a colour-only calibration check; not used in Claim 3
+- Decided: 2026-12-10 · By: PI · Phase: 9
+- Earlier: D-087 (INCLUDED WITH RESTRICTIONS, not a Claim 3 site)
+- Now: definition axis with single cutoffs (no sex column, so WHO sex-specific cutoffs cannot be built, R-Y2);
+  optional colour-only calibration check within Yakimov
+- Why: gate INFEASIBLE for structural features; clean venous Hb
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: for the Claim 2 phase
+- Status history: 2026-12-10 ✅ Phase 9
+
+### D-098 ✅ DONE — A7: Phase 8.6 H-DEF prediction P2 was tautological; support rests mainly on P1
+- Decided: 2026-12-10 · By: PI (declared) · Phase: 9
+- Earlier: D-089 listed P2 as holding
+- Now: P2 could not have failed (13.0 ≥ 12.5 by arithmetic). The error originated in the planning-chat brief, not in
+  Claude Code. P3 held only narrowly; the pre-specified equal-width comparison showed no difference
+- Why: A7
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10; docs/phase_reports/phase8_6_inputs_for_claim3.md §1.3, §3
+- Outcome: dated line appended to D-089
+- Status history: 2026-12-10 ✅ Phase 9
+
+### D-099 ✅ DONE — Claim 3 v2 registration (D-068 design, D-081 primary analysis) written and frozen before any real-data feature
+- Decided: 2026-12-10 · By: PI (design); Claude Code (document) · Phase: 9
+- Earlier: D-024 (⛔, superseded by D-068); D-068 design; D-081 primary analysis
+- Now: `docs/claim3_registration_v2.md`, with the synthetic precision simulation (§8)
+- Why: pre-registration before any Claim 3 feature is computed on real images
+- Supersedes: — (D-024 already ⛔ by D-068; no Claim 3 test of record remains active) · Superseded by: —
+- Evidence: docs/claim3_registration_v2.md
+- Outcome: Claim 3 v2 registration frozen at the commit tagged `claim3-v2-registration` ("phase 9: Claim 3 v2
+  registration (frozen)"; hash recorded in the Phase 9 close-out line below). Structural family 73 features (Tier 1
+  24, Tier 2 20, Tier 3 29); MDE80 Δ ≈ 0.05-0.08 (Eyes-Defy), 0.02-0.04 (Girija palm). D-068 and D-081 stay ✅
+  (implemented here); no Claim 3 test-of-record entry was still active to supersede (D-024 ⛔ since Phase 8.5)
+- Status history: 2026-12-10 🔄 Phase 9; 2026-12-10 ✅ Phase 9 (frozen)
+
+### D-100 🔄 IN PROGRESS — Collings paired-device analysis per registration §10, run after the freeze
+- Decided: 2026-12-10 · By: PI · Phase: 9
+- Earlier: Phase 8.6 descriptive aggregates (post hoc, declared)
+- Now: device agreement, threshold transfer, model transfer; device-mean ratio = §5 photometric anchor
+- Why: D-096
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-10
+- Outcome: pending
+- Status history: 2026-12-10 🔄 Phase 9
 
 ### Unsourced — PI to confirm
 

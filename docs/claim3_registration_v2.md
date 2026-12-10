@@ -1,0 +1,386 @@
+# Claim 3: registration v2 (chromatic vs structural feature stability, crossed design), Phase 9
+
+**Registered 2026-12-10. Committed, tagged `claim3-v2-registration` and pushed BEFORE any chromatic or structural
+feature is computed on any real image for Claim 3.** Nothing in this document may be changed after that commit. Any
+departure goes into §14 as a dated entry; the body is not edited. If any part proves unworkable, the analysis stops
+and the decision goes to the principal investigator.
+
+**Declared context (A3).** Written after: the Phase 3/4 chromatic features were extracted on Eyes-Defy (palpebral
+mask) and Girija eye, and Phase 4 fitted chromatic models on them; Phase 8.5/8.6 audited Girija palm and eye (image
+sizes, duplicates, compression) and Collings (device means and Spearman, post hoc). No structural feature has ever
+been computed on any real image in this project, and no chromatic feature has been computed on Girija palm or on the
+Eyes-Defy combined mask. The one real-data number used to anchor a perturbation (the Collings device-mean ratio,
+§5.1) was already visible as a Phase 8.6 descriptive aggregate (30.74 / 18.79); it is recomputed under §10 after the
+freeze.
+
+## 1. Claim wording (unchanged)
+
+> Chromatic and structural features differ in stability under acquisition shift.
+
+Only the test design changed (D-068: 2×2 feature family × shift family, crossover prediction, informativeness
+pairing, real shifts as support; D-081: synthetic perturbation chains with ICC as the primary analysis), with PI
+approval under C1. The earlier test of record (`d_slope_departure`, D-024) is superseded and not used.
+
+## 2. Hypotheses
+
+- **H3-X (primary, crossover).** At each primary site, with
+  Δ = median ICC(A,1) over structural features − median ICC(A,1) over chromatic features (§6.2):
+  Δ_photo > 0 under the photometric family, and Δ_res < 0 under the resolution/compression family.
+- **H3-T1 (positive control).** Tier 1 structural features have ICC(A,1) ≥ 0.99 under strictly monotone
+  per-channel photometric maps of the channel they are computed on (exposure and gamma act strictly monotonically on
+  each encoded channel before 8-bit rounding; white balance leaves the green channel unchanged, §5.1). Any shortfall
+  is the measured cost of 8-bit rounding and clipping (the four conditions of `docs/source_verification_v1.md` S4.1).
+  Because Tier 1 invariance under these maps is a theorem, Tier 1 is **EXCLUDED from the photometric arm of H3-X**
+  and **INCLUDED in the resolution arm**. By the same logic, every green-channel structural feature is excluded from
+  the white-balance member of the photometric arm (the perturbation does not change the green channel; §5.1).
+- **H3-I (informativeness, co-primary reporting requirement).** Every robustness result is reported together with
+  the informativeness of the same features (§6.3). Stability is never reported alone.
+- **H3-S (secondary; from Wemyss et al. 2025, V46, D-085).** Chromatic features become more informative when
+  structural features are added: nested cross-validated AUROC of chromatic-only vs chromatic + structural on
+  Eyes-Defy (§6.5).
+
+## 3. Data and exclusions (D-094, D-095)
+
+- **Eyes-Defy conjunctiva (PRIMARY).** All participants with a repaired combined (palpebral + forniceal) mask
+  (Phase 3: 212 combined masks, all usable; the 6 without one are the documented "forniceal not visible" cases).
+  Robustness (no labels): all with a combined mask. Informativeness: those with lab Hb; label of record = WHO
+  sex-specific (`y_who_sex_specific`, analysis plan v2 §3). Italy is a single cohort (D-009); every Eyes-Defy result
+  is repeated in the pre-defined sensitivity analysis stratified at the Italy 1-31 / 32-123 discontinuity
+  (amendment v2.1).
+  - *Declared change from Phase 4 (A3):* Phase 4 read chromatic features from the palpebral mask (218). Claim 3 uses
+    the combined mask for BOTH families so that they read the same tissue (prompt specification).
+- **Girija palm (PRIMARY).** Phase 8.6 exclusion manifest applied (`data/interim/phase8_6_exclusion_manifest_girija_palm.csv`):
+  2,680 images, 1,368 participants (1,312 with both palms). Rows are images; every bootstrap resamples participants
+  (both palms together). Label for the relative informativeness check only: CSV class (Hb < 12.5).
+- **Girija eye (SECONDARY; reported, not part of the H3-X verdict).** Phase 8.6 manifest: 2,728 images, 1,370
+  participants. Same label rule.
+- **Mandatory caveat** beside every Girija informativeness result, verbatim (D-095): "H-DEF supported by the
+  pre-registered rule, but resting mainly on P1 (whole-number heaping); class = probable donor-deferral label at Hb
+  <12.5; continuous Hb unusable."
+- **Yakimov: not used** (D-087, D-097). Collings: §10 only (no images).
+- **Participant flow** is reported per site: in the release → after manifests → with a readable image → with all
+  features extracted at every evaluated level (counts of extraction failures per feature and level). A feature that is
+  undefined (NaN) for > 5% of images at a site at any evaluated level is dropped from that site's family summaries
+  and listed; otherwise NaN images are dropped for that feature only.
+
+## 4. Features (frozen lists; the build phase implements exactly these)
+
+### 4.1 Chromatic (frozen, unchanged)
+
+The 191 features of `src/pallorshift/features/chromatic.py` (frozen at `3a8b87e`, amendment v2.1), `chr_n_pixels`
+excluded. Read from the source photograph inside the tissue region (B8), exclusion of black and clipped pixels as in
+the extractor.
+- **Pixel scale (declared, A3):** at NATIVE resolution, on exactly the same pixels as the structural features (the
+  combined mask nearest-neighbour upsampled to the EXIF-oriented native photo for Eyes-Defy). Phase 3/4 read
+  Eyes-Defy colour after box-resampling the photo to mask size; that would read chromatic features at about 1/4 of the
+  structural resolution and blunt the resolution arm for chromatic features only. Descriptive sensitivity: the
+  Eyes-Defy chromatic ICCs recomputed at mask scale (Phase 3 pipeline). The feature definitions are unchanged.
+
+### 4.2 Structural: common settings
+
+- **Channel:** a SINGLE channel, sRGB green as delivered (uint8, no linearisation). Why: haemoglobin absorbs most
+  strongly in the green band, so vessels and pallor contrast are highest there; and any channel combination would put
+  a feature in Tier 3 (S4.4: per-channel monotone maps do not preserve order on a weighted sum). The only exception is
+  the named grayscale (luminance) Tier 3 features: Y = 0.2125 R + 0.7154 G + 0.0721 B (`skimage.color.rgb2gray`),
+  scaled to [0, 255].
+- **Tissue region R** at native resolution: Eyes-Defy = combined mask, nearest-upsampled to the oriented photo;
+  Girija palm = the whole crop (no fill, Phase 8.5); Girija eye = `repairs.girija_tissue_mask` (non-fill pixels,
+  eroded 2 px). No smoothing or resampling of the image before any Tier 1/2 feature.
+- **Filtration:** sublevel-set cubical filtration of G on R (pixels are top-dimensional cells; lower-star
+  extension), pixels outside R set to +∞ so they never enter. Vessels are dark in green, so H0 classes are dark
+  components (vessel segments, pits) and H1 classes are dark loops enclosing brighter regions. Finite pairs only for
+  lifetime statistics; essential classes are excluded (they describe the region's topology, which no image
+  perturbation changes). A pair is "positive" if death > birth.
+- **Rank transform:** q(v) = empirical CDF of G over R (mid-ranks for ties, scaled to [0, 1]). A strictly increasing
+  map leaves q unchanged, so quantities in q units are Tier 1.
+- **Libraries (installed and pinned in the build phase, not now):** `gudhi` (CubicalComplex) for persistence;
+  `scikit-image` 0.26.0 (graycomatrix/graycoprops, local_binary_pattern, frangi, skeletonize, filters.threshold_otsu,
+  rgb2gray, gaussian); `scipy.ndimage` (distance transform, convolution); `Pillow` (resampling, JPEG).
+- **No mask-geometry features.** Purely geometric mask features (area, perimeter, solidity) are Tier 1 in S4.5, but
+  no perturbation in §5 changes the mask, so their ICC is 1 by construction in both arms. They would inflate the
+  structural median without measuring anything and are not part of the family.
+
+### 4.3 Tier 1 (order-based, single channel, threshold-free): 24 features
+
+For d ∈ {0, 1} (H0, H1), 12 each:
+
+| Name | Definition |
+|---|---|
+| `st1_h{d}_npairs` | number of positive finite pairs |
+| `st1_h{d}_density` | npairs per 10^4 pixels of R (R is fixed under every perturbation) |
+| `st1_h{d}_birthq_med` | median of q(birth) over positive pairs |
+| `st1_h{d}_deathq_med` | median of q(death) |
+| `st1_h{d}_rlife_med` | median rank-lifetime q(death) − q(birth) |
+| `st1_h{d}_rlife_iqr` | IQR of rank-lifetimes |
+| `st1_h{d}_rlife_max` | maximum rank-lifetime |
+| `st1_h{d}_betti_q{10,25,50,75,90}` | number of classes alive at rank level q (born at q(b) ≤ q < q(d)), 5 features |
+
+Invariance group claimed: all strictly increasing maps of G (exposure, gamma on the encoded channel), up to 8-bit
+rounding and clipping; the identity under white balance (G unchanged).
+
+### 4.4 Tier 2 (persistence-valued, normalised, interpolated order statistics): 20 features
+
+For d ∈ {0, 1}, 8 each, lifetimes ℓ = death − birth in G units over positive finite pairs:
+
+| Name | Definition | Invariance group |
+|---|---|---|
+| `st2_h{d}_life_mean` | mean ℓ | none exact; drift ≤ 2 · sup over t of abs(φ(t) − t) (stability) |
+| `st2_h{d}_life_med` | median ℓ | as above |
+| `st2_h{d}_life_max` | max ℓ | as above |
+| `st2_h{d}_totpers` | Σ ℓ | as above |
+| `st2_h{d}_entropy` | −Σ (ℓ/L) log2(ℓ/L), L = Σ ℓ | positive scaling of ℓ, hence positive affine maps of G |
+| `st2_h{d}_life_mean_iqr` | mean ℓ / IQR(G over R) | positive affine maps of G |
+| `st2_h{d}_life_max_iqr` | max ℓ / IQR(G over R) | positive affine maps of G |
+| `st2_h{d}_totpers_area_iqr` | Σ ℓ / (area(R) · IQR(G over R)) | positive affine maps of G |
+
+LBP on green, 4 features: `st2_lbp_g_r{1,3}_{entropy,energy}` = Shannon entropy (bits) and energy (sum of squared
+fractions) of the 10-bin histogram of uniform rotation-invariant LBP codes (`local_binary_pattern(G, P=8, R,
+method="uniform")`, R ∈ {1, 3}) over pixels of R whose whole neighbourhood lies in R. **Tier 2, reason:** LBP compares
+each neighbour with the centre (g_p ≥ g_c), which a strictly increasing map preserves; but skimage samples off-grid
+neighbours (the diagonals at R = 1, most neighbours at R = 3) by bilinear interpolation, an average, which commutes
+only with positive affine maps (S4.4). Invariance group: positive affine maps of G.
+
+**Optics caveat (Wemyss et al. 2025, V46; D-085), stated as required:** vessel depth and diameter change intensity
+contrast without changing visible geometry, so lifetimes (contrast) depend on the same optics that drive chromatic
+features. Tier 2 features are therefore NOT independent of the physics behind the chromatic family; a Tier 2 result
+cannot be read as "structure without colour".
+
+### 4.5 Tier 3 (not invariant): 29 features
+
+| Name | Definition | Tier 3 because |
+|---|---|---|
+| `st3_glcm_{g,y}_d{1,4}_{contrast,homogeneity,energy,correlation}` (16) | GLCM of the channel quantised to 32 equal-width levels over 0-255; distances 1 and 4 px, angles 0/45/90/135°, symmetric, normed, averaged over angles; pixels outside R mapped to a 33rd level whose row and column are removed before normalising | depends on intensity differences and fixed bin edges |
+| `st3_lbp_y_r{1,3}_{entropy,energy}` (4) | as the green LBP (§4.4) on luminance Y | Y combines channels (S4.4) |
+| `st3_fo_y_{mean,sd,skew,kurt,p05,p95}` (6) | first-order statistics of Y over R (definitions as in `chromatic._summ`) | intensity, channel combination |
+| `st3_frangi_density` | share of R classified vessel: `frangi(G, sigmas=(1, 2, 4, 8), black_ridges=True, beta=0.5, gamma=None)` within R, thresholded by Otsu on the vesselness of R | Hessian at scale σ smooths the image; the Otsu threshold and the default gamma depend on intensity |
+| `st3_frangi_width` | 2 × mean Euclidean distance transform of the vessel mask, sampled on its skeleton (px) | as above |
+| `st3_frangi_branch` | skeleton pixels with ≥ 3 skeleton 8-neighbours, per 10^4 pixels of R | as above |
+
+- **Declared deviation from the prompt (A3):** first-order statistics of the GREEN channel are NOT included in the
+  structural family: `chr_rgb_g_{mean, sd, median, skew, kurt, p05, ..., p95}` are already frozen chromatic features,
+  so including them would put the same quantity in both families. First-order statistics of luminance are included
+  as asked; they are intensity, not structure, and are flagged in every Tier 3 table.
+- **Totals:** Tier 1 = 24, Tier 2 = 20, Tier 3 = 29; structural family = **73** (the precision simulation used a
+  placeholder 60, §8). Green-channel structural features: 24 + 20 + 11 (GLCM g 8, Frangi 3) = 55; luminance: 18.
+
+## 5. Perturbations
+
+All perturbations act on the native-resolution oriented photograph (uint8 sRGB); the tissue region R is unchanged.
+Both families are then extracted from the perturbed image. Mapping to D-068: white balance = colour temperature
+(Planckian kelvin shift); "resampling" = downsample-then-upsample.
+
+### 5.1 Photometric family (existing `perturbations.py`)
+
+| Member | Function | Notes |
+|---|---|---|
+| white balance | `white_balance(m = kelvin shift)` | von Kries gains in linear sRGB normalised to **G = 1**: the green channel is returned unchanged (up to the exact 8-bit round trip), so every green-channel structural feature is invariant to it by construction (H3-T1; excluded from this member's H3-X contrast, §2) |
+| exposure | `exposure(m = EV)` | linear gain 2^m; strictly increasing on each encoded channel before rounding/clipping |
+| gamma | `gamma(m = log2 exponent)` | v → v^(2^m) on encoded values; strictly increasing |
+
+**Anchoring (calibrated in the build phase on Eyes-Defy clean tissue only; no labels, no structural features):**
+- r = Collings device-mean ratio, mean palpebral EI(iPhone 5S) / mean EI(LX5), from §10(i) (direction LX5 →
+  iPhone, r > 1). Collings' EI is a scaled log(R) − log(G) ("EI = log(S_red) − log(S_green)", ImageJ log), and the
+  frozen `chr_idx_erythema` is log10 R − log10 G: both are proportional to ln(R/G), so a ratio carries over.
+- **Strong** = the magnitude at which the mean `chr_idx_erythema` over Eyes-Defy clean tissue (combined mask,
+  native pixels, all participants with a combined mask) is multiplied by r. Solved by bisection on the participant
+  mean of per-image EI to |achieved/target − 1| ≤ 0.005, within the valid ranges: white balance shift such that
+  1667 ≤ 6504 + m ≤ 25000 K (warmer direction, m < 0); gamma m ∈ [0, 3]; exposure m ∈ [−3, 3].
+- **Fallback:** if r cannot be produced by §10, or a member cannot reach r inside its range, that member's strong
+  level = its Phase 4 dataset-scale magnitude (`phase4p_magnitude_calibration.csv`, `eyes_defy_to_girija`: white
+  balance +1300.5 K, exposure +0.4413 EV, gamma −0.3262). **Expected in advance:** exposure is a common gain in linear
+  light, which leaves R/G almost unchanged after encoding, so exposure will almost certainly fall back.
+- **Mild / moderate** = 1/3 and 2/3 of the strong level's log-gain: EV for exposure; log2 exponent for gamma; for
+  white balance, the kelvin shift at which ln(g_R / g_B) is 1/3 and 2/3 of the strong level's.
+- The same magnitudes are applied unchanged to Girija palm and eye.
+
+### 5.2 Resolution / compression family
+
+| Member | Mild / moderate / strong | Implementation |
+|---|---|---|
+| Gaussian blur | σ = 0.5 / 1.5 / 3.5 px | `skimage.filters.gaussian(img, sigma, channel_axis=-1, preserve_range=True)`, rounded and clipped to uint8; σ = (k − 1)/2 for k = 2, 4, 8, the anti-aliasing σ of a k-fold downsample |
+| downsample-then-upsample | k = 2 / 4 / 8 | down by `PIL.Image.resize(..., BOX)` to (⌈W/k⌉, ⌈H/k⌉) (area averaging, like sensor binning), up by `Image.BICUBIC` to (W, H) |
+| JPEG re-compression | quality 90 / 75 / 50 | existing `jpeg(m = 100 − quality)`, 4:2:0 |
+
+- **Floor:** no perturbation may take the tissue short side below 64 px. Applied per image to the downsampling
+  member: an image with (median-box tissue short side) / k < 64 is excluded from that level and counted; a level is
+  not evaluated at a site if > 10% of its images fail. Check from the Phase 8.5 gate (`phase8_5_resolution_gate.csv`):
+  Eyes-Defy native short side median 1,329, p10 1,024 → at k = 8: 166 / 128 (passes); Girija palm 1,061 / 823 → 133 /
+  103 (passes). Girija eye 273 / 175 → k = 4 gives p10 44 and k = 8 median 34, so on the SECONDARY site only k = 2 is
+  expected to be evaluable (declared now).
+- **Anchoring premises checked (A3, declared):** the prompt's "factor 8 approximates the Eyes-Defy native vs
+  Girija-eye tissue-scale ratio" does not hold on the box measure: 1,329 / 273 = 4.9 (on post hoc tissue thickness
+  1,329 / 130 ≈ 10). k = 4 and 8 bracket it. "Quality 75 matches the estimated Girija compression level" holds for
+  Girija NAILS (q ≈ 75, Phase 8.5), an excluded site; Girija palm and eye are q ≈ 95. The levels are kept as
+  specified; these are the stated anchors' real values.
+- **Seeds:** every perturbation here is deterministic (the `seed` argument is unused by these members); bootstraps
+  and folds use seed 42 (`config.RANDOM_SEED`).
+
+## 6. Metrics
+
+### 6.1 Robustness per feature
+
+- **ICC(A,1)** (absolute agreement, PRIMARY; detects level shifts, which break calibration) and **ICC(C,1)**
+  (consistency, SECONDARY; detects ranking change), between clean and perturbed values across images at a site,
+  two-way model, single measurement (McGraw & Wong 1996; `evaluation/device_agreement.py`, which reproduces Shrout &
+  Fleiss 1979 Table 2: ICC(2,1) = 0.29, ICC(3,1) = 0.71).
+- 95% CI: participant-cluster percentile bootstrap, B = 2,000, seed 42.
+- **Class (Zwanenburg et al. 2019, Sci Rep 9:614):** robust if the ICC(A,1) lower CI ≥ 0.90; non-robust if the upper
+  CI < 0.90; indeterminate otherwise.
+
+### 6.2 Family summary and the contrast
+
+- Per site, perturbation member, level and family (and per tier): median ICC(A,1), share robust / indeterminate /
+  non-robust.
+- For one member: Δ_member = median ICC(A,1) over the eligible structural features − median over the chromatic
+  features. Eligible structural features: photometric arm = Tier 2 + Tier 3, minus green-channel features for white
+  balance (that member's structural set is the 18 luminance features); resolution arm = all tiers.
+- **Δ_photo** = mean of Δ_member over white balance, exposure and gamma; **Δ_res** = mean over blur, downsampling
+  and JPEG, at the same level. Per-member Δ values are always reported beside them.
+- CI: participant-cluster percentile bootstrap, B = 2,000, seed 42; each resample recomputes every ICC of every
+  member and family on the same participants (paired).
+
+### 6.3 Informativeness (H3-I)
+
+- Per feature: univariate clean-image AUROC, reported as |AUROC − 0.5|, with participant bootstrap CI.
+- Per family (chromatic, structural, and structural by tier): nested cross-validated L2-logistic AUROC. Outer folds:
+  Eyes-Defy = Phase 2 fold of record (`splits/eyes_defy_folds.csv`); Girija = `StratifiedGroupKFold(5, shuffle=True,
+  random_state=42)` grouped by participant (palm and eye separately). Inner: 5-fold grid over C ∈ {10^-3, …, 10^2}
+  (6 values) maximising AUROC. Pipeline: median imputer with indicator → standardisation → LogisticRegression(L2).
+  AUROC of the pooled out-of-fold predictions, participant bootstrap CI (B = 2,000). For Girija, an image-level
+  prediction is averaged to the participant before the AUROC.
+- Eyes-Defy: label of record. Girija: RELATIVE only (chromatic vs structural on the same participants), with the
+  D-095 caveat adjacent. No absolute Girija AUROC is interpreted as screening accuracy.
+
+### 6.4 Matched-information sensitivity
+
+H3-X repeated with each family restricted to its 10 most informative features (ranked by clean univariate
+|AUROC − 0.5| at that site; Girija by the deferral label). ICC uses no labels, so the selection does not leak into
+robustness. For white balance, the structural top-10 is drawn from the 18 luminance features.
+
+### 6.5 Model-level secondary and H3-S
+
+- Per family, for the clean-trained out-of-fold model (Eyes-Defy, §6.3 pipeline with the selected C), applied to
+  perturbed images without refitting: ΔAUROC and joint calibration intercept / slope (`calibration_intercept_and_slope`)
+  per member and level, paired participant bootstrap CIs. Descriptive; subject to hard constraint 7 (small ΔAUROC is
+  not distinguishable from 0 at n ≈ 211).
+- **H3-S:** nested CV AUROC of chromatic vs chromatic + structural (Eyes-Defy, same outer folds), paired bootstrap CI
+  of the difference. Secondary; a CI containing 0 is INCONCLUSIVE with its width stated.
+
+## 7. Decision rules (pre-specified, at the STRONG level of each family)
+
+- **H3-X CONFIRMED:** the 95% CI of Δ_photo lies above 0 AND the CI of Δ_res lies below 0, on BOTH primary sites
+  (Eyes-Defy conjunctiva, Girija palm). This is an intersection-union rule (all four must hold), so no multiplicity
+  correction is applied.
+- **PARTIALLY CONFIRMED:** both halves on one primary site, or one half on both sites; the report states which.
+- **NOT CONFIRMED:** otherwise.
+- Named outcomes, reported when they occur: **structural dominance** (Δ CI > 0 in both families), **chromatic
+  dominance** (Δ CI < 0 in both families).
+- All four Δ values (two arms × two primary sites) are reported at all three levels, with the secondary site and the
+  §6.4 sensitivity, whatever the verdict (A5).
+- A non-detection is INCONCLUSIVE when |Δ̂| is below the §8 MDE for that site, never "no difference" (A1).
+- **H3-T1:** PASS if ICC(A,1) ≥ 0.99 for ≥ 95% of Tier 1 features under each photometric member and level at each
+  site; otherwise the measured violation (which features, how far, attributable to rounding / clipping) is itself
+  reported as a finding.
+
+## 8. Precision (Step 2; synthetic only, `scripts/phase9_precision.py`, `results/tables/phase9_precision.csv`, figure `phase9_precision`)
+
+Simulation: F_c = 191 chromatic, F_s = 60 structural features (placeholder; the frozen family has 73); clean and
+perturbed values with known per-feature ICC (chromatic median 0.80, logit spread ±0.5; structural median 0.80 + Δ);
+one shared factor per family with between-feature correlation ρ = 0.5 or 0.9; 500 replicates per cell, participant
+bootstrap B = 1,000, seed 42. Statistic: Δ̂ = median ICC_struct − median ICC_chrom for ONE perturbation member.
+
+| n | ρ | true Δ = 0: share CI excl. 0 | CI width at Δ = 0.05 | power Δ = 0.02 | 0.05 | 0.10 | 0.15 | MDE80 |
+|---|---|---|---|---|---|---|---|---|
+| 217 | 0.5 | 0.042 | 0.064 | 0.22 | 0.89 | 1.00 | 1.00 | **0.046** |
+| 217 | 0.9 | 0.050 | 0.111 | 0.11 | 0.44 | 0.99 | 1.00 | **0.083** |
+| 1,368 | 0.5 | 0.024 | 0.027 | 0.78 | 1.00 | 1.00 | 1.00 | **0.023** |
+| 1,368 | 0.9 | 0.046 | 0.044 | 0.34 | 1.00 | 1.00 | 1.00 | **0.041** |
+
+(Power = share of CIs entirely above 0; MC SE ≤ 0.022.)
+
+**MDE of record:** Eyes-Defy (n = 212 robust-analysis participants) **Δ ≈ 0.05-0.08**; Girija palm (1,368
+participants) **Δ ≈ 0.02-0.04**, the upper ends being the ρ = 0.9 (highly redundant features) case, which is the
+realistic one for the chromatic family. Limits (B11): (i) the simulation has no level shift (ICC(A,1) = ICC(C,1)); a
+level shift changes the ICC distribution in a direction we cannot predict; (ii) Eyes-Defy has 212, not 217,
+participants with a combined mask (precision ~1% optimistic); (iii) Girija palm rows are images (two per participant
+for 1,312), simulated as 1,368 single rows: the cluster bootstrap on real data will be about as wide or narrower;
+(iv) Δ_photo and Δ_res average three members, which can only narrow the CI if members are not perfectly correlated;
+(v) the structural median ICC distribution is a guess.
+
+## 9. Supporting real-shift analyses (descriptive; not part of the H3-X verdict)
+
+- **(a) Eyes-Defy India vs Italy.** Per family: within-class standardised mean differences (Hedges g per feature,
+  within WHO class, reported as the median |g| per family and tier), and a domain-classifier AUROC (nested CV as
+  §6.3 with country as the outcome; lower = more stable). Confounded by population, recruitment setting, prevalence
+  and the Italy batch (R7); stated beside every number.
+- **(b) Girija left vs right palm.** Per family and tier, ICC(A,1) between sides over the 1,312 participants with
+  both palms. Natural within-person (between-side) variation, NOT a measurement-noise floor (Phase 8.5: no same-tissue
+  repeats exist).
+- **(c) Collings paired devices (chromatic only):** §10.
+
+## 10. Collings analysis plan (run after the freeze, Phase 9 Step 5)
+
+Data: `data/raw/collings/` (CC0; Dataverse doi:10.7910/DVN/L4MDKC); participants = the 94 rows of the participant
+sheet with both palpebral EIs. Paper: Collings S, Thompson O, Hirst E, Goossens L, George A, Weinkove R.
+Non-Invasive Detection of Anaemia Using Digital Photographs of the Conjunctiva. *PLoS ONE* 2016;11(4):e0153286,
+doi:10.1371/journal.pone.0153286 (read 2026-12-10, journals.plos.org).
+
+- **Anaemia definition:** "Forty percent of participants were anaemic, defined as haemoglobin < 110 g/L." A single
+  cut-off for both sexes; the public dataset has no sex column, so a WHO sex-specific label cannot be built. The
+  authors' own cut-off is used, so results are comparable with the paper; relative to WHO (women < 120, men < 130
+  g/L), prevalence is lower (direction known, size unknown without sex).
+- **EI:** "EI = log(S_red) − log(S_green)", ImageJ log (scaled to 0-255), each channel first standardised by
+  200 / (mean brightness of the colour card's white square); palpebral region outlined by hand. LX5: raw (RW2),
+  white-paper white balance. iPhone 5S: JPEG, automatic white balance. Ambient lighting, not controlled.
+- **(i) Device agreement:** ICC(A,1), ICC(C,1), Spearman ρ, Bland-Altman (difference iPhone − LX5: mean bias, SD,
+  95% limits of agreement bias ± 1.96 SD), and the ratio of device means r = mean EI(iPhone) / mean EI(LX5). CIs:
+  participant percentile bootstrap, B = 2,000, seed 42, for every statistic (bias also with its t interval; LoA also
+  with the Bland & Altman 1999 approximate SE √(3 s²/n)). **r is the §5.1 photometric anchor.**
+- **(ii) Threshold transfer:** anaemia predicted when EI < t (paler = lower EI). t = the LX5 threshold maximising
+  Youden's J over midpoints between consecutive distinct LX5 values; ties broken toward the highest sensitivity. t is
+  applied unchanged to the iPhone EI. Sensitivity and specificity on each device with Wilson 95% CIs. The LX5 figures
+  are apparent (t chosen on the same data) and labelled so. Descriptive companion: the iPhone's own Youden threshold.
+- **(iii) Model transfer:** logistic regression anaemia ~ EI fitted on LX5 (unpenalised), applied unchanged to the
+  iPhone EI. Joint calibration intercept and slope (`calibration_intercept_and_slope`) on each device (LX5 is
+  in-sample: (0, 1) by construction of the MLE, reported as a check) and AUROC on each device; participant bootstrap
+  CIs (B = 2,000; the LX5 model is refitted in each resample so the iPhone CIs include fitting uncertainty).
+- **Declared:** Phase 8.6 already computed the device means, SDs and Spearman correlations post hoc (descriptive).
+- **B11 limitations (stated beside the results):** n = 94; a haemato-oncology population (Wellington Blood and Cancer
+  Centre); two devices of about 2013 vintage; one chromatic summary (EI), not the 191-feature family; no images; the
+  two devices differ in optics, raw vs JPEG pipeline and white balance, so the EI shift is a whole-pipeline shift; the
+  EI is colour-card standardised while our `chr_idx_erythema` is not, so applying r to our EI is an approximation.
+
+## 11. Instrument validation BEFORE any real data (the Phase 8.1 lesson)
+
+The build phase must pass, on SYNTHETIC images only, before any real image is opened for Claim 3:
+- **Phantoms:** 50 uint8 RGB images, 512 × 512 (seed 42): background G ~ 150 with Gaussian noise SD 4; 20-40 dark
+  curvilinear vessels (random cubic Bézier centre-lines, Gaussian cross-section, widths 1-3 px, depth 10-40 grey
+  levels in G and proportionally less in R and B); a circular tissue region of radius 230 px as R.
+- **(a) Tier 1 invariance:** under every §5.1 member and level, ICC(A,1) ≥ 0.99 for ≥ 95% of Tier 1 features
+  across the 50 phantoms; the rounding / clipping shortfall is reported per feature.
+- **(b) Tier 2 monotone in contrast:** for each phantom rendered at vessel depths ×{0.5, 0.75, 1, 1.5, 2},
+  Spearman ρ between depth and `st2_h0_life_mean` ≥ 0.9 in ≥ 90% of phantoms.
+- **(c) Resolution direction:** at downsample k = 8 and blur σ = 3.5, `st1_h1_npairs` and `st3_frangi_density` are
+  below their clean values in ≥ 90% of phantoms.
+- **(d) ICC implementation:** reproduces Shrout & Fleiss (1979) ICC(2,1) = 0.29 and ICC(3,1) = 0.71 (to 2 d.p.) and
+  matches the generic formula on random data (already a unit test, `tests/test_device_agreement.py`).
+- **If validation fails:** ONE pre-specified fix is allowed (e.g. a feature's implementation bug, or a phantom
+  parameter that makes the expectation physically wrong, declared with its reason) before any real data are loaded.
+  If it fails again, Claim 3 is reported with the instrument failure (A5) and no real-data verdict. Thresholds above
+  are not changed after a failure.
+
+## 12. Replication slot (D-082)
+
+If ImageHB or the Hong et al. multi-device data arrive (D-083), they are analysed with this registration UNCHANGED,
+as a replication. Hong's data additionally give real cross-device ICC for the structural family. No re-registration
+is allowed to accommodate them.
+
+## 13. What would change the claim
+
+Any outcome other than CONFIRMED is reported at full weight (A5). No tier, feature, perturbation, level, anchor or
+decision rule may be added, removed or re-anchored after the freeze. Features dropped by the §3 NaN rule are listed,
+not replaced.
+
+## 14. Deviations log
+
+(empty at freeze)
