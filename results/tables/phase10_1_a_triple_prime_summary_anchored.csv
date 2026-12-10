@@ -1,0 +1,10 @@
+run,perturbation,level,n_features,share_ge_099,min_icc_a1,would_pass_original_a
+phase10_1_anchored_8bit,exposure,anchored_mild,24,1.0,1.0,True
+phase10_1_anchored_8bit,exposure,anchored_moderate,24,1.0,1.0,True
+phase10_1_anchored_8bit,exposure,anchored_strong,24,1.0,1.0,True
+phase10_1_anchored_8bit,gamma,anchored_mild,24,1.0,1.0,True
+phase10_1_anchored_8bit,gamma,anchored_moderate,24,1.0,1.0,True
+phase10_1_anchored_8bit,gamma,anchored_strong,24,1.0,0.9999995731096237,True
+phase10_1_anchored_8bit,white_balance,anchored_mild,24,1.0,1.0,True
+phase10_1_anchored_8bit,white_balance,anchored_moderate,24,1.0,1.0,True
+phase10_1_anchored_8bit,white_balance,anchored_strong,24,1.0,1.0,True

@@ -1,0 +1,2 @@
+shrout_fleiss_icc21,shrout_fleiss_icc31,sf_pass,hand_icc_c1,hand_expected_c1,hand_icc_a1,hand_expected_a1,hand_pass,generic_max_abs_diff,generic_pass,pass
+0.2898,0.7148,True,0.9090909090909091,0.9090909090909091,0.8571428571428572,0.8571428571428572,True,4.440892098500626e-16,True,True

@@ -1,0 +1,10 @@
+site,n_images,factor,n_blocked,share_blocked,level_evaluated,median_short_side,p10_short_side
+eyes_defy_conjunctiva,212,2,0,0.0,True,1329.0,1023.7
+eyes_defy_conjunctiva,212,4,0,0.0,True,1329.0,1023.7
+eyes_defy_conjunctiva,212,8,0,0.0,True,1329.0,1023.7
+girija_palm,2680,2,0,0.0,True,1057.0,820.0
+girija_palm,2680,4,0,0.0,True,1057.0,820.0
+girija_palm,2680,8,23,0.008582089552238806,True,1057.0,820.0
+girija_eye,2728,2,147,0.053885630498533725,True,273.0,175.0
+girija_eye,2728,4,1311,0.4805718475073314,False,273.0,175.0
+girija_eye,2728,8,2709,0.9930351906158358,False,273.0,175.0

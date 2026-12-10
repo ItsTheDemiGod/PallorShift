@@ -1,0 +1,104 @@
+{
+ "registration": "docs/claim3_registration_v2.md",
+ "registration_tag": "claim3-v2-registration",
+ "registration_commit": "ccca847",
+ "calibrated_at_commit": "aafe6be",
+ "date": "2026-12-10",
+ "anchor_r": 1.6355895935629452,
+ "anchor_source": "results/tables/phase9_collings_agreement.csv ratio_iph_over_lx5",
+ "clean_mean_erythema": 0.2520628140867362,
+ "n_participants": 212,
+ "tolerance": 0.005,
+ "units": {
+  "white_balance": "kelvin shift from 6504 K",
+  "exposure": "EV",
+  "gamma": "log2 exponent",
+  "gaussian_blur": "sigma px",
+  "downsample": "factor k",
+  "jpeg": "100 - quality"
+ },
+ "status": {
+  "white_balance": "anchored",
+  "gamma": "anchored",
+  "exposure": "fallback: r not reachable inside the range"
+ },
+ "defined_range": {
+  "white_balance": {
+   "lo": -4079.43773839809,
+   "lo_shrunk": true,
+   "hi": 0.0,
+   "hi_shrunk": false
+  },
+  "gamma": {
+   "lo": 0.0,
+   "lo_shrunk": false,
+   "hi": 3.0,
+   "hi_shrunk": false
+  },
+  "exposure": {
+   "lo": -3.0,
+   "lo_shrunk": false,
+   "hi": 1.4037488233298063,
+   "hi_shrunk": true
+  }
+ },
+ "achieved_ratio_of_mean_erythema": {
+  "white_balance": {
+   "mild": 1.184454171821806,
+   "moderate": 1.3753645375823742,
+   "strong": 1.64285623409621
+  },
+  "gamma": {
+   "mild": 1.17706803515985,
+   "moderate": 1.3928555816512043,
+   "strong": 1.6426274120043856
+  },
+  "exposure": {
+   "mild": 0.9952889330748977,
+   "moderate": 0.990514130189274,
+   "strong": 0.9870805880235205
+  }
+ },
+ "levels": {
+  "white_balance": {
+   "mild": -1880.8341989830028,
+   "moderate": -2882.3022058948345,
+   "strong": -3505.7668064358586
+  },
+  "gamma": {
+   "mild": 0.23828125,
+   "moderate": 0.4765625,
+   "strong": 0.71484375
+  },
+  "exposure": {
+   "mild": 0.1471,
+   "moderate": 0.2942,
+   "strong": 0.4413
+  },
+  "gaussian_blur": {
+   "mild": 0.5,
+   "moderate": 1.5,
+   "strong": 3.5
+  },
+  "downsample": {
+   "mild": 2,
+   "moderate": 4,
+   "strong": 8
+  },
+  "jpeg": {
+   "mild": 10,
+   "moderate": 25,
+   "strong": 50
+  }
+ }
+}
+                    site  n_images  factor  n_blocked  share_blocked  level_evaluated  median_short_side  p10_short_side
+0  eyes_defy_conjunctiva       212       2          0       0.000000             True             1329.0          1023.7
+1  eyes_defy_conjunctiva       212       4          0       0.000000             True             1329.0          1023.7
+2  eyes_defy_conjunctiva       212       8          0       0.000000             True             1329.0          1023.7
+3            girija_palm      2680       2          0       0.000000             True             1057.0           820.0
+4            girija_palm      2680       4          0       0.000000             True             1057.0           820.0
+5            girija_palm      2680       8         23       0.008582             True             1057.0           820.0
+6             girija_eye      2728       2        147       0.053886             True              273.0           175.0
+7             girija_eye      2728       4       1311       0.480572            False              273.0           175.0
+8             girija_eye      2728       8       2709       0.993035            False              273.0           175.0

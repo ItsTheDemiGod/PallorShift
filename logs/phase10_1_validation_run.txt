@@ -1,0 +1,36 @@
+             check                                                                  criterion                threshold    result  pass
+0          a_prime  Tier 1 unchanged under strictly increasing unclipped maps, float phantoms  max |Δ| <= 1e-9 in 100%  0.000000  True
+1   a_double_prime                                    bottleneck <= sup|f - g| + 1e-9 (8-bit)             0 violations  0.000000  True
+2                b                                 Spearman ρ(depth, st2_h0_life_mean) >= 0.9       >= 90% of phantoms  1.000000  True
+3  c_h1_downsample                                         st1_h1_npairs below clean at k = 8       >= 90% of phantoms  1.000000  True
+4        c_h1_blur                                       st1_h1_npairs below clean at σ = 3.5       >= 90% of phantoms  1.000000  True
+5          c_prime                             Spearman ρ(Frangi density, true area fraction)                  >= 0.90  0.956783  True
+6                d                 Shrout & Fleiss 0.29 / 0.71, hand example, generic formula                    exact  1.000000  True
+7          VERDICT                                        VALIDATED iff all of the above pass                      all  1.000000  True
+{
+ "a_prime": {
+  "pass": true,
+  "max_abs_diff": 0.0,
+  "n_values_over_tol": 0,
+  "n_maps": 23,
+  "n_comparisons": 27600
+ },
+ "a_double_prime": {
+  "pass": true,
+  "n_cases": 2300,
+  "n_violations": 0,
+  "max_slack": 1.7763568394002505e-15
+ },
+ "c_prime": {
+  "pass": true,
+  "spearman_rho": 0.956782713085234,
+  "mae": 0.14703229921297745,
+  "bias": -0.14703229921297745,
+  "true_min": 0.05167392717032901,
+  "true_max": 0.40147777323160605
+ },
+ "engineering": {
+  "deterministic": true,
+  "nonfinite_values": 0
+ }
+}

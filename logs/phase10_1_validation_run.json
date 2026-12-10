@@ -1,0 +1,172 @@
+{
+  "a_prime": {
+    "pass": true,
+    "max_abs_diff": 0.0,
+    "n_values_over_tol": 0,
+    "n_maps": 23,
+    "n_comparisons": 27600
+  },
+  "a_double_prime": {
+    "pass": true,
+    "n_cases": 2300,
+    "n_violations": 0,
+    "max_slack": 1.7763568394002505e-15
+  },
+  "b": {
+    "pass": true,
+    "share_rho_ge_0_9": 1.0,
+    "min_rho": 0.9999999999999999
+  },
+  "c_h1": {
+    "pass": true,
+    "share_below": {
+      "gaussian_blur": 1.0,
+      "downsample": 1.0
+    }
+  },
+  "c_prime": {
+    "pass": true,
+    "spearman_rho": 0.956782713085234,
+    "mae": 0.14703229921297745,
+    "bias": -0.14703229921297745,
+    "true_min": 0.05167392717032901,
+    "true_max": 0.40147777323160605
+  },
+  "d": {
+    "shrout_fleiss_icc21": 0.2898,
+    "shrout_fleiss_icc31": 0.7148,
+    "sf_pass": 1.0,
+    "hand_icc_c1": 0.9090909090909091,
+    "hand_expected_c1": 0.9090909090909091,
+    "hand_icc_a1": 0.8571428571428572,
+    "hand_expected_a1": 0.8571428571428572,
+    "hand_pass": true,
+    "generic_max_abs_diff": 4.440892098500626e-16,
+    "generic_pass": 1.0,
+    "pass": true
+  },
+  "engineering": {
+    "deterministic": true,
+    "nonfinite_values": 0
+  },
+  "VALIDATED": true,
+  "commit": "14a46aa",
+  "minutes": 45.94681791861852,
+  "maps": [
+    [
+      "white_balance",
+      "fallback_mild",
+      378.2235706048609
+    ],
+    [
+      "white_balance",
+      "fallback_moderate",
+      807.7499388416859
+    ],
+    [
+      "white_balance",
+      "fallback_strong",
+      1300.5
+    ],
+    [
+      "exposure",
+      "fallback_mild",
+      0.1471
+    ],
+    [
+      "exposure",
+      "fallback_moderate",
+      0.2942
+    ],
+    [
+      "exposure",
+      "fallback_strong",
+      0.4413
+    ],
+    [
+      "gamma",
+      "fallback_mild",
+      -0.10873333333333333
+    ],
+    [
+      "gamma",
+      "fallback_moderate",
+      -0.21746666666666667
+    ],
+    [
+      "gamma",
+      "fallback_strong",
+      -0.3262
+    ],
+    [
+      "gamma",
+      "grid_exp0.5",
+      -1.0
+    ],
+    [
+      "gamma",
+      "grid_exp0.625",
+      -0.6780719051126377
+    ],
+    [
+      "gamma",
+      "grid_exp0.75",
+      -0.4150374992788438
+    ],
+    [
+      "gamma",
+      "grid_exp0.875",
+      -0.19264507794239588
+    ],
+    [
+      "gamma",
+      "grid_exp1.25",
+      0.32192809488736235
+    ],
+    [
+      "gamma",
+      "grid_exp1.5",
+      0.5849625007211562
+    ],
+    [
+      "gamma",
+      "grid_exp1.75",
+      0.8073549220576041
+    ],
+    [
+      "gamma",
+      "grid_exp2",
+      1.0
+    ],
+    [
+      "exposure",
+      "grid_ev-1",
+      -1.0
+    ],
+    [
+      "exposure",
+      "grid_ev-0.5",
+      -0.5
+    ],
+    [
+      "exposure",
+      "grid_ev+0.5",
+      0.5
+    ],
+    [
+      "exposure",
+      "grid_ev+1",
+      1.0
+    ],
+    [
+      "white_balance",
+      "grid_k-3000",
+      -3000.0
+    ],
+    [
+      "white_balance",
+      "grid_k-1500",
+      -1500.0
+    ]
+  ]
+}

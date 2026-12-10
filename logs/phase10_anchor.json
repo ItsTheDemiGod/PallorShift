@@ -1,0 +1,188 @@
+{
+  "config": {
+    "registration": "docs/claim3_registration_v2.md",
+    "registration_tag": "claim3-v2-registration",
+    "registration_commit": "ccca847",
+    "calibrated_at_commit": "aafe6be",
+    "date": "2026-12-10",
+    "anchor_r": 1.6355895935629452,
+    "anchor_source": "results/tables/phase9_collings_agreement.csv ratio_iph_over_lx5",
+    "clean_mean_erythema": 0.2520628140867362,
+    "n_participants": 212,
+    "tolerance": 0.005,
+    "units": {
+      "white_balance": "kelvin shift from 6504 K",
+      "exposure": "EV",
+      "gamma": "log2 exponent",
+      "gaussian_blur": "sigma px",
+      "downsample": "factor k",
+      "jpeg": "100 - quality"
+    },
+    "status": {
+      "white_balance": "anchored",
+      "gamma": "anchored",
+      "exposure": "fallback: r not reachable inside the range"
+    },
+    "defined_range": {
+      "white_balance": {
+        "lo": -4079.43773839809,
+        "lo_shrunk": true,
+        "hi": 0.0,
+        "hi_shrunk": false
+      },
+      "gamma": {
+        "lo": 0.0,
+        "lo_shrunk": false,
+        "hi": 3.0,
+        "hi_shrunk": false
+      },
+      "exposure": {
+        "lo": -3.0,
+        "lo_shrunk": false,
+        "hi": 1.4037488233298063,
+        "hi_shrunk": true
+      }
+    },
+    "achieved_ratio_of_mean_erythema": {
+      "white_balance": {
+        "mild": 1.184454171821806,
+        "moderate": 1.3753645375823742,
+        "strong": 1.64285623409621
+      },
+      "gamma": {
+        "mild": 1.17706803515985,
+        "moderate": 1.3928555816512043,
+        "strong": 1.6426274120043856
+      },
+      "exposure": {
+        "mild": 0.9952889330748977,
+        "moderate": 0.990514130189274,
+        "strong": 0.9870805880235205
+      }
+    },
+    "levels": {
+      "white_balance": {
+        "mild": -1880.8341989830028,
+        "moderate": -2882.3022058948345,
+        "strong": -3505.7668064358586
+      },
+      "gamma": {
+        "mild": 0.23828125,
+        "moderate": 0.4765625,
+        "strong": 0.71484375
+      },
+      "exposure": {
+        "mild": 0.1471,
+        "moderate": 0.2942,
+        "strong": 0.4413
+      },
+      "gaussian_blur": {
+        "mild": 0.5,
+        "moderate": 1.5,
+        "strong": 3.5
+      },
+      "downsample": {
+        "mild": 2,
+        "moderate": 4,
+        "strong": 8
+      },
+      "jpeg": {
+        "mild": 10,
+        "moderate": 25,
+        "strong": 50
+      }
+    }
+  },
+  "floor": [
+    {
+      "site": "eyes_defy_conjunctiva",
+      "n_images": 212,
+      "factor": 2,
+      "n_blocked": 0,
+      "share_blocked": 0.0,
+      "level_evaluated": true,
+      "median_short_side": 1329.0,
+      "p10_short_side": 1023.7
+    },
+    {
+      "site": "eyes_defy_conjunctiva",
+      "n_images": 212,
+      "factor": 4,
+      "n_blocked": 0,
+      "share_blocked": 0.0,
+      "level_evaluated": true,
+      "median_short_side": 1329.0,
+      "p10_short_side": 1023.7
+    },
+    {
+      "site": "eyes_defy_conjunctiva",
+      "n_images": 212,
+      "factor": 8,
+      "n_blocked": 0,
+      "share_blocked": 0.0,
+      "level_evaluated": true,
+      "median_short_side": 1329.0,
+      "p10_short_side": 1023.7
+    },
+    {
+      "site": "girija_palm",
+      "n_images": 2680,
+      "factor": 2,
+      "n_blocked": 0,
+      "share_blocked": 0.0,
+      "level_evaluated": true,
+      "median_short_side": 1057.0,
+      "p10_short_side": 820.0
+    },
+    {
+      "site": "girija_palm",
+      "n_images": 2680,
+      "factor": 4,
+      "n_blocked": 0,
+      "share_blocked": 0.0,
+      "level_evaluated": true,
+      "median_short_side": 1057.0,
+      "p10_short_side": 820.0
+    },
+    {
+      "site": "girija_palm",
+      "n_images": 2680,
+      "factor": 8,
+      "n_blocked": 23,
+      "share_blocked": 0.008582089552238806,
+      "level_evaluated": true,
+      "median_short_side": 1057.0,
+      "p10_short_side": 820.0
+    },
+    {
+      "site": "girija_eye",
+      "n_images": 2728,
+      "factor": 2,
+      "n_blocked": 147,
+      "share_blocked": 0.053885630498533725,
+      "level_evaluated": true,
+      "median_short_side": 273.0,
+      "p10_short_side": 175.0
+    },
+    {
+      "site": "girija_eye",
+      "n_images": 2728,
+      "factor": 4,
+      "n_blocked": 1311,
+      "share_blocked": 0.4805718475073314,
+      "level_evaluated": false,
+      "median_short_side": 273.0,
+      "p10_short_side": 175.0
+    },
+    {
+      "site": "girija_eye",
+      "n_images": 2728,
+      "factor": 8,
+      "n_blocked": 2709,
+      "share_blocked": 0.9930351906158358,
+      "level_evaluated": false,
+      "median_short_side": 273.0,
+      "p10_short_side": 175.0
+    }
+  ]
+}

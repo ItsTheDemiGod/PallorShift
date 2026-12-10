@@ -320,3 +320,15 @@ resolution.
   `noise_sd` phantom argument; timing phantoms at real sizes are not part of the verdict; Step 6 not run. Detail:
   `docs/phase_reports/phase10_claim3_build.md` §2, §5, §10.
 - **A7, declared:** none new.
+
+### Phase 10.1 (post-failure §11 amendment; validation VALIDATED; anchor; prior art; run-readiness), 2026-12-10
+- Verified: A1, A2/B11, A4 (prior art checked before any Claim 3 result), A5 (Phase 10 failure stands; amendment
+  labelled post-failure), A8 (D-109 exploratory, outside the verdict), A9 (D-106 ✅, D-107 to D-116), B1-B12 (no label
+  loaded; the registered anchor statistic was the only real-image operation; aggregates only), C1 (Claim 3 wording
+  unchanged; amended thresholds set by the PI, unchanged after commit).
+- **A3, declared:** smoke test on non-registered inputs before the amendment commit; execution deviation (gudhi
+  default e, 8 workers) before any result; anchor valid-range clarification before any anchored value; label-free
+  column reads; (b)/(d) refactored into functions without change. Detail: `docs/phase_reports/phase10_1_amendment.md` §9.
+- **A7, declared:** own: the runner left orphaned workers after a hard stop (found in its test, fixed). Brief: §11(a)
+  and the Frangi half of (c) mis-specified (D-107); the brief's premise that Godau was missed was wrong (V6).
+

@@ -257,6 +257,23 @@ AS SEARCHED** (no verified source found, within the declared coverage limits).
 | F9 | The image model encodes acquisition batch better than pathology (raw score separates Italy batches at 0.756; the India model's anaemia AUROC is 0.505) | **ESTABLISHED** | Scanner AUC 1.00 vs fracture 0.78, falling to 0.52 when confounders are balanced (V23). Also V22, V24, V25, V26. **On this very dataset**, Islomova et al. recognised site from colour at AUROC 0.998 and found the Italy 1-31 batch first (V38; Phase 3 record). |
 | F10 | Chromatic features carry the shift; structural features are more stable under acquisition variation (Claim 3; not run) | **NOVEL AS FAR AS SEARCHED** (for anaemia imaging), on an **ESTABLISHED** methodological base | Feature instability under acquisition variation is a mature radiomics topic (V33, V34; CT/MRI/PET). In anaemia imaging, the structural advantage is argued from principle only (V37). No study comparing colour against structural features under controlled acquisition shift was found (S2c screen; V36). V46 ("Pitfalls in using pallor…") was not read and may bear on the chromatic half. Untested here: no structural extractor exists yet. |
 
+- **2026-12-10 (Phase 10.1, appended; verdicts above unchanged as written).** Godau et al. re-read (arXiv v2 full
+  text; MedIA 2025 Crossref record; the ScienceDirect page refused access, so the extension's abstract was not read).
+  Premise check: Godau is **V6 of this file** (Phase 6, full text read) and is reused in prior_art_v2; it was not
+  missed, so no A7 entry is made. Re-grades: **F1 ESTABLISHED, unchanged** (Godau Sec. 3 calls AUROC and balanced
+  accuracy "prevalence-independent metrics", shown in supplementary figures only). **F2 ESTABLISHED, unchanged**
+  (Godau measures class-wise calibration error and Brier score, which grow with the development-to-deployment
+  prevalence gap; it does not state that ECE depends on prevalence at fixed miscalibration, so it adds nothing beyond
+  V29/V30). **F6 PARTIALLY ESTABLISHED, unchanged** (prevalence-aware re-calibration, weights P_dep/P_cal plus affine
+  scaling with a bias term, is the operational form of the prior-shift intercept correction, shown under SIMULATED
+  subsampling on 30 tasks; no predicted-vs-observed intercept and no natural between-site shift; acquisition shift is
+  explicitly set aside). **F8 PARTIALLY ESTABLISHED, unchanged** (Godau has a dose-response over prior-shift magnitude,
+  imbalance ratio 1-10, but prior shift alone leaves ranking intact by construction; no boundary between
+  calibration-only and ranking-degrading shifts). **What remains of Claim 1's contribution:** not the prior-shift
+  correction (established, V3-V6), but the first measurement of calibration transfer beside discrimination in
+  surface-image anaemia screening (0 of 26 studies), on natural cross-site and real paired-device shifts where
+  acquisition (covariate) shift and prior shift act together, the case Godau explicitly sets aside.
+
 **Called out (ESTABLISHED): F1, F2, F3, F7, F9.** None of these can be presented as a contribution. They are the
 known background against which the project's measurements are made. F1 in particular is the mathematical core of
 Claim 1 as written in CLAUDE.md ("discrimination metrics are structurally blind…"), and it is textbook.
@@ -442,3 +459,32 @@ clinical photographs of a pallor site, the stability of chromatic against struct
 and resolution/compression perturbations in a crossed design, or reports that stability beside each family's
 discriminative signal. Feature-robustness testing by perturbation (Zwanenburg 2019) and the instability of colour
 under illumination change in natural textures (Mäenpää 2004) are prior art and are cited, not claimed.
+
+## Phase 10.1 addition (2026-12-10): Godau re-check, adjacent prior art for Claim 3, TRIPOD+AI (appended; earlier text unchanged)
+
+**Searches:** 0 web-search queries (cap 10). **URL fetches (16):** arxiv.org/html/2303.12540v2; Crossref
+10.1016/j.media.2025.103504; sciencedirect.com PII S1361841525000519 (403, not read); Crossref
+10.1371/journal.pone.0257215 (429, not read); journals.plos.org article page of that DOI; Crossref
+10.1007/s00454-006-1276-5; arxiv.org/abs/1912.06960; Crossref bibliographic query "What Else Can Fool Deep Learning
+Addressing Color Constancy Errors"; bmj.com/content/385/bmj-2023-078378 (403); tripod-statement.org; the TRIPOD+AI
+checklist PDF (tripod-statement.org, version 11-January-2024, read); the TRIPOD+AI supplement PDF (not decodable);
+Crossref 10.1136/bmj-2023-078378; bmj.com/content/384/bmj-2023-074820 (403); PMC10777854 (browser check, not read);
+Crossref 10.1136/bmj-2023-074820.
+
+| # | Authors | Year | Title | Venue | DOI | Verified via | Level | Use |
+|---|---|---|---|---|---|---|---|---|
+| V6 (record) | Godau P, Kalinowski P, Christodoulou E, Reinke A, Tizabi M, Ferrer L, Jäger P, Maier-Hein L | 2025 | Navigating prevalence shifts in image analysis algorithm deployment | Med Image Anal 102:103504 (May 2025) | 10.1016/j.media.2025.103504 | Crossref (PII S1361841525000520) | meta | unchanged; the MICCAI 2023 version (arXiv 2303.12540) is the full text read. Workflow (Sec. 2.1): estimate deployment prevalences → prevalence-aware re-calibration → configure the validation metric with deployment prevalences → prevalence-aware decision rule → external validation (D-111) |
+| V50 | Turkeš R, Nys J, Verdonck T, Latré S | 2021 | Noise robustness of persistent homology on greyscale images, across filtrations and signatures | PLoS ONE 16(9):e0257215 | 10.1371/journal.pone.0257215 | publisher page (Crossref rate-limited) | abs | ADJACENT (Claim 3): "The results show that the sensitivity to noise of PH is influenced by the choice of filtrations and persistence signatures, and in particular, that PH features are often not robust to noise in a classification task." Supports measuring, not assuming, structural robustness (§11, H3-T1) |
+| V51 | Cohen-Steiner D, Edelsbrunner H, Harer J | 2007 | Stability of Persistence Diagrams | Discrete Comput Geom 37(1):103-120 | 10.1007/s00454-006-1276-5 | Crossref; author copy read in Phase 7.1 (source_verification_v1 S4.4) | full | ADJACENT (Claim 3): basis of check (a″) and of the 8-bit shortfall mechanism (D-108) |
+| V52 | Afifi M, Brown MS | 2019 | What Else Can Fool Deep Learning? Addressing Color Constancy Errors on Deep Neural Network Performance | ICCV 2019, pp. 243-252 (arXiv 1912.06960) | 10.1109/ICCV.2019.00033 | arXiv abstract; Crossref bibliographic search (top hit) | abs | ADJACENT (Claim 3 limitation, D-109): proposes "a novel augmentation method ... that can emulate accurate color constancy degradation". The abstract does not describe the emulation pipeline; the statement that in-camera WB acts before the sRGB rendering is general camera-pipeline background, not a quote from this paper, until the full text is read |
+| V53 | Collins GS, Moons KGM, Dhiman P, Riley RD, Beam AL, Van Calster B, et al. (29 authors) | 2024 | TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods | BMJ 385:e078378 | 10.1136/bmj-2023-078378 | Crossref; checklist PDF read | full (checklist) | Claim 1 audit framing (below). Crossref lists a correction (10.1136/bmj.q902), not read |
+| V54 | Riley RD, Archer L, Snell KIE, Ensor J, Dhiman P, Martin GP, Bonnett LJ, Collins GS | 2024 | Evaluation of clinical prediction models (part 2): how to undertake an external validation study | BMJ 384:e074820 | 10.1136/bmj-2023-074820 | Crossref | meta | NOT used for any claim: the full text was unreachable, so no sentence stating calibration as a minimum requirement could be quoted |
+
+**TRIPOD+AI item 12e (verbatim, checklist version 11-January-2024; METHODS, "Analytical methods"; D;E):** "Specify all
+measures and plots used (and their rationale) to evaluate model performance (e.g., discrimination, calibration,
+clinical utility) and, if relevant, to compare multiple models". Related results item 23a (D;E, "Model performance"):
+"Report model performance estimates with confidence intervals, including for any key subgroups (e.g.,
+sociodemographic). Consider plots to aid presentation." **Framing for the 26-study audit (S2c):** "proportion meeting
+the calibration part of TRIPOD+AI item 12e". Caveat, stated with it: 12e is a reporting item that names calibration
+as an example ("e.g."), not a mandate to assess it; the framing measures whether a calibration measure was specified
+and reported, which is what S2c recorded (0 of 26).

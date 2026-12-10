@@ -1,0 +1,23 @@
+{
+  "a_prime_pass": true,
+  "a_prime_max_abs_diff": 0.0,
+  "a_double_prime_violations": 0,
+  "levels": {
+    "white_balance": [
+      -1880.8341989830028,
+      -2882.3022058948345,
+      -3505.7668064358586
+    ],
+    "exposure": [
+      0.1471,
+      0.2942,
+      0.4413
+    ],
+    "gamma": [
+      0.23828125,
+      0.4765625,
+      0.71484375
+    ]
+  },
+  "commit": "aafe6be"
+}

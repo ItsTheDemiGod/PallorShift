@@ -25,27 +25,32 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
   covariate axis (Spisak test, D-004) and instrument axis (Locks 2024 labelled simulation, D-005) not run.
 - **Claim 3: chromatic features carry the shift; structural features carry the physiology.** Test of record:
   `docs/claim3_registration_v2.md`, FROZEN at `ccca847` (tag `claim3-v2-registration`): 2×2 feature family ×
-  shift family, crossover prediction, ICC robustness beside informativeness. Status: built (Phase 10), but the §11
-  synthetic instrument validation FAILED ((a) gamma, (c) Frangi density; D-105); no real data run; PI decision D-106.
+  shift family, crossover prediction, ICC robustness beside informativeness. Status: built (Phase 10); registered §11
+  FAILED (D-105); one-shot post-failure amendment (D-106, D-112) VALIDATED in Phase 10.1; anchor calibrated (D-113);
+  real-data run (Phase 11) next, D-116.
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 10 (Claim 3 build + §11 synthetic instrument validation): ❌ validation FAILED (2026-12-10).
-  Extractor (73 features) and perturbations built; (a) gamma and (c) Frangi density failed, (b) and (d) passed; the
-  one allowed fix NOT used; anchor (Step 6) NOT run; no real image opened (D-105).
-- **Last commit:** "phase 10: Claim 3 build, synthetic instrument validation FAILED (anchor not calibrated)" (hash in
-  `git log`). Before it: `8fce77b` (registration clarifications), `0aa81cc` (CLAUDE.md split).
-- **Next action:** PI decision D-106 (spend the one fix / PI-approved amendment / report the instrument failure).
-  No Claim 3 real-data work until then.
-- **Open PI decisions:** D-106 (Claim 3 after the instrument failure); D-012 (Claim 1b, deferred until after Claim 3
-  and the Claim 1 finish); D-053 (precision-aware reproduction check, Phase 8.1).
+- **Current phase:** 10.1 (post-failure §11 amendment, one-shot): ✅ VALIDATED (2026-12-10). (a′) |Δ| = 0 over
+  27,600; (a″) 0/2,300 violations; (b), (c)-H1, (d) pass; (c′) Frangi known-answer ρ = 0.957. Anchor: white balance
+  −3505.8 K and gamma log2 0.7148 anchored to r = 1.636; exposure fallback +0.4413 EV; (a′) passes at anchored levels.
+  Prior art: Godau already V6 (not missed); F1/F2/F6/F8 unchanged. Runner `scripts/phase11_claim3_run.py` (synthetic
+  test only). The one §11 fix is now CONSUMED: no further amendment of §11 is possible.
+- **Last commit:** "phase 10.1: amended validation result, anchor, prior-art update, run-readiness (close-out
+  resumed after interruption)" (hash: see `git log`). Before it: `aafe6be` (anchor valid range), `14a46aa`
+  (execution deviation), `c65840a` (amendment, committed before execution).
+- **Next action:** Phase 11: Claim 3 real-data run (D-116) with `scripts/phase11_claim3_run.py` and the frozen levels
+  `config/claim3_perturbation_levels.json`; then ICC / Δ analysis per registration §6-§7.
+- **Open PI decisions:** D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish); D-053
+  (precision-aware reproduction check, Phase 8.1).
 - **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (outstanding
   repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown); D-083 (ImageHB and Hong data requests,
-  awaiting reply).
-- **Blocked items:** Claim 3 real-data run (on D-106).
+  awaiting reply); D-109 (WB emulator check, exploratory, after the primary run); D-110 (within-subject CV,
+  descriptive); D-111 (Godau workflow as pipeline start).
+- **Blocked items:** none.
 - **Dataset candidates awaiting action:** ImageHB and Hong et al. 2025 (requested 2026-12-10, D-083). Yakimov 2024
   audited: INCLUDED WITH RESTRICTIONS, not a Claim 3 site (D-087).
-- **Last updated:** 2026-12-10, Phase 10.
+- **Last updated:** 2026-12-10, Phase 10.1.
 
 ## LEDGER PROTOCOL (short form; full text in `docs/DECISION_LEDGER.md`; commitment A9)
 
@@ -66,8 +71,11 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - D-057 ⏳ Outstanding repairs on censoring-repaired Phase 4 numbers (CIs, ICI, benefit-forgone, C3-C5, dose-response).
 - D-063 ⏳ Girija "Dataset_zip" folder contents unknown (archive part answered: no predictions).
 - D-083 ⏳ ImageHB and Hong et al. 2025 data requests, awaiting reply.
-- D-106 ⏳ PI decision after the Claim 3 §11 instrument failure (D-105; one fix unused).
-- BLOCKED: Claim 3 real-data run, on D-106.
+- D-109 ⏳ LIMITATION: registered WB acts on the finished sRGB image; optional exploratory emulator check after Phase 11.
+- D-110 ⏳ Within-subject CV reported descriptively beside ICC (Phase 11).
+- D-111 ⏳ Godau prevalence-aware workflow as the screening-pipeline starting point.
+- D-116 ⏳ Claim 3 real-data run (Phase 11).
+- BLOCKED: none.
 
 ## PHASE CHECKLIST
 
@@ -104,7 +112,9 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - [x] ✅ CLAUDE.md split into compact memory + `docs/` (D-102; tag `claude-md-pre-split`)
 - [x] ❌ Phase 10 — Claim 3 build: extractor (73) + perturbations built; §11 synthetic validation FAILED ((a) gamma,
   (c) Frangi density); fix unused; anchor not run (D-101, D-103 to D-106; commits `8fce77b`, "phase 10: …")
-- [ ] ⏳ Claim 3 run (blocked on D-106) — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
+- [x] ✅ Phase 10.1 — post-failure §11 amendment (one-shot, committed before execution `c65840a`) VALIDATED; anchor
+  calibrated (WB, gamma anchored; exposure fallback); prior-art update; resumable runner (D-106 to D-116)
+- [ ] ⏳ Claim 3 run (Phase 11, D-116) — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
 - [ ] ⏳ Claim 1 finish — recompute bootstrap CIs, ICI, benefit-forgone on censoring-repaired numbers; fold-repeat
   Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE evidential bounds
 - [ ] ⏳ Claim 2 — definition axis (incl. Girija stated-vs-implemented label); Spisak partial confounder test
@@ -213,7 +223,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - `docs/repair_log.md` — every repair decision.
 - `docs/prior_art_v1.md`, `docs/prior_art_v2_decomposition.md`, `docs/source_verification_v1.md` — prior art,
   verified citations, Jung Thm 4.1 verdict, persistent-homology proof (three tiers).
-- `docs/phase_reports/` — one report per phase (latest `phase10_claim3_build.md`); `docs/evidence/` — local-only screenshots.
+- `docs/phase_reports/` — one report per phase (latest `phase10_1_amendment.md`); `docs/evidence/` — local-only screenshots.
 - `docs/project_record/` (moved verbatim from CLAUDE.md at the split):
   - `project.md`, `research_thesis.md` — project framing and thesis;
   - `the_three_claims_under_test.md` — full claim wording, Claim 1b registration text, invariance tiers;

@@ -1272,6 +1272,8 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - 2026-12-10 (Phase 10): built: `features/structural.py` (73 features, tier asserts), `perturbations.gaussian_blur`,
   `downsample`, `floor_allowed`, `claim3_levels`; §11 validation FAILED (D-105); anchor not calibrated; PI decision
   D-106. Status ❌ (the build's validation gate failed).
+- 2026-12-10 (Phase 10.1): status stays ❌ (the registered §11 failed as written). The post-failure amendment (D-106,
+  D-112) VALIDATED the instrument and the anchor was calibrated (D-113); see those entries.
 
 ### D-102 ✅ DONE — CLAUDE.md split into a compact working memory plus docs/ files, lossless (tag claude-md-pre-split); size limit 40,000 characters enforced by test
 - Decided: 2026-12-10 · By: PI · Phase: 10 (addendum, run before Step 0)
@@ -1330,6 +1332,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   docs/phase_reports/phase10_claim3_build.md
 - Outcome: Step 6 (anchor calibration) NOT run; no real image opened in Phase 10; decision D-106
 - Status history: 2026-12-10 ❌ Phase 10
+- 2026-12-10 (Phase 10.1): the failure stands as a result (A5). Amended criteria (one fix consumed) in D-112.
 
 ### D-106 ✅ DONE — PI decision after the §11 instrument failure: option 2, a one-shot post-failure amendment of §11 before real data
 - Decided: — (open) · By: PI · Phase: 10
@@ -1419,7 +1422,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: pending
 - Status history: 2026-12-10 ⏳ Phase 10.1
 
-### D-112 🔄 IN PROGRESS — Post-failure amendment to §11 (one-shot; consumes the one fix) and its execution
+### D-112 ✅ DONE — Post-failure amendment to §11 (one-shot; consumes the one fix) and its execution
 - Decided: 2026-12-10 · By: PI (criteria, thresholds); Claude Code (implementation) · Phase: 10.1
 - Earlier: §11 (a)-(d), FAILED (D-105)
 - Now: (a′) implementation invariance on unquantised float phantoms under strictly increasing maps without clipping
@@ -1430,38 +1433,89 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Why: D-106, D-107
 - Supersedes: — · Superseded by: —
 - Evidence: PI decision in planning chat, 2026-12-10; docs/claim3_registration_v2.md §14 (Phase 10.1 entry)
-- Outcome: pending (amendment committed before execution; hash recorded at close-out)
-- Status history: 2026-12-10 🔄 Phase 10.1
+- Outcome: **VALIDATED.** Amendment committed before execution at `c65840a`; execution deviation (gudhi default e,
+  8 workers; two runs stopped before any check) committed at `14a46aa` before any result; run at `14a46aa` (46 min).
+  (a′) max |Δ| = 0 over 27,600 Tier 1 comparisons (50 phantoms × 23 maps × 24), PASS; (a″) 0 violations in 2,300
+  cases (max bottleneck − sup = 1.8e-15), PASS; (b) ρ ≥ 0.9 in 100%, PASS; (c)-H1 below clean in 100% at k = 8 and
+  σ = 3.5, PASS; (c′) Spearman ρ = 0.957 (≥ 0.90), PASS (MAE 0.147, bias −0.147: Otsu under-segments; true fraction
+  0.052-0.401); (d) PASS. (a‴, reported): Tier 1 share ICC(A,1) ≥ 0.99 at 8 bit = 1.00 for every white-balance map,
+  positive exposure and gamma exponent ≥ 1.25; 0.958 at exponent 2; 0.917 / 0.667 / 0.375 at the gamma fallback
+  levels; 0.125-0.625 for compressive maps (exponent ≤ 0.875, exposure −0.5 / −1 EV). Lost pairs always lie inside the
+  pool with persistence ≤ 2δ (δ ≈ 0.5 grey level; e.g. gamma fallback strong: −498.5 H0 pairs of 2,652.5 with
+  persistence ≤ 2δ, medians); none with persistence ≤ δ. Frangi density under blur / downsampling rises in 100% of
+  phantoms at every level (median ratio 1.10 / 1.53 / 1.88 for σ 0.5 / 1.5 / 3.5; 1.31 / 1.35 / 1.48 for k 2 / 4 / 8),
+  descriptive. K17 re-run at the anchored levels: (a′) max |Δ| = 0, PASS; (a″) 0 violations; (a‴) all Tier 1 ICC(A,1)
+  = 1.000 at all nine anchored levels. Evidence: `results/tables/phase10_1_*.csv`, `logs/phase10_1_validation_*.json`
+- Status history: 2026-12-10 🔄 Phase 10.1; 2026-12-10 ✅ Phase 10.1 (VALIDATED)
+- 2026-12-10 (close-out): Phase 10.1 close-out was interrupted during the full test run on 2026-12-10; completed in a resumed session without re-running validation or anchor; the aafe6be message says results were committed at close-out — they are committed in the commit that follows it.
 
-### D-113 ⏳ OPEN — Anchor calibration on Eyes-Defy clean tissue (registration §5.1), only if D-112 validates
+### D-113 ✅ DONE — Anchor calibration on Eyes-Defy clean tissue (registration §5.1), only if D-112 validates
 - Decided: 2026-12-10 · By: PI (D-069 order; §5.1) · Phase: 10.1
 - Earlier: `scripts/phase10_anchor.py` written in Phase 10, never executed
 - Now: run exactly per §5.1 and §14 K4, K5, K9, K17; then (a′) re-run at the anchored levels; levels file
   `config/claim3_perturbation_levels.json`
 - Why: §5.1; K17
 - Supersedes: — · Superseded by: —
-- Evidence: docs/claim3_registration_v2.md §5.1, §14 K17
-- Outcome: pending
-- Status history: 2026-12-10 ⏳ Phase 10.1
+- Evidence: docs/claim3_registration_v2.md §5.1, §14 K17; `config/claim3_perturbation_levels.json`;
+  `logs/phase10_anchor.json`; `results/tables/phase10_anchor_bisection.csv`, `phase10_floor_check.csv`
+- Outcome: run at `aafe6be` after a §14 clarification (the white-balance range end 1667 K left one participant with 26
+  valid pixels, so the EI is undefined there; valid range restricted to where all 212 EIs are defined: white balance
+  ≥ −4079.4 K, exposure ≤ +1.404 EV; committed before any anchored value). Clean mean `chr_idx_erythema` 0.25206
+  (212 participants); r = 1.6356. **White balance ANCHORED:** strong −3505.8 K (2998 K), moderate −2882.3, mild
+  −1880.8 (achieved EI ratio 1.643 / 1.375 / 1.184). **Gamma ANCHORED:** log2 exponent 0.7148 / 0.4766 / 0.2383
+  (exponent 1.641 / 1.391 / 1.180; ratio 1.643 / 1.393 / 1.177). **Exposure FALLBACK** (r not reachable: ratio 0.987
+  at +0.44 EV, as expected): +0.4413 / 0.2942 / 0.1471 EV. Resolution levels as registered. 64 px floor (downsampling
+  only): Eyes-Defy 0/212 blocked at k 2/4/8; Girija palm 0 / 0 / 23 of 2,680 (0.9%; all evaluated); Girija eye 147
+  (5.4%) / 1,311 (48.1%) / 2,709 (99.3%) of 2,728: only k = 2 evaluated, as declared in §5.2. No label or label
+  column was loaded; no structural feature, ICC, Δ or AUROC computed
+- Status history: 2026-12-10 ⏳ Phase 10.1; 2026-12-10 ✅ Phase 10.1
 
-### D-114 🔄 IN PROGRESS — Prior-art update: Godau 2023/2025 re-check and F-verdict re-grades; adjacent prior art (Turkeš 2021, stability theorem, Afifi & Brown 2019); TRIPOD+AI item 12e
+### D-114 ✅ DONE — Prior-art update: Godau 2023/2025 re-check and F-verdict re-grades; adjacent prior art (Turkeš 2021, stability theorem, Afifi & Brown 2019); TRIPOD+AI item 12e
 - Decided: 2026-12-10 · By: PI · Phase: 10.1
 - Earlier: prior_art_v1 (Phase 6), prior_art_v2 (Phase 7), source_verification_v1 (Phase 7.1)
 - Now: at most 10 web searches, every query listed; re-grades appended as dated lines, old verdicts untouched
 - Why: A4
 - Supersedes: — · Superseded by: —
-- Evidence: PI decision in planning chat, 2026-12-10
-- Outcome: pending
-- Status history: 2026-12-10 🔄 Phase 10.1
+- Evidence: PI decision in planning chat, 2026-12-10; docs/prior_art_v1.md (S4 dated lines; "Phase 10.1 addition")
+- Outcome: 0 web-search queries, 16 URL fetches (listed). **Godau was NOT missed:** it is V6 of prior_art_v1 (Phase 6,
+  full arXiv text) and reused in prior_art_v2, so the brief's premise was wrong and no A7 entry is made. Re-grades
+  (appended, old verdicts untouched): F1 ESTABLISHED, F2 ESTABLISHED, F6 PARTIALLY ESTABLISHED, F8 PARTIALLY
+  ESTABLISHED, all unchanged with reasons. What remains of Claim 1: the first measurement of calibration transfer
+  beside discrimination in surface-image anaemia screening, on natural cross-site and real paired-device shifts where
+  acquisition and prior shift act together (the case Godau sets aside). Adjacent prior art added: V50 Turkeš 2021
+  (PLoS ONE 16(9):e0257215), V51 Cohen-Steiner 2007 (DCG 37(1):103-120), V52 Afifi & Brown ICCV 2019 (doi
+  10.1109/ICCV.2019.00033, abstract only). TRIPOD+AI (V53) item 12e quoted from the checklist PDF; audit framing
+  recorded with the caveat that 12e names calibration as an example. Riley 2024 (V54): full text unreachable, not used
+- Status history: 2026-12-10 🔄 Phase 10.1; 2026-12-10 ✅ Phase 10.1
 
-### D-115 ⏳ OPEN — Run-readiness: resumable Claim 3 runner (synthetic end-to-end test only), only if D-112 validates
+### D-115 ✅ DONE — Run-readiness: resumable Claim 3 runner (synthetic end-to-end test only), only if D-112 validates
 - Decided: 2026-12-10 · By: PI · Phase: 10.1
 - Earlier: Phase 10 compute estimate ≈ 86 h serial
 - Now: `scripts/phase11_claim3_run.py`: per-unit atomic outputs, skip-done, failure log, N workers with RAM guard,
   environment and commit hash per unit; tested on synthetic phantoms with a simulated interruption; NOT run on real data
 - Why: a long run must survive interruption without changing any result
 - Supersedes: — · Superseded by: —
-- Evidence: PI decision in planning chat, 2026-12-10
+- Evidence: PI decision in planning chat, 2026-12-10; `scripts/phase11_claim3_run.py`; `tests/test_phase11_runner.py`
+- Outcome: runner written; units (site, image, setting) = 19 settings × (212 + 2,680 + 2,728) images = 106,780; one
+  JSON per unit (os.replace), skip-done, failures.jsonl, N workers (default 12) with a RAM guard, commit + library
+  versions per unit, 64 px floor units written as "blocked". Synthetic end-to-end test: hard stop after 10 units →
+  restart completes the remaining units, nothing recomputed, no stale tmp files, third start finds 0 units; 73 + 191
+  (+ `chr_n_pixels`) features per unit. **Defect found and fixed in the test (A7, own error):** a hard-stopped driver
+  left its worker processes running (orphans held the console pipes); workers now exit within ~2 s of the parent's
+  death (initializer watchdog). Expected output ≈ 1.0 GB (9.5 KB per unit). Expected time ≈ 86 h serial (Phase 10
+  synthetic timing) ≈ 7-9 h wall at 8-12 workers; Eyes-Defy perturbations hold 12 MP float buffers, so 8 workers is
+  the safer setting on this 15 GB machine. NOT run on real data
+- Status history: 2026-12-10 ⏳ Phase 10.1; 2026-12-10 ✅ Phase 10.1
+
+### D-116 ⏳ OPEN — Claim 3 real-data run (Phase 11): features on all three sites at the frozen levels, then the registered ICC / Δ analysis
+- Decided: 2026-12-10 · By: PI (D-106: real data only if the amended validation passes) · Phase: 10.1 (recorded)
+- Earlier: blocked on D-106 (Phase 10)
+- Now: run `scripts/phase11_claim3_run.py` on Eyes-Defy conjunctiva, Girija palm, Girija eye with
+  `config/claim3_perturbation_levels.json`; then §6-§7 of the registration unchanged; H3-T1 on real data carries the
+  (a‴) quantisation finding; D-109 (exploratory) and D-110 (descriptive) beside it
+- Why: D-112 VALIDATED; D-113 levels frozen
+- Supersedes: — · Superseded by: —
+- Evidence: D-112, D-113, D-115
 - Outcome: pending
 - Status history: 2026-12-10 ⏳ Phase 10.1
 

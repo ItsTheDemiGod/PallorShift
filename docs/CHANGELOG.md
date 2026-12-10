@@ -468,3 +468,20 @@
   for the real run (Eyes-Defy 10.1, Girija palm 72.3, eye 4.1). PI decision D-106.
 - **Invalidated:** "Tier 1 features are invariant (ICC ≥ 0.99) to the registered gamma maps on 8-bit images" (level
   merging breaks it on noisy phantoms); "blur and downsampling lower Frangi vessel density" (they raise it).
+
+### 2026-12-10: Phase 10.1 (post-failure §11 amendment, VALIDATED; anchor; prior art; run-readiness)
+
+- PI decision D-106 (option 2): one-shot post-failure amendment of §11, consuming the one fix; written as a §14 entry
+  and committed before execution (`c65840a`). D-107 (A7, brief): §11(a) and the Frangi half of (c) mis-specified;
+  D-108 stability-theorem basis; D-109-D-111 recorded for later (WB emulator limitation, within-subject CV, Godau
+  workflow).
+- Amended validation (synthetic; `scripts/phase10_1_validation.py`): VALIDATED. (a′) max abs Δ = 0 over 27,600; (a″)
+  0 / 2,300 violations; (b), (c)-H1, (d) pass; (c′) Frangi known-answer ρ = 0.957 (MAE 0.147, bias −0.147). (a‴) 8-bit
+  cost confined to compressive maps. Execution deviation before any result (`14a46aa`): gudhi default e, 8 workers.
+- Anchor (`aafe6be` clarification: valid range where the EI is defined for all 212): white balance −3505.8 K and gamma
+  log2 0.7148 anchored to r = 1.636; exposure fallback +0.4413 EV; `config/claim3_perturbation_levels.json`; (a′) passes
+  at anchored levels; 64 px floor: Girija eye only k = 2 evaluable.
+- Prior art: Godau already V6 (not missed); F1, F2, F6, F8 re-grades unchanged; V50-V54 added; TRIPOD+AI 12e quoted.
+- `scripts/phase11_claim3_run.py`: resumable runner, synthetic end-to-end test with simulated interruption; orphaned-
+  worker defect fixed (A7). D-116 ⏳ Claim 3 real-data run (Phase 11).
+

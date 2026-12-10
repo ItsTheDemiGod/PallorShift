@@ -1,0 +1,9 @@
+check,criterion,threshold,result,pass
+a_prime,"Tier 1 unchanged under strictly increasing unclipped maps, float phantoms",max |Δ| <= 1e-9 in 100%,0.0,True
+a_double_prime,bottleneck <= sup|f - g| + 1e-9 (8-bit),0 violations,0.0,True
+b,"Spearman ρ(depth, st2_h0_life_mean) >= 0.9",>= 90% of phantoms,1.0,True
+c_h1_downsample,st1_h1_npairs below clean at k = 8,>= 90% of phantoms,1.0,True
+c_h1_blur,st1_h1_npairs below clean at σ = 3.5,>= 90% of phantoms,1.0,True
+c_prime,"Spearman ρ(Frangi density, true area fraction)",>= 0.90,0.956782713085234,True
+d,"Shrout & Fleiss 0.29 / 0.71, hand example, generic formula",exact,1.0,True
+VERDICT,VALIDATED iff all of the above pass,all,1.0,True

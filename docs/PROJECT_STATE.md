@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-10, Phase 10 (Claim 3 build; §11 synthetic instrument validation FAILED, D-105; PI decision D-106).** Read this at the start of every session,
+**Last updated: 2026-12-10, Phase 10.1 (post-failure §11 amendment VALIDATED, D-112; anchor calibrated, D-113; next: Phase 11 Claim 3 real-data run, D-116).** Read this at the start of every session,
 after `CLAUDE.md` (STATUS BOARD, PHASE CHECKLIST) and `docs/DECISION_LEDGER.md` (moved out of CLAUDE.md 2026-12-10, D-102), which are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -19,7 +19,7 @@ corrupt colour. Structural and morphological features should carry the physiolog
 | **1** | Calibration transfers worse than discrimination, and the field's metrics are blind to it | Tested in part: prior-shift axis confirmed; strong-chromatic-shift prediction FAILED |
 | **1b** | A paired per-image score-displacement decomposition (Δ = α + β·s + ε) predicts in advance whether a shift is calibration-only or ranking-degrading, and predicts ΔAUROC and (a, b) | Registered, data-derived, UNTESTED; generalised method FAILED its own synthetic validation |
 | **2** | The label instrument is part of the domain (covariate, label and concept shift are distinct) | Definition axis partly shown; covariate and instrument axes not yet run |
-| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested; registration FROZEN; Phase 10 instrument validation FAILED (D-105); PI decision D-106 |
+| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested on real data; registration FROZEN; §11 FAILED (D-105), one-shot amendment VALIDATED (D-112); anchor calibrated (D-113); Phase 11 run next (D-116) |
 
 ---
 
@@ -133,7 +133,14 @@ corrupt colour. Structural and morphological features should carry the physiolog
   resolution/compression perturbations implemented after 18 clarifications (§14 K1-K18, D-103). §11 synthetic
   validation: (a) FAILED for gamma (8-bit level merging; Tier 1 share ≥ 0.99 only 0.375 at strong), (c) FAILED for
   Frangi density (blur widens vessels, so density rises), (b) and (d) passed. The one fix was NOT used; anchor not
-  calibrated; no real image opened. Real run ≈ 86 h serial. **Next: PI decision D-106.**
+  calibrated; no real image opened. Real run ≈ 86 h serial. Decided by the PI: D-106 option 2.
+- **Phase 10.1 (D-106 to D-116): amended validation VALIDATED.** One-shot post-failure amendment of §11 (consumes the
+  one fix), committed before execution (`c65840a`): (a′) float-phantom Tier 1 identity (max abs Δ 0 over 27,600), (a″)
+  stability-theorem check (0 / 2,300 violations), (b), (c)-H1, (d) pass, (c′) Frangi known-answer ρ = 0.957. The 8-bit
+  Tier 1 cost is confined to compressive maps (stability theorem; carried to H3-T1). Anchor: white balance −3505.8 K
+  and gamma log2 0.7148 (r = 1.636), exposure fallback +0.4413 EV (`config/claim3_perturbation_levels.json`); 64 px
+  floor leaves only k = 2 on Girija eye. Prior art: Godau already V6; F-verdicts unchanged. Resumable runner ready
+  (≈ 1 GB, ≈ 7-9 h at 8-12 workers). **Next: Phase 11 real-data run (D-116).**
 - Sites: conjunctiva, palm, nail bed. **Tongue dropped** (no dataset).
 - Structural features must have their invariance tier (1/2/3) pre-specified before anything is computed.
 - Power at real sizes: label-dependent Claim 3 is untestable (≤ 0.27 at slope 0.7). The label-free feature-stability
