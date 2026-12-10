@@ -1518,6 +1518,8 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Evidence: D-112, D-113, D-115
 - Outcome: pending
 - Status history: 2026-12-10 ⏳ Phase 10.1
+- 2026-12-11 (Phase 11a): split into 11a (analysis code first, `9997ebc`, D-117; dry run D-123) and 11b (full run
+  and frozen analysis, D-124 ⏳). Stays ⏳ until 11b.
 
 ### D-117 ✅ DONE — Analysis-before-data rule: the complete Claim 3 analysis code is committed and pushed before any real-image feature is computed
 - Decided: 2026-12-11 · By: PI · Phase: 11a
@@ -1530,6 +1532,9 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Evidence: PI decision in planning chat, 2026-12-11
 - Outcome: in force (commit hash and push time recorded below at the Step 3 commit)
 - Status history: 2026-12-11 ✅ Phase 11a
+- 2026-12-11 (Phase 11a Step 3): analysis code committed as `9997ebc` ("phase 11a: Claim 3 analysis code (committed
+  before any real feature exists)") at 2026-12-11T02:33:20+05:30 and pushed to origin by 02:33:23 (`git ls-remote`
+  confirmed `9997ebcd`). No `data/processed/phase11*` directory existed at that moment; the dry run started after it.
 
 ### D-118 ✅ DONE — Girija palm near-duplicate pairs (Phase 8.6: 14 pairs among 20 participants) stay IN; declared as a limitation
 - Decided: 2026-12-11 · By: PI · Phase: 11a
@@ -1574,7 +1579,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: in force
 - Status history: 2026-12-11 ✅ Phase 11a
 
-### D-121 🔄 IN PROGRESS — Phase 11a: Claim 3 analysis code (registration §6-§10), synthetic known-answer tests, then a 9-image dry run of the real loaders (no outcome computed)
+### D-121 ✅ DONE — Phase 11a: Claim 3 analysis code (registration §6-§10), synthetic known-answer tests, then a 9-image dry run of the real loaders (no outcome computed)
 - Decided: 2026-12-11 · By: PI · Phase: 11a
 - Earlier: D-116 (real-data run, open)
 - Now: analysis module + script; tests with planted answers; commit and push; then a dry run on 3 Eyes-Defy, 3 Girija
@@ -1583,8 +1588,9 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Why: D-117; the full run should start only on verified loaders
 - Supersedes: — · Superseded by: —
 - Evidence: PI decision in planning chat, 2026-12-11
-- Outcome: pending
-- Status history: 2026-12-11 🔄 Phase 11a
+- Outcome: analysis code `9997ebc` (pushed before any real-image feature); 18 synthetic known-answer tests pass (full
+  suite 239 passed, 1 strict xfail); dry run D-123
+- Status history: 2026-12-11 🔄 Phase 11a; 2026-12-11 ✅ Phase 11a
 
 ### D-122 ✅ DONE — Claim 3 registration: analysis clarifications before real data (§14 AC1-AC23)
 - Decided: 2026-12-11 · By: Claude Code, declared (rule set by the PI: most literal reading, then the more
@@ -1602,6 +1608,50 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Evidence: docs/claim3_registration_v2.md §14 (Phase 11a entry); `src/pallorshift/evaluation/claim3_analysis.py`
 - Outcome: in force
 - Status history: 2026-12-11 ✅ Phase 11a
+
+### D-123 ✅ DONE — Phase 11a dry run of the real loaders: PASSED on every loader check; FINDING: the prescribed worker counts exhaust RAM and real images run 3-6× slower than the Phase 10 estimate
+- Decided: 2026-12-11 · By: Claude Code, declared (checks pre-specified in `scripts/phase11a_dryrun.py`, committed
+  in `9997ebc` before it ran) · Phase: 11a (Step 4)
+- Earlier: D-115 (runner tested on phantoms only); Phase 10 timing ≈ 86 h serial, ≈ 7-9 h wall at 8-12 workers
+- Now: 9 images chosen by seed 42 from the post-exclusion lists, no label read (Eyes-Defy ED-India-26, ED-Italy-29,
+  ED-Italy-52; Girija palm P559, P708, P1111; Girija eye P569, P715, P1109; one image per Girija participant), 19
+  settings each into `data/processed/phase11_dryrun/` (Eyes-Defy 8 workers, Girija 12). Results: 171/171 units
+  written, 0 failed, 0 unit/path mismatches; 166 ok + 5 floor-blocked (all Girija eye, k = 4 / 8); every ok unit has
+  191 chromatic + 73 structural + `chr_n_pixels`; 0 non-finite values; 0 plausible-range violations; Eyes-Defy photo
+  folders match IDs (1 photo each), combined-mask aspect 0.7498 vs photo 0.75, Phase 3 alignment r ≥ 0.9996; Girija
+  file names, sides and tissue short sides match the manifests and the Phase 8.5 table exactly; blocked units match
+  `floor_allowed` exactly (0 mismatches) and the Phase 10.1 floor table's measure. NO ICC, Δ, AUROC or verdict
+  computed; feature values only tested for finiteness, counts and ranges
+- FINDINGS (for the Phase 11b settings, not results): (i) memory: with nothing running only 7.05 of 15.2 GB is
+  available; at 8 workers Eyes-Defy peaked at 7.76 GB total (1.74 GB per worker) and available RAM fell to 0.0006
+  GB; Girija palm at 12 workers to 0.0045 GB. The RAM guard gates submissions only, so it cannot stop running workers.
+  A declared timing re-run of the same 9 images (Eyes-Defy 4, palm 6, eye 12 workers) kept ≥ 0.93 GB available
+  (peaks 6.04 / 4.70 / 2.32 GB). (ii) time per unit on real images: Eyes-Defy 28.8 s (4 workers), palm 18.0 s (6),
+  eye 1.03 s (12), against the synthetic 9.1 / 5.1 / 0.29 s: wall ≈ 8.0 h + 42.5 h + 1.3 h ≈ 52 h at the safe
+  settings (≈ 42 h at 8 / 12 / 12 with RAM exhausted). (iii) PRE-RUN NOTE: 23 chromatic features (CIELAB a* and b*
+  histogram tail bins) are 0 on all 9 clean images; on the full data their ICCs will be undefined (left out, never 1,
+  K6 / AC4) unless a perturbation moves tissue colours into those bins
+- Why: verify the loaders before a ≈ 2-day run
+- Supersedes: — · Superseded by: —
+- Evidence: `data/processed/phase11_dryrun/checks.json`, `run_monitor.json`, `timing_w4_6_12/run_monitor.json`
+  (git-ignored, aggregates only); docs/phase_reports/phase11a_analysis_code_and_dry_run.md §5
+- Outcome: loaders verified; the dry-run participants stay in the full run, which recomputes everything in its own
+  directory
+- Status history: 2026-12-11 ✅ Phase 11a
+
+### D-124 ⏳ OPEN — Phase 11b: full extraction run and frozen analysis, on PI instruction
+- Decided: 2026-12-11 · By: PI · Phase: 11a (recorded; nothing run)
+- Earlier: D-116 (Claim 3 real-data run)
+- Now: run `scripts/phase11_claim3_run.py` on all three sites, then `scripts/phase11_analyse.py` unchanged
+  (commands in the Phase 11a report §6). Points for the PI before the start: (a) worker counts: the dry run shows the
+  prescribed 8 (Eyes-Defy) / 12 (Girija) exhaust RAM on this machine; recommended Eyes-Defy 4, Girija palm 6, Girija
+  eye 12 (≈ 52 h), or 8 / 12 only with ≥ 12 GB free at start; (b) AC21: the §4.1 mask-scale chromatic sensitivity
+  needs a separate extraction, not built; build it in 11b or record it as not done
+- Why: D-117 (analysis frozen first); D-123 (loaders verified)
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-11
+- Outcome: pending
+- Status history: 2026-12-11 ⏳ Phase 11a
 
 ### Unsourced — PI to confirm
 

@@ -31,18 +31,17 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 10.1 (post-failure §11 amendment, one-shot): ✅ VALIDATED (2026-12-10). (a′) |Δ| = 0 over
-  27,600; (a″) 0/2,300 violations; (b), (c)-H1, (d) pass; (c′) Frangi known-answer ρ = 0.957. Anchor: white balance
-  −3505.8 K and gamma log2 0.7148 anchored to r = 1.636; exposure fallback +0.4413 EV; (a′) passes at anchored levels.
-  Prior art: Godau already V6 (not missed); F1/F2/F6/F8 unchanged. Runner `scripts/phase11_claim3_run.py` (synthetic
-  test only). The one §11 fix is now CONSUMED: no further amendment of §11 is possible.
-- **Last commit:** "phase 10.1: amended validation result, anchor, prior-art update, run-readiness (close-out
-  resumed after interruption)" `29b80de`. Before it: `aafe6be` (anchor valid range), `14a46aa`
-  (execution deviation), `c65840a` (amendment, committed before execution).
-- **Next action:** Phase 11: Claim 3 real-data run (D-116) with `scripts/phase11_claim3_run.py` and the frozen levels
-  `config/claim3_perturbation_levels.json`; then ICC / Δ analysis per registration §6-§7.
-- **Open PI decisions:** D-012 (Claim 1b, deferred until after Claim 3 and the Claim 1 finish); D-053
-  (precision-aware reproduction check, Phase 8.1).
+- **Current phase:** 11a (Claim 3 analysis code + dry run): ✅ (2026-12-11). Analysis code (§6-§10, §14 AC1-AC23)
+  committed and pushed BEFORE any real-image feature (`9997ebc`, D-117); 18 synthetic known-answer tests pass. Dry
+  run on 9 images (no label, no outcome): all loader checks PASS (171/171 units, 0 failed, 0 non-finite, floor exact).
+  FINDING: prescribed workers (8/12) exhaust RAM (7 GB free); real images 3-6× slower than Phase 10: recommended
+  Eyes-Defy 4, Girija palm 6, eye 12 workers, ≈ 52 h (D-123). No ICC, Δ, AUROC or verdict exists yet.
+- **Last commit:** "phase 11a: dry run on real images (no outcomes computed)". Before it: `9997ebc` (analysis code,
+  committed before any real feature), `449922f` (status board hash), `29b80de` (Phase 10.1 close-out).
+- **Next action:** Phase 11b ON PI INSTRUCTION (D-124): full run with the commands in
+  `docs/phase_reports/phase11a_analysis_code_and_dry_run.md` §6, then `scripts/phase11_analyse.py` unchanged. PI to
+  decide first: worker counts; AC21 (§4.1 mask-scale chromatic sensitivity not built).- **Open PI decisions:** D-124 (Phase 11b start: worker counts, AC21); D-012 (Claim 1b, deferred until after Claim 3
+  and the Claim 1 finish); D-053 (precision-aware reproduction check, Phase 8.1).
 - **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (outstanding
   repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown); D-083 (ImageHB and Hong data requests,
   awaiting reply); D-109 (WB emulator check, exploratory, after the primary run); D-110 (within-subject CV,
@@ -50,7 +49,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - **Blocked items:** none.
 - **Dataset candidates awaiting action:** ImageHB and Hong et al. 2025 (requested 2026-12-10, D-083). Yakimov 2024
   audited: INCLUDED WITH RESTRICTIONS, not a Claim 3 site (D-087).
-- **Last updated:** 2026-12-10, Phase 10.1.
+- **Last updated:** 2026-12-11, Phase 11a.
 
 ## LEDGER PROTOCOL (short form; full text in `docs/DECISION_LEDGER.md`; commitment A9)
 
@@ -74,7 +73,8 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - D-109 ⏳ LIMITATION: registered WB acts on the finished sRGB image; optional exploratory emulator check after Phase 11.
 - D-110 ⏳ Within-subject CV reported descriptively beside ICC (Phase 11).
 - D-111 ⏳ Godau prevalence-aware workflow as the screening-pipeline starting point.
-- D-116 ⏳ Claim 3 real-data run (Phase 11).
+- D-116 ⏳ Claim 3 real-data run (Phase 11; 11a done, 11b pending).
+- D-124 ⏳ Phase 11b: full extraction run and frozen analysis, on PI instruction (worker counts; AC21).
 - BLOCKED: none.
 
 ## PHASE CHECKLIST
@@ -114,7 +114,9 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
   (c) Frangi density); fix unused; anchor not run (D-101, D-103 to D-106; commits `8fce77b`, "phase 10: …")
 - [x] ✅ Phase 10.1 — post-failure §11 amendment (one-shot, committed before execution `c65840a`) VALIDATED; anchor
   calibrated (WB, gamma anchored; exposure fallback); prior-art update; resumable runner (D-106 to D-116)
-- [ ] ⏳ Claim 3 run (Phase 11, D-116) — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
+- [x] ✅ Phase 11a — Claim 3 analysis code committed before any real feature (`9997ebc`, D-117, §14 AC1-AC23);
+  dry run of the real loaders on 9 images PASSED, no outcome computed; RAM / timing finding (D-117 to D-123)
+- [ ] ⏳ Claim 3 run (Phase 11b, D-116, D-124) — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
 - [ ] ⏳ Claim 1 finish — recompute bootstrap CIs, ICI, benefit-forgone on censoring-repaired numbers; fold-repeat
   Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE evidential bounds
 - [ ] ⏳ Claim 2 — definition axis (incl. Girija stated-vs-implemented label); Spisak partial confounder test
@@ -223,7 +225,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - `docs/repair_log.md` — every repair decision.
 - `docs/prior_art_v1.md`, `docs/prior_art_v2_decomposition.md`, `docs/source_verification_v1.md` — prior art,
   verified citations, Jung Thm 4.1 verdict, persistent-homology proof (three tiers).
-- `docs/phase_reports/` — one report per phase (latest `phase10_1_amendment.md`); `docs/evidence/` — local-only screenshots.
+- `docs/phase_reports/` — one report per phase (latest `phase11a_analysis_code_and_dry_run.md`); `docs/evidence/` — local-only screenshots.
 - `docs/project_record/` (moved verbatim from CLAUDE.md at the split):
   - `project.md`, `research_thesis.md` — project framing and thesis;
   - `the_three_claims_under_test.md` — full claim wording, Claim 1b registration text, invariance tiers;

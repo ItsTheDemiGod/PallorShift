@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-10, Phase 10.1 (post-failure §11 amendment VALIDATED, D-112; anchor calibrated, D-113; next: Phase 11 Claim 3 real-data run, D-116).** Read this at the start of every session,
+**Last updated: 2026-12-11, Phase 11a (Claim 3 analysis code committed before any real feature, `9997ebc`, D-117; dry run of the real loaders PASSED, D-123; next: Phase 11b full run on PI instruction, D-124).** Read this at the start of every session,
 after `CLAUDE.md` (STATUS BOARD, PHASE CHECKLIST) and `docs/DECISION_LEDGER.md` (moved out of CLAUDE.md 2026-12-10, D-102), which are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -19,7 +19,7 @@ corrupt colour. Structural and morphological features should carry the physiolog
 | **1** | Calibration transfers worse than discrimination, and the field's metrics are blind to it | Tested in part: prior-shift axis confirmed; strong-chromatic-shift prediction FAILED |
 | **1b** | A paired per-image score-displacement decomposition (Δ = α + β·s + ε) predicts in advance whether a shift is calibration-only or ranking-degrading, and predicts ΔAUROC and (a, b) | Registered, data-derived, UNTESTED; generalised method FAILED its own synthetic validation |
 | **2** | The label instrument is part of the domain (covariate, label and concept shift are distinct) | Definition axis partly shown; covariate and instrument axes not yet run |
-| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested on real data; registration FROZEN; §11 FAILED (D-105), one-shot amendment VALIDATED (D-112); anchor calibrated (D-113); Phase 11 run next (D-116) |
+| **3** | Chromatic features carry the shift; structural features carry the physiology | Untested on real data; registration FROZEN; §11 FAILED (D-105), one-shot amendment VALIDATED (D-112); anchor calibrated (D-113); analysis code frozen and dry run passed (Phase 11a); full run Phase 11b (D-124) |
 
 ---
 
@@ -141,6 +141,13 @@ corrupt colour. Structural and morphological features should carry the physiolog
   and gamma log2 0.7148 (r = 1.636), exposure fallback +0.4413 EV (`config/claim3_perturbation_levels.json`); 64 px
   floor leaves only k = 2 on Girija eye. Prior art: Godau already V6; F-verdicts unchanged. Resumable runner ready
   (≈ 1 GB, ≈ 7-9 h at 8-12 workers). **Next: Phase 11 real-data run (D-116).**
+- **Phase 11a (D-117 to D-124): analysis code first, then a dry run.** The complete §6-§10 analysis
+  (`evaluation/claim3_analysis.py`, `scripts/phase11_analyse.py`; §14 AC1-AC23) was tested on synthetic features with
+  planted answers and pushed (`9997ebc`) before any real-image feature existed. Dry run on 9 images (no label, no
+  outcome): every loader check passed. Finding: at the prescribed 8 / 12 workers RAM is exhausted (≈ 7 GB free on the
+  15 GB machine), and real images cost 3-6× the phantom estimate: recommended Eyes-Defy 4, Girija palm 6, Girija eye 12
+  workers, ≈ 52 h. Pre-run notes recorded (D-119; D-123 iii: 23 a*/b* histogram tail bins are 0 on clean tissue). AC21:
+  the §4.1 mask-scale chromatic sensitivity is not built. **Next: Phase 11b on PI instruction (D-124).**
 - Sites: conjunctiva, palm, nail bed. **Tongue dropped** (no dataset).
 - Structural features must have their invariance tier (1/2/3) pre-specified before anything is computed.
 - Power at real sizes: label-dependent Claim 3 is untestable (≤ 0.27 at slope 0.7). The label-free feature-stability

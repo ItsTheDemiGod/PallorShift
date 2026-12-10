@@ -485,3 +485,22 @@
 - `scripts/phase11_claim3_run.py`: resumable runner, synthetic end-to-end test with simulated interruption; orphaned-
   worker defect fixed (A7). D-116 ⏳ Claim 3 real-data run (Phase 11).
 
+
+### 2026-12-11: Phase 11a (Claim 3 analysis code before any real feature; dry run of the real loaders)
+
+- Step 0: tree not clean (uncommitted runner edit `--only` / `--synthetic-n` from an interrupted attempt); kept by PI
+  decision (D-120), reviewed, tested and committed with the analysis code.
+- Ledger first: D-117 analysis-before-data rule; D-118 Girija palm near-duplicate pairs stay in (limitation); D-119
+  pre-run notes (one-direction photometric shifts; exposure may push Δ_photo against the prediction; Girija eye
+  resolution arm effectively k = 2); D-120 runner edit; D-121 the phase.
+- `src/pallorshift/evaluation/claim3_analysis.py`, `scripts/phase11_analyse.py`: registration §6-§10 with K1-K18 and
+  the new §14 "Analysis clarification before real data" AC1-AC23 (D-122; AC21 = declared gap: §4.1 mask-scale
+  chromatic sensitivity not built). `tests/test_claim3_analysis.py`: 18 synthetic known-answer tests (CONFIRMED /
+  PARTIAL / NOT CONFIRMED + INCONCLUSIVE / structural dominance, planted Δ recovered, undefined ICC excluded, eligible
+  sets, no CV leakage, Girija caveat, runner options, end to end). Full suite 239 passed, 1 strict xfail. Committed
+  and pushed as `9997ebc` before any real-image Claim 3 feature existed.
+- Dry run (`scripts/phase11a_dryrun.py`; 9 images by seed 42, no label): 171/171 units, 0 failed, 264 features + pixel
+  count per unit, 0 non-finite, 0 range violations, files / masks / short sides / floor all exact. No ICC, Δ, AUROC or
+  verdict computed. Finding (D-123): 8 / 12 workers exhaust RAM; real images 3-6× slower than the phantom estimate;
+  recommended Eyes-Defy 4, palm 6, eye 12 workers, ≈ 52 h. A7: range-checker false positives (skew / kurtosis) and two
+  test-generator errors, all fixed. D-124 ⏳ Phase 11b on PI instruction.

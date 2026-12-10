@@ -56,16 +56,18 @@ def select() -> dict:
     return only
 
 
-def run() -> dict:
-    """Runner per site (Eyes-Defy 8 workers, Girija 12) under a 0.25 s memory monitor of the runner and its workers."""
+def run(out=OUT, workers=WORKERS) -> dict:
+    """Runner per site (default Eyes-Defy 8 workers, Girija 12) under a 0.25 s memory monitor of the runner and its
+    workers. `out` / `workers` differ only for the timing re-run at lower worker counts (same images, same code)."""
     import psutil
 
     mem = {}
     for site in SITES:
         t0 = time.perf_counter()
         cmd = [sys.executable, str(ROOT / "scripts" / "phase11_claim3_run.py"), "--sites", site, "--workers",
-               str(WORKERS[site]), "--out", str(OUT), "--only", str(OUT / "only.json")]
-        log = open(OUT / f"runner_{site}.log", "w")
+               str(workers[site]), "--out", str(out), "--only", str(OUT / "only.json")]
+        Path(out).mkdir(parents=True, exist_ok=True)
+        log = open(Path(out) / f"runner_{site}.log", "w")
         p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
         peak_total = peak_worker = 0
         min_avail = psutil.virtual_memory().available
@@ -79,10 +81,10 @@ def run() -> dict:
             min_avail = min(min_avail, psutil.virtual_memory().available)
             time.sleep(0.25)
         log.close()
-        mem[site] = {"returncode": p.returncode, "wall_s": time.perf_counter() - t0, "workers": WORKERS[site],
+        mem[site] = {"returncode": p.returncode, "wall_s": time.perf_counter() - t0, "workers": workers[site],
                      "peak_total_rss_gb": peak_total / 2**30, "peak_worker_rss_gb": peak_worker / 2**30,
                      "min_available_gb": min_avail / 2**30, "machine_total_gb": psutil.virtual_memory().total / 2**30}
-    (OUT / "run_monitor.json").write_text(json.dumps(mem, indent=1))
+    (Path(out) / "run_monitor.json").write_text(json.dumps(mem, indent=1))
     return mem
 
 
@@ -101,6 +103,8 @@ RANGES = {  # plausible ranges only (prefix -> (low, high)); NaN handled separat
 
 
 def _range(name):
+    if name.endswith(("_skew", "_kurt")):  # unbounded (negative allowed): finiteness only
+        return None
     for pre, r in RANGES.items():  # first (most specific) match
         if name.startswith(pre):
             return r
@@ -281,5 +285,8 @@ if __name__ == "__main__":
         c = check()
         print(json.dumps({k: v for k, v in c.items() if k not in ("per_site", "failures")}, indent=1, default=float))
         print("failed units:", len(c["failures"]))
+    if step == "timing":  # python scripts/phase11a_dryrun.py timing <ed> <palm> <eye>: lower worker counts
+        w = dict(zip(SITES, map(int, sys.argv[2:5])))
+        print(json.dumps(run(OUT / ("timing_w" + "_".join(sys.argv[2:5])), w), indent=1))
     if step in ("overlays", "all"):
         print("\n".join(overlays()))

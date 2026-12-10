@@ -332,3 +332,15 @@ resolution.
 - **A7, declared:** own: the runner left orphaned workers after a hard stop (found in its test, fixed). Brief: §11(a)
   and the Frangi half of (c) mis-specified (D-107); the brief's premise that Godau was missed was wrong (V6).
 
+
+### Phase 11a (Claim 3 analysis code before any real feature; dry run), 2026-12-11
+- Verified: A1 (INCONCLUSIVE + MDE built into the verdict code), A2/B11 (caveats and confounding notes in the
+  outputs), A8, A9 (D-117 to D-122 entered before the work; D-121, D-123 closed; D-124 ⏳), B1 (loaders audited on 9
+  images before the full run), B4/B5 (no outcome used), B8 (features only inside R), C1 (registration body, levels
+  file and Claim 3 wording unchanged).
+- **A3, declared:** pre-existing uncommitted runner edit kept by PI decision (D-120); §14 AC1-AC23 with the code (AC21
+  a declared gap); dry-run timing re-run at lower worker counts after RAM exhaustion; one image per Girija
+  participant.
+- **A7 (own):** dry-run range checker flagged skewness / kurtosis (unbounded) as violations, corrected and re-run;
+  two test-generator errors (planted-ICC formula; one error shock shared across families) corrected before commit.
+- Breaches: none.
