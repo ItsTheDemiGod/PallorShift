@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\PallorShift\scripts\phase10_1_validation.py", line 320, in <module>
+    {"run": run, "anchored": lambda: anchored(sys.argv[2])}[sys.argv[1]]()
+  File "C:\PallorShift\scripts\phase10_1_validation.py", line 210, in run
+    res = Parallel(n_jobs=-1)(delayed(phantom_a)(s, sett) for s in SEEDS)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "C:\PallorShift\.venv\Lib\site-packages\joblib\parallel.py", line 1822, in _retrieve
+    time.sleep(0.01)
+OSError: [WinError 1450] Insufficient system resources exist to complete the requested service

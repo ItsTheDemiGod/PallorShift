@@ -60,7 +60,7 @@ def test_bottleneck_within_sup_norm():
     f = np.rint(rng.normal(150, 4, (40, 40)))
     g = np.rint(255 * (f / 255) ** 0.8)
     R = _disc(40)
-    assert all(r["bottleneck"] == 0 for r in M.bottleneck_rows(f, f, R))
+    assert all(r["bottleneck"] <= 1e-300 for r in M.bottleneck_rows(f, f, R))  # default e: ~1e-308
     for r in M.bottleneck_rows(f, g, R):
         assert r["bottleneck"] <= r["sup_norm"] + M.TOL_A2
 

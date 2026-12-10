@@ -582,3 +582,14 @@ not replaced.
     (128 × 128 phantoms, seeds 1000-1001, a reduced map grid; outputs written outside the repository) to catch
     crashes; no registered phantom was run, and nothing in the criteria or the code paths that compute them was
     changed after it, other than printing in UTF-8.
+
+- **2026-12-10 (Phase 10.1, deviation in execution, declared BEFORE any amended-check result existed).** Two
+  attempts to run `scripts/phase10_1_validation.py run` as committed (`c65840a`) stopped with no check evaluated and
+  no output written (logs kept: `logs/phase10_1_validation_run_attempt1_crash.txt`, WinError 1450 with 32 workers;
+  `logs/phase10_1_validation_run_attempt2_memory.txt`, MemoryError in `gudhi.bottleneck_distance` with 8 workers).
+  Cause, measured on a NON-registered phantom (seed 1000): the exact bottleneck (e = 0, implementation detail (5)
+  above) needs about 10 GB for one H0 diagram (14k points) and fails on H1 (26k points) on this 15 GB machine. Changes,
+  neither of which touches a criterion or threshold: (i) gudhi's default e (the smallest positive double) instead of
+  e = 0: its error is a factor (1 + e) ≈ 1 + 1e-308 on the distance, far inside the 1e-9 tolerance of (a″); on the
+  seed-1000 phantom both give 21.0 for H0, peak memory 10 MB against 10 GB; (ii) at most 8 parallel workers. Results
+  are per phantom and deterministic, so the worker count cannot change any value.

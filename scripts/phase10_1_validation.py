@@ -42,6 +42,7 @@ from pallorshift.features import perturbations as P  # noqa: E402
 from pallorshift.features import structural as S  # noqa: E402
 
 TAB, LOG = ROOT / "results" / "tables", ROOT / "logs"
+N_JOBS = 8  # first run with all 32 workers died (WinError 1450, exact bottleneck memory); results do not depend on it
 T1 = V.T1
 SEEDS = V.SEEDS                                        # 42-91, as registered
 TOL_A1, TOL_A2, RHO_C1 = 1e-9, 1e-9, 0.90              # (a′), (a″), (c′) thresholds of the amendment
@@ -105,11 +106,12 @@ def diagrams(g: np.ndarray, region: np.ndarray) -> list:
 
 
 def bottleneck_rows(f: np.ndarray, g: np.ndarray, region: np.ndarray) -> list:
-    """(a″) for one pair of filtrations: per dimension, exact (e = 0) bottleneck distance and sup over R of |f - g|."""
+    """(a″) for one pair of filtrations: per dimension, bottleneck distance (gudhi default e = smallest positive double;
+    e = 0 needs > 15 GB on H1 diagrams of ~26k points) and sup over R of |f - g|."""
     import gudhi
 
     sup = float(np.abs(f[region].astype(np.float64) - g[region].astype(np.float64)).max())
-    return [{"dim": d, "bottleneck": float(gudhi.bottleneck_distance(a, b, 0)), "sup_norm": sup}
+    return [{"dim": d, "bottleneck": float(gudhi.bottleneck_distance(a, b)), "sup_norm": sup}
             for d, (a, b) in enumerate(zip(diagrams(f, region), diagrams(g, region)))]
 
 
@@ -207,14 +209,14 @@ def figure(s3, c_prime):
 def run():
     t0 = time.time()
     sett = grid(V.photometric_levels(V.FALLBACK), "fallback", with_grid=True)
-    res = Parallel(n_jobs=-1)(delayed(phantom_a)(s, sett) for s in SEEDS)
+    res = Parallel(n_jobs=N_JOBS)(delayed(phantom_a)(s, sett) for s in SEEDS)
     a1, a2, a3, q = ([r for part in res for r in part[i]] for i in range(4))
     s1, s2, a3f, s3, sq = summarise_a(a1, a2, a3, q, "phase10_1_8bit")
     # (b) unchanged
     rho, b_share = V.check_b()
     # (c)-H1 unchanged, plus the descriptive Frangi change at every blur / downsampling level
     csett = [("clean", "clean", 0.0)] + RES_DESCRIPTIVE
-    cdf = pd.DataFrame([r for rr in Parallel(n_jobs=-1)(delayed(V.feats)(s, csett) for s in SEEDS) for r in rr])
+    cdf = pd.DataFrame([r for rr in Parallel(n_jobs=N_JOBS)(delayed(V.feats)(s, csett) for s in SEEDS) for r in rr])
     clean = cdf[cdf.perturbation == "clean"].set_index("seed")
     crows = []
     for name, lvl, mag in RES_DESCRIPTIVE:
@@ -230,7 +232,7 @@ def run():
     c_h1 = c[(c.feature == "st1_h1_npairs") & (c.level == "strong")].copy()
     c_h1["pass"] = c_h1.share_below_clean >= 0.9
     # (c′)
-    cp = pd.DataFrame(Parallel(n_jobs=-1)(delayed(known_answer)(s, t) for s, t in zip(SEEDS, KNOWN_TARGETS)))
+    cp = pd.DataFrame(Parallel(n_jobs=N_JOBS)(delayed(known_answer)(s, t) for s, t in zip(SEEDS, KNOWN_TARGETS)))
     rho_c = float(spearmanr(cp.measured_density, cp.true_fraction).statistic)
     err = cp.measured_density - cp.true_fraction
     # (d) unchanged
@@ -300,7 +302,7 @@ def anchored(levels_path):
     cfg = json.loads(Path(levels_path).read_text())
     levels = {m: [cfg["levels"][m][ln] for ln in V.LEVEL_NAMES] for m in P.PHOTOMETRIC_CLAIM3}
     sett = grid(levels, "anchored", with_grid=False)
-    res = Parallel(n_jobs=-1)(delayed(phantom_a)(s, sett) for s in SEEDS)
+    res = Parallel(n_jobs=N_JOBS)(delayed(phantom_a)(s, sett) for s in SEEDS)
     a1, a2, a3, q = ([r for part in res for r in part[i]] for i in range(4))
     s1, s2, a3f, s3, sq = summarise_a(a1, a2, a3, q, "phase10_1_anchored_8bit")
     out = {"a_prime_pass": bool((s1.max_abs_diff <= TOL_A1).all()), "a_prime_max_abs_diff": float(s1.max_abs_diff.max()),
