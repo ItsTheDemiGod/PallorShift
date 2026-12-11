@@ -1,0 +1,3 @@
+direction,platt_a,platt_b,raw_auroc_source_oof,raw_auroc_target,label,source
+India_to_Italy,0.9413056552889901,-0.007901009237128078,0.4945533769063182,0.7962231005709266,EXPLORATORY (ADDED diagnostic),scripts/phase11c_claim1.py transfer @ 98d7c45; input data/processed/phase4p_features_eyes_defy.csv
+Italy_to_India,-0.44284395483145744,0.4202250666439768,0.8730786122090469,0.7570806100217865,EXPLORATORY (ADDED diagnostic),scripts/phase11c_claim1.py transfer @ 98d7c45; input data/processed/phase4p_features_eyes_defy.csv

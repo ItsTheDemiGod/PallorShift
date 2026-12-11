@@ -1,0 +1,10 @@
+set,quantity,logged_phase4,regenerated,abs_diff,tolerance,pass,source
+India_source_out_of_fold,auroc,0.5054466230936819,0.5054466230936819,0.0,0.005,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+India_source_out_of_fold,calibration_intercept,-3.552713678800501e-14,-3.552713678800501e-14,0.0,0.02,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+India_source_out_of_fold,calibration_slope,1.0000000000000413,1.0000000000000413,0.0,0.02,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+Italy_pooled_target_PRIMARY,auroc,0.20377689942907334,0.20377689942907334,0.0,0.005,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+Italy_pooled_target_PRIMARY,calibration_intercept,19.63813741468409,19.63813741468409,0.0,0.02,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+Italy_pooled_target_PRIMARY,calibration_slope,-22.64513611007981,-22.64513611007981,0.0,0.02,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+Italy_1_31_target_SENSITIVITY,auroc,0.26190476190476186,0.26190476190476186,0.0,0.005,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+Italy_1_31_target_SENSITIVITY,calibration_intercept,12.555241476870902,12.555241476870902,0.0,0.02,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706
+Italy_1_31_target_SENSITIVITY,calibration_slope,-12.878088691771017,-12.878088691771017,0.0,0.02,True,scripts/phase11c_claim1.py transfer; logged: results/tables/phase4p_pilot_metrics.csv @ 167e706

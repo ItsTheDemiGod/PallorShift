@@ -344,3 +344,14 @@ resolution.
 - **A7 (own):** dry-run range checker flagged skewness / kurtosis (unbounded) as violations, corrected and re-run;
   two test-generator errors (planted-ICC formula; one error shock shared across families) corrected before commit.
 - Breaches: none.
+
+### Phase 11c (Claim 1 results package), 2026-12-11
+- Verified: A1 (Italy → India ΔAUROC INCONCLUSIVE with MDE80 0.19; Italy 1-31 INCONCLUSIVE; 32-123 NOT COMPUTABLE),
+  A2/B11 (limitations beside each result in the README and captions), A4 (novelty per D-114; TRIPOD+AI 12e as in V53),
+  A5 (the pre-specified transfer's lack of home discrimination leads the results), A8 (Claim 1 only; Claim 3
+  untouched), A9 (D-125 entered first, closed; D-057 updated), B4/B5, B6 (Girija mechanism-only), C1.
+- **A3, declared:** 11 deviations (phase report §3), among them no PNG, F1 title, percentile summaries instead of rug
+  or histogram, unstratified bootstrap, pooled correction in strata, logit-scale ICI, Italy → India labelled as
+  pre-specified design first executed here.
+- **A7:** no own error found; repaired dose-response numbers supersede the Phase 4 report values (phase report §2).
+- Breaches: none.

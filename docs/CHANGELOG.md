@@ -504,3 +504,18 @@
   verdict computed. Finding (D-123): 8 / 12 workers exhaust RAM; real images 3-6× slower than the phantom estimate;
   recommended Eyes-Defy 4, palm 6, eye 12 workers, ≈ 52 h. A7: range-checker false positives (skew / kurtosis) and two
   test-generator errors, all fixed. D-124 ⏳ Phase 11b on PI instruction.
+
+### 2026-12-11: Phase 11c (Claim 1 results package, results/claim_1/)
+
+- Ledger first: D-125 🔄 (PI request). Claim 3 untouched.
+- `scripts/phase11c_claim1.py` (steps transfer, dose, collings, figures, markdown, readme). The India → Italy
+  predictions were never saved in Phase 4; regenerated and reproduced exactly (9/9 checks, max diff 0.0). Dose refit
+  reproduces Phase 8.1 repaired values to 3.8e-15.
+- Tables T1-T6 (CSV + Markdown), figures F1-F8 (SVG + PDF; PNG refused by `save_figure` and the guard), README with
+  every number footnoted to a table cell. `save_figure` gained `directory=` (aggregate figures under results/ only).
+- Headline: India → Italy has no home discrimination (0.505 → 0.204); prior component −2.38 vs observed −2.21; prior
+  correction removes 72% of ICI; 113 / 213 net TP per 1,000 forgone at 0.2 / 0.3. Italy → India (first run): AUROC
+  change INCONCLUSIVE (MDE 0.19), calibration failed (ICI 0.545). Collings: AUROC held, calibration broke. Repaired
+  dose-response CIs, ICI and benefit forgone (D-057 part); D-010 verdict unchanged; fold-repeat not run.
+- `tests/test_phase11c_claim1.py` (5 known-answer tests). Report: `docs/phase_reports/phase11c_claim1_results.md`.
+

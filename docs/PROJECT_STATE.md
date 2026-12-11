@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-11, Phase 11a (Claim 3 analysis code committed before any real feature, `9997ebc`, D-117; dry run of the real loaders PASSED, D-123; next: Phase 11b full run on PI instruction, D-124).** Read this at the start of every session,
+**Last updated: 2026-12-11, Phase 11c (Claim 1 results package `results/claim_1/`, D-125; Claim 3 untouched; earlier the same day Phase 11a: Claim 3 analysis code frozen, dry run PASSED, Phase 11b full run on PI instruction, D-124).** Read this at the start of every session,
 after `CLAUDE.md` (STATUS BOARD, PHASE CHECKLIST) and `docs/DECISION_LEDGER.md` (moved out of CLAUDE.md 2026-12-10, D-102), which are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -74,7 +74,14 @@ corrupt colour. Structural and morphological features should carry the physiolog
   logistic model on palpebral EI fitted on the LX5 and applied to the iPhone 5S kept AUROC (0.819 → 0.817) but lost
   calibration (joint a +1.71 [1.03, 2.66], b 0.46 [0.28, 0.71]); the transferred threshold's sensitivity fell 0.684 →
   0.132. Limits: one haemato-oncology centre, two 2013-era devices, one chromatic summary, whole-pipeline shift.
-- **Calibration-only harm,** Eyes-Defy: up to 338 [291, 378] net true positives per 1,000 forgone (white balance 2×).
+- **Calibration-only harm,** Eyes-Defy: up to 338 [291, 378] net true positives per 1,000 forgone (white balance 2×;
+  Phase 4 censored value; repaired 303 [281, 323], Phase 11c T6).
+- **Phase 11c results package (`results/claim_1/README.md`, D-125):** pilot reproduced exactly; every Claim 1 number
+  now in T1-T6 with source rows. New: **Italy → India** (plan v2 §1, first run): AUROC 0.873 → 0.757 (Δ −0.116
+  [−0.249, 0.014], MDE80 0.19, INCONCLUSIVE) while calibration failed (calibration-in-the-large 5.88, slope 0.33, ICI
+  0.545; prior correction removes only 39%, remainder +1.42 [0.24, 2.60]); caveat: Italy's home discrimination spans
+  the 1-31 / 32-123 discontinuity. The pooled Italy prior correction leaves Italy 1-31 at ICI 0.491. Repaired CIs, ICI
+  and benefit forgone done (D-057 part); D-010 verdict unchanged; fold-repeat not run.
 - PI decision: Claim 1 is NOT reformulated; it is reported as tested, and Claim 1b is added.
 - Novelty: the concept is established in clinical prediction (Davis 2017; Steyerberg & Vergouwe 2014; Van Calster).
   The contribution is the first measurement in surface-image anaemia screening (0 of 26 full-text studies assess
@@ -266,7 +273,7 @@ against Claim 1's strong form (CLAUDE.md D-016).
 The PHASE CHECKLIST in CLAUDE.md is the current version of this list. **Since 2026-12-10 (D-069) the order is:** Claim 3
 v2 registration → Claim 3 build and run → Claim 1 finish (repaired CIs/ICI/benefit-forgone, fold-repeat dose-response,
 ECE bounds) → Claim 2 → Claim 1b decision → reproductions → synthesis (one paper, D-070) → derived screening pipeline.
-Phase 9 completed the registration; Phase 10 built the instrument but its §11 validation FAILED (D-105); next is the PI decision D-106. The text below is the superseded Phase 8.2
+Phase 9 completed the registration; Phase 10 built the instrument but its §11 validation FAILED (D-105); next is the PI decision D-106. Phase 11c (2026-12-11) compiled the Claim 1 results package and did the repaired CIs/ICI/benefit-forgone part of the Claim 1 finish; the fold-repeat and Phase 8 C3-C5 remain. The text below is the superseded Phase 8.2
 wording, kept for the record.
 
 1. **Phase 8.5:** screen the three dataset leads with the Phase 2 protocol; run the full B1 audit on Girija's palm and

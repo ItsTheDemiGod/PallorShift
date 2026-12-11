@@ -15,7 +15,8 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 
 - **Claim 1: calibration transfers worse than discrimination**, and the field's AUROC-centred metrics are blind to it;
   never measured in surface-image anaemia screening (0 of 26 full-text studies). Status: prior-shift axis confirmed;
-  the pre-registered strong-chromatic-shift prediction FAILED (D-010); Claim 1 not reformulated (D-001).
+  the pre-registered strong-chromatic-shift prediction FAILED (D-010); Claim 1 not reformulated (D-001); evidence
+  compiled in `results/claim_1/` (Phase 11c, D-125).
 - **Claim 1b: a paired per-image score-displacement decomposition** (Δ = α + β·s + ε; γ_eff = γ̂/(1+β)²) predicts in
   advance whether a shift is calibration-only or ranking-degrading, and predicts ΔAUROC and (a, b). Data-derived,
   untested; paired images only (stress test, never a monitor). Status: generalised method FAILED its synthetic
@@ -31,13 +32,18 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 11a (Claim 3 analysis code + dry run): ✅ (2026-12-11). Analysis code (§6-§10, §14 AC1-AC23)
+- **Current phase:** 11c (Claim 1 results package, `results/claim_1/`, D-125): ✅ (2026-12-11). Pilot reproduced
+  exactly; India → Italy: no home discrimination (AUROC 0.505 → 0.204), prior shift explains the intercept, prior
+  correction removes 72% of ICI, 113/213 net TP per 1,000 forgone at 0.2/0.3; Italy → India (first run): AUROC
+  0.873 → 0.757 (INCONCLUSIVE) while calibration fails (ICI 0.545); Collings AUROC held, calibration broke; repaired
+  CIs/ICI/benefit forgone done (D-057 part). Claim 3 untouched.
+- **Previous phase:** 11a (Claim 3 analysis code + dry run): ✅ (2026-12-11). Analysis code (§6-§10, §14 AC1-AC23)
   committed and pushed BEFORE any real-image feature (`9997ebc`, D-117); 18 synthetic known-answer tests pass. Dry
   run on 9 images (no label, no outcome): all loader checks PASS (171/171 units, 0 failed, 0 non-finite, floor exact).
   FINDING: prescribed workers (8/12) exhaust RAM (7 GB free); real images 3-6× slower than Phase 10: recommended
   Eyes-Defy 4, Girija palm 6, eye 12 workers, ≈ 52 h (D-123). No ICC, Δ, AUROC or verdict exists yet.
-- **Last commit:** "phase 11a: dry run on real images (no outcomes computed)". Before it: `9997ebc` (analysis code,
-  committed before any real feature), `449922f` (status board hash), `29b80de` (Phase 10.1 close-out).
+- **Last commit:** "phase 11c: Claim 1 results package (results/claim_1)". Before it: `98d7c45` (Phase 11a dry
+  run), `9997ebc` (analysis code, committed before any real feature).
 - **Next action:** Phase 11b ON PI INSTRUCTION (D-124): full run with the commands in
   `docs/phase_reports/phase11a_analysis_code_and_dry_run.md` §6, then `scripts/phase11_analyse.py` unchanged. PI to
   decide first: worker counts; AC21 (§4.1 mask-scale chromatic sensitivity not built).- **Open PI decisions:** D-124 (Phase 11b start: worker counts, AC21); D-012 (Claim 1b, deferred until after Claim 3
@@ -49,7 +55,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - **Blocked items:** none.
 - **Dataset candidates awaiting action:** ImageHB and Hong et al. 2025 (requested 2026-12-10, D-083). Yakimov 2024
   audited: INCLUDED WITH RESTRICTIONS, not a Claim 3 site (D-087).
-- **Last updated:** 2026-12-11, Phase 11a.
+- **Last updated:** 2026-12-11, Phase 11c.
 
 ## LEDGER PROTOCOL (short form; full text in `docs/DECISION_LEDGER.md`; commitment A9)
 
@@ -67,7 +73,8 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - D-012 ⏳ Claim 1b: one-shot v3 registration or negative write-up (PI; deferred until after Claim 3 and Claim 1 finish).
 - D-046 ⏳ Read Liao 2026 Supplementary Material 1 (settles D-065).
 - D-053 ⏳ PI review of the precision-aware Phase 8.1 reproduction check.
-- D-057 ⏳ Outstanding repairs on censoring-repaired Phase 4 numbers (CIs, ICI, benefit-forgone, C3-C5, dose-response).
+- D-057 ⏳ Outstanding repairs on censoring-repaired Phase 4 numbers (CIs, ICI, benefit-forgone DONE in 11c; C3-C5 and
+  the dose-response fold-repeat remain).
 - D-063 ⏳ Girija "Dataset_zip" folder contents unknown (archive part answered: no predictions).
 - D-083 ⏳ ImageHB and Hong et al. 2025 data requests, awaiting reply.
 - D-109 ⏳ LIMITATION: registered WB acts on the finished sRGB image; optional exploratory emulator check after Phase 11.
@@ -117,8 +124,10 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - [x] ✅ Phase 11a — Claim 3 analysis code committed before any real feature (`9997ebc`, D-117, §14 AC1-AC23);
   dry run of the real loaders on 9 images PASSED, no outcome computed; RAM / timing finding (D-117 to D-123)
 - [ ] ⏳ Claim 3 run (Phase 11b, D-116, D-124) — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
-- [ ] ⏳ Claim 1 finish — recompute bootstrap CIs, ICI, benefit-forgone on censoring-repaired numbers; fold-repeat
-  Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE evidential bounds
+- [x] ✅ Phase 11c — Claim 1 results package `results/claim_1/` (T1-T6, F1-F8, README); repaired CIs/ICI/benefit
+  forgone (D-125, D-057 part)
+- [ ] ⏳ Claim 1 finish — fold-repeat Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE
+  evidential bounds
 - [ ] ⏳ Claim 2 — definition axis (incl. Girija stated-vs-implemented label); Spisak partial confounder test
   (mlconfound); CP-AnemiC audit write-up; Locks 2024 instrument simulation (labelled simulation)
 - [ ] ⏳ Claim 1b decision — v3 registration or negative write-up (PI decision D-012)
@@ -225,7 +234,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - `docs/repair_log.md` — every repair decision.
 - `docs/prior_art_v1.md`, `docs/prior_art_v2_decomposition.md`, `docs/source_verification_v1.md` — prior art,
   verified citations, Jung Thm 4.1 verdict, persistent-homology proof (three tiers).
-- `docs/phase_reports/` — one report per phase (latest `phase11a_analysis_code_and_dry_run.md`); `docs/evidence/` — local-only screenshots.
+- `docs/phase_reports/` — one report per phase (latest `phase11c_claim1_results.md`); `docs/evidence/` — local-only screenshots.
 - `docs/project_record/` (moved verbatim from CLAUDE.md at the split):
   - `project.md`, `research_thesis.md` — project framing and thesis;
   - `the_three_claims_under_test.md` — full claim wording, Claim 1b registration text, invariance tiers;

@@ -13,15 +13,21 @@ from datetime import datetime
 from pallorshift import config
 
 
-def save_figure(fig, name, contains_imagery, dpi=300, formats=None):
-    """Save `fig` as `name.<fmt>` for each format; return the list of paths written."""
+def save_figure(fig, name, contains_imagery, dpi=300, formats=None, directory=None):
+    """Save `fig` as `name.<fmt>` for each format; return the list of paths written. `directory` (non-imagery only)
+    redirects an aggregate figure to another folder under results/, e.g. results/claim_1/figures."""
     if not isinstance(contains_imagery, bool):  # no truthy strings/None: the caller must decide explicitly
         raise TypeError("contains_imagery must be True or False")
     if formats is None:
         formats = ("png",) if contains_imagery else ("svg", "pdf")
     if not contains_imagery and any(f.lower() == "png" for f in formats):
         raise ValueError("non-imagery figures are vector-only (svg/pdf); .png is blocked by the pre-commit guard")
-    target = config.FIGURES_PRIVATE if contains_imagery else config.FIGURES
+    if directory is not None:
+        directory = config.RESULTS.joinpath(directory).resolve()  # absolute paths pass through joinpath unchanged
+        if contains_imagery or config.RESULTS.resolve() not in directory.parents or \
+                config.FIGURES_PRIVATE.resolve() in (directory, *directory.parents):
+            raise ValueError("directory is for aggregate figures under results/ (not figures_private)")
+    target = config.FIGURES_PRIVATE if contains_imagery else (directory or config.FIGURES)
     target.mkdir(parents=True, exist_ok=True)
     config.LOGS.mkdir(parents=True, exist_ok=True)
     paths = []
