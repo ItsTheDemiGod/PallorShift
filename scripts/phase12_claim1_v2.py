@@ -64,6 +64,30 @@ def write(T, name, title):
     (TAB / f"{name}.md").write_text(f"# {title}\n\n" + _md_table(T), encoding="utf-8")
 
 
+RAM_GUARD_GB = 1.5  # PI condition (2026-12-12): pause new work below this, never crash
+
+
+def guarded(jobs, n_jobs, batch):
+    """Run joblib delayed jobs in batches; before each batch wait (and say so) while free RAM < RAM_GUARD_GB.
+    Execution only: results and their order are identical to one Parallel call."""
+    import time
+    import psutil
+    out = []
+    for i in range(0, len(jobs), batch):
+        warned = False
+        while psutil.virtual_memory().available / 2**30 < RAM_GUARD_GB:
+            if not warned:
+                print(f"PAUSED low RAM: {psutil.virtual_memory().available / 2**30:.2f} GB free", flush=True)
+                warned = True
+            time.sleep(10)
+        if warned:
+            print("RESUMED", flush=True)
+        out += Parallel(n_jobs=n_jobs)(jobs[i:i + batch])
+        print(f"progress {min(i + batch, len(jobs))}/{len(jobs)}; free RAM "
+              f"{psutil.virtual_memory().available / 2**30:.2f} GB", flush=True)
+    return out
+
+
 def pct(d, q=(0.025, 0.975)):
     d = np.asarray(d, float)
     d = d[np.isfinite(d)]
@@ -95,7 +119,7 @@ def features(a):
     for name, site, items, root in (("eyes_defy", "eyes_defy_conjunctiva", [(i, i) for i in ed], "eyes_defy"),
                                     ("girija_eye", "girija_eye", list(zip(gi.path, gi.participant)), "girija")):
         before = fingerprint(config.DATA_RAW / root)
-        rows = Parallel(n_jobs=a.n_jobs, batch_size=2)(delayed(_feat)(site, i, k) for i, k in items)
+        rows = guarded([delayed(_feat)(site, i, k) for i, k in items], a.n_jobs, 8 * a.n_jobs)
         assert fingerprint(config.DATA_RAW / root) == before, "raw data changed"
         F = pd.DataFrame(rows)
         F.to_csv(PRIV / f"features_{name}.csv", index=False)
@@ -372,7 +396,7 @@ def _c_seed(sd, n_boot):
 
 
 def analysis_c(a):
-    rows = Parallel(n_jobs=a.n_jobs)(delayed(_c_seed)(sd, a.n_boot) for sd in SEEDS)
+    rows = guarded([delayed(_c_seed)(sd, a.n_boot) for sd in SEEDS], a.n_jobs, a.n_jobs)
     P = pd.DataFrame([r for rr in rows for r in rr])
     write(P.assign(source_note=src_note("c")), "T5b_dose_response_per_seed",
           "T5b Fold-repeated dose-response, per seed and condition (Eyes-Defy, WHO label, palpebral mask)")
