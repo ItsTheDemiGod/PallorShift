@@ -248,3 +248,9 @@ C's 32 perturbed conditions are reported in full.
 ## 9. Deviations log
 
 (Empty at freeze.)
+
+- **2026-12-12, execution note E1 (no deviation in analysis).** The first STEP 5 attempt ran the analysis A feature
+  extraction and analysis C at the same time (4 workers each). Claude Code stopped both for low system memory before
+  either had written any output. Both were restarted sequentially with 2 workers each, after the PI freed memory. The
+  worker count is not part of this registration and changes no analysis (the same seeds, folds, resamples and
+  outputs). Analysis B had completed before the stop and was not re-run.

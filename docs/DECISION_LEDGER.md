@@ -1779,6 +1779,22 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: pending
 - Status history: 2026-12-12 🔄 Phase 12
 
+### D-133 ✅ DONE — Cross-claim exposure declared: Claim 1 v2 computes a labelled chromatic AUROC on the Eyes-Defy combined mask before the Claim 3 run
+- Decided: 2026-12-12 · By: PI (on Claude Code declaration) · Phase: 12
+- Earlier: Claim 3 registration (frozen `ccca847`) declared that no chromatic feature on the Eyes-Defy combined mask had
+  been modelled; Phase 3 had extracted combined-mask chromatic features at mask resolution but never modelled them
+- Now: Claim 1 v2 analysis A (registration §1, §4 A) fits chromatic models on the Eyes-Defy combined mask at native
+  resolution (Hb < 12.5 label, nested L2 logistic) and reports their home and transferred AUROC BEFORE the Claim 3
+  run. Claim 3 §6.3 reports chromatic informativeness on the same tissue (WHO sex-specific label, its own model). The
+  Claim 3 analysis code is frozen and pushed at `9997ebc` (D-117), so the exposure cannot change it. The Claim 3 report
+  must cite this entry
+- Why: A3 (no quiet drift); pre-registration integrity across claims
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12; docs/claim1_registration_v2.md §1 ("Cross-claim exposure
+  declared"); commit `3f458fa` (tag `claim1-v2-registration`)
+- Outcome: declared; to be cited in the Claim 3 (Phase 11b) report. No Claim 3 file touched
+- Status history: 2026-12-12 ✅ Phase 12
+
 ### Unsourced — PI to confirm
 
 Items that look like decisions but have no earlier source in the repository. They first appear in the Phase 8.3 prompt

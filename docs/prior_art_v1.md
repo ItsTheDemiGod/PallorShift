@@ -488,3 +488,19 @@ sociodemographic). Consider plots to aid presentation." **Framing for the 26-stu
 the calibration part of TRIPOD+AI item 12e". Caveat, stated with it: 12e is a reporting item that names calibration
 as an example ("e.g."), not a mandate to assess it; the framing measures whether a calibration measure was specified
 and reported, which is what S2c recorded (0 of 26).
+
+## Phase 12 additions (2026-12-12, D-131; Claim 1 v2)
+
+Local check first (A4 rule): Roschewitz et al. 2023 (UPA) is already verified as v2-decomposition V16 and in
+`docs/source_verification_v1.md` S2.3 (no A7 gap); Van Calster et al. 2019 is V14; Saerens et al. 2002 is V4 (the EM
+prior correction used in Claim 1 v2 §4 A); Mannino et al. 2018 is V41 ("calibration" = per-patient personalised
+regression, not probability calibration). One new entry, verified on PubMed (PMID 34270591, PMC8284642):
+
+| ID | Authors | Year | Title | Venue | DOI | Source of verification | Read | Use |
+|---|---|---|---|---|---|---|---|---|
+| V55 | Young MF, Raines K, Jameel F, Sidi M, Oliveira-Streiff S, Nwajei P, McGlamry K, Ou J, Oladele A, Suchdev PS | 2021 | Non-invasive hemoglobin measurement devices require refinement to match diagnostic performance with their high level of usability and acceptability | PLoS One 16(7):e0254629 | 10.1371/journal.pone.0254629 | PubMed metadata (PMID 34270591) | abs | ADJACENT (Claim 1 mechanism, device axis): 299 refugees, the same smartphone Hb app on two phones had different bias (Apple −1.6 g/dL, Android −0.7 g/dL, SD 2.0 each) and different operating points (sensitivity / specificity 63.9 / 48.2% vs 36.1 / 67.6%). Device-specific bias moves a fixed threshold's operating point; reports bias and sensitivity / specificity, not probability calibration. |
+
+**Novelty position of Claim 1: unchanged.** None of the five measures probability calibration under transfer in
+surface-image anaemia screening; Young 2021 adds a published device-dependent operating-point shift (the mechanism
+Collings shows in Claim 1 v2 analysis B), and Roschewitz 2023 remains the label-free repair precedent in medical
+imaging (UPA, CDF matching of outputs), the closest prior art to the analysis B alignment.

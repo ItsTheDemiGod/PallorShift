@@ -152,7 +152,7 @@ def test_threshold_metrics_suppression_and_wilson():
     y = np.array([1] * 5 + [0] * 50)
     pos = np.array([1] * 4 + [0] + [1] * 5 + [0] * 45)
     m = V.threshold_metrics(y, pos)
-    assert np.isnan(m["sens"]) and m["spec"] == pytest.approx(0.9) and m["spec_ci_low"] < 0.9 < m["spec_ci_high"]
+    assert np.isnan(m["sens"]) and np.isnan(m["sens_n"]) and m["spec"] == pytest.approx(0.9) and m["spec_ci_low"] < 0.9 < m["spec_ci_high"]
 
 
 def test_verdict_rule():

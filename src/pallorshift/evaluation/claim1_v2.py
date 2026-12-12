@@ -175,7 +175,8 @@ def threshold_metrics(y, positive, min_cell: int = MIN_CELL) -> dict:
                        ("ppv", (pos & y).sum(), pos.sum()), ("npv", (~pos & ~y).sum(), (~pos).sum())):
         ok = n >= max(min_cell, 1)
         lo, hi = wilson(int(k), int(n)) if ok else (np.nan, np.nan)
-        out.update({name: k / n if ok else np.nan, f"{name}_ci_low": lo, f"{name}_ci_high": hi, f"{name}_n": int(n)})
+        out.update({name: k / n if ok else np.nan, f"{name}_ci_low": lo, f"{name}_ci_high": hi,
+                    f"{name}_n": int(n) if ok else np.nan})  # a denominator < min_cell is itself suppressed
     return out
 
 
