@@ -160,7 +160,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: FAILED; continuation is D-012
 - Status history: 2026-12-09 ❌ Phase 8.1
 
-### D-012 ⏳ OPEN — Claim 1b: attempt a one-shot v3 registration, or take the negative result (PI)
+### D-012 ✅ DONE — Claim 1b: attempt a one-shot v3 registration, or take the negative result (PI)
 - Decided: — (open) · By: PI · Phase: 8.2 (decision D4)
 - Earlier: Claim 1b to proceed to the Phase 10 confirmatory test (D-039)
 - Now: open. A v3 registration is legitimate (the failure was synthetic; no real-data result was seen). If v3 passes
@@ -173,6 +173,8 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: pending
 - Status history: 2026-12-09 ⏳ Phase 8.2
 - PI 2026-12-10: not closed; decision deferred until after Claim 3 and the Claim 1 finish.
+- 2026-12-12 (Phase 12): DECIDED by D-127: no v3; Claim 1b is written up as a documented NEGATIVE result during
+  synthesis (outcome pending the write-up). Status ⏳ → ✅.
 
 ### D-013 ✅ DONE — "Desai et al. 2026" withdrawn
 - Decided: 2026-12-09 · By: PI · Phase: 8.2
@@ -845,7 +847,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Outcome: registration pending (next phase)
 - Status history: 2026-12-10 ✅ Phase 8.5
 
-### D-069 ✅ DONE — Order of work (replaces D-002)
+### D-069 ⛔ SUPERSEDED — Order of work (replaces D-002)
 - Decided: 2026-12-10 · By: PI · Phase: 8.5
 - Earlier: D-002: Phase 8.5, Claim 3, Claim 2's testable halves, Claim 1b, reproduction, ECE bounds, synthesis, pipeline
 - Now: Phase 8.5 → Claim 3 v2 registration → Claim 3 build and run → Claim 1 finish (repaired CIs/ICI/benefit-forgone,
@@ -853,10 +855,10 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   Claim 1b decision → reproductions (scope unchanged, not yet decided) → synthesis and manuscript → screening pipeline
   DERIVED from the research results
 - Why: PI decision
-- Supersedes: D-002 · Superseded by: —
+- Supersedes: D-002 · Superseded by: D-126
 - Evidence: PI decision in planning chat, 2026-12-10
 - Outcome: PHASE CHECKLIST planned lines rewritten in this order (completed lines untouched)
-- Status history: 2026-12-10 ✅ Phase 8.5
+- Status history: 2026-12-10 ✅ Phase 8.5; 2026-12-12 ⛔ Phase 12 (order of work replaced by D-126)
 
 ### D-070 ✅ DONE — ONE paper (not split into two)
 - Decided: 2026-12-10 · By: PI · Phase: 8.5
@@ -1679,6 +1681,103 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   (D-057 stays ⏳ for it and for Phase 8 C3-C5). Report: docs/phase_reports/phase11c_claim1_results.md; package:
   results/claim_1/README.md
 - Status history: 2026-12-11 🔄 Phase 11c; 2026-12-11 ✅ Phase 11c
+- 2026-12-12 (Phase 12, A7, D-129): the India → Italy pilot is UNINFORMATIVE for Claim 1 (home AUROC 0.505); the
+  113 / 213 per 1,000 benefit-forgone figures are withdrawn as a cost of miscalibration (oracle D re-fitted on a
+  flipped ranking). Kept as a cautionary result.
+
+### D-126 ✅ DONE — Order of work (replaces D-069)
+- Decided: 2026-12-12 · By: PI · Phase: 12
+- Earlier: D-069: Claim 3 build and run → Claim 1 finish → Claim 2 → Claim 1b decision → reproductions → synthesis →
+  pipeline
+- Now: Claim 1 v2 (Phase 12) → Claim 3 staged run (4 / 6 / 12 workers; the §4.1 mask-scale chromatic sensitivity
+  built and committed first; needs the PI's overlay check) → Claim 3 frozen analysis → Claim 2 (definition axis with
+  Yakimov and the Girija 12.5 case; Spisak test; Locks simulation) → Claim 1b negative write-up → synthesis and
+  manuscript → screening pipeline derived from the results
+- Why: PI decision
+- Supersedes: D-069 · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12
+- Outcome: PHASE CHECKLIST planned lines rewritten in this order at the Phase 12 close-out
+- Status history: 2026-12-12 ✅ Phase 12
+
+### D-127 ✅ DONE — Claim 1b: written up as a documented NEGATIVE result (closes D-012 as decided)
+- Decided: 2026-12-12 · By: PI · Phase: 12
+- Earlier: D-012 (open: one-shot v3 registration or the negative result)
+- Now: no v3 registration. Claim 1b is reported as a negative result: the generalised method failed its registered
+  synthetic validation (D-011) and, even passing, could not demonstrate the blind regime at n = 217 (power ceiling,
+  D-048). Write-up during synthesis
+- Why: PI decision (cost and power ceiling)
+- Supersedes: — (decides D-012) · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12
+- Outcome: decided; write-up pending (synthesis phase)
+- Status history: 2026-12-12 ✅ Phase 12
+
+### D-128 🚫 REJECTED — Reproduction of published pipelines on Eyes-Defy
+- Decided: 2026-12-12 · By: PI · Phase: 12
+- Earlier: roadmap item "Reproductions of published pipelines on Eyes-Defy (scope not yet decided)" (D-039 item 12,
+  D-069)
+- Now: DROPPED
+- Why: cost against return; the literature audit (0 of 26) and Claim 1 v2 carry the point the reproductions were to
+  make
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12
+- Outcome: removed from the PHASE CHECKLIST plan (struck line kept as 🚫)
+- Status history: 2026-12-12 🚫 Phase 12
+
+### D-129 ✅ DONE — A7: the India → Italy pilot is UNINFORMATIVE for Claim 1; its benefit-forgone figures are withdrawn as a cost of miscalibration
+- Decided: 2026-12-12 · By: PI (declared) · Phase: 12
+- Earlier: D-125 and the planning-chat handoff and summaries presented the pilot as Claim 1 "confirmed on real data"
+- Now: home AUROC 0.505 (no skill); predictions near-constant near India's prevalence, so the F6 prior-shift result on
+  this data is near-trivial (a near-constant predictor's intercept shift must equal the prevalence logit
+  difference); the transferred AUROC 0.204 is a ranking inversion most likely driven by the Italy batch artefact; the
+  113 / 213 per 1,000 "net benefit forgone" figures are WITHDRAWN as a cost of miscalibration, because condition D
+  re-fitted on target labels with a flipped ranking (an oracle that inverts the ranking is not a recalibration).
+  Retained as a CAUTIONARY result: a no-skill model looked well calibrated at home (ICI 0.018)
+- Why: A7. Attribution: the planning-chat handoff and summaries said "confirmed on real data" without checking home
+  AUROC; the Phase 11c report itself stated the absence of home discrimination (§1.1 "Reading")
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12; docs/phase_reports/phase11c_claim1_results.md §1.1;
+  results/claim_1/tables/T1_*.csv
+- Outcome: Claim 1 evidence base rebuilt in Claim 1 v2 (D-130); the pilot is analysis D there (cautionary, not
+  re-run, not in the verdict)
+- Status history: 2026-12-12 ✅ Phase 12
+
+### D-130 🔄 IN PROGRESS — Claim 1 v2 design adopted (registration `docs/claim1_registration_v2.md`)
+- Decided: 2026-12-12 · By: PI (design); Claude Code (document) · Phase: 12
+- Earlier: Claim 1 evidence as compiled in Phase 11c (D-125), partly withdrawn (D-129)
+- Now: competence gate (home AUROC lower 95% CI ≥ 0.65, nested CV); AUROC equivalence margin δ = 0.05 (90% CI);
+  Eyes-Defy ↔ Girija conjunctiva transfer with labels harmonised at Hb < 12.5 (A-primary Eyes-Defy → Girija eye;
+  A-secondary reverse) with label-free EM prior correction; Collings equivalence test, cross-validated threshold,
+  cross-fitted label-free alignment (B); fold-repeat of the Phase 4 dose-response, 20 seeds (C; closes D-057's
+  dose-response part); India → Italy as cautionary only (D). Claim wording unchanged (C1 not triggered)
+- Why: rebuild Claim 1's evidence with a competence gate and equivalence testing, registered before analysis
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12
+- Outcome: pending (registration frozen, then code, then run)
+- Status history: 2026-12-12 🔄 Phase 12
+
+### D-131 ⏳ OPEN — Prior-art additions to verify in Phase 12 STEP 6
+- Decided: 2026-12-12 · By: PI · Phase: 12
+- Earlier: —
+- Now: verify and record (ADJACENT unless stated): Roschewitz et al. 2023 (Nat Commun, doi 10.1038/s41467-023-42396-y;
+  if absent from earlier lists, an A7 gap); Van Calster et al. 2019 (BMC Med 17:230, doi 10.1186/s12916-019-1466-7);
+  the multi-device point-of-care haemoglobin study in refugees (PMC8284642); Mannino et al. 2018 (Nat Commun 9:4924,
+  doi 10.1038/s41467-018-07262-2); Saerens et al. 2002 (EM prior adjustment)
+- Why: A4
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12
+- Outcome: pending
+- Status history: 2026-12-12 ⏳ Phase 12
+
+### D-132 🔄 IN PROGRESS — Phase 12: Claim 1 v2 run and results (results/claim_1/v2/)
+- Decided: 2026-12-12 · By: PI · Phase: 12
+- Earlier: D-125
+- Now: precision check (synthetic / analytic only) → registration frozen and tagged → code and synthetic tests
+  committed → real-data run of A-primary, A-secondary, B, C exactly as registered
+- Why: D-130
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12
+- Outcome: pending
+- Status history: 2026-12-12 🔄 Phase 12
 
 ### Unsourced — PI to confirm
 
