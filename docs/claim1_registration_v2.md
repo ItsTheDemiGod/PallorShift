@@ -254,3 +254,12 @@ C's 32 perturbed conditions are reported in full.
   either had written any output. Both were restarted sequentially with 2 workers each, after the PI freed memory. The
   worker count is not part of this registration and changes no analysis (the same seeds, folds, resamples and
   outputs). Analysis B had completed before the stop and was not re-run.
+- **2026-12-12, execution note E2 (no deviation in any regime or verdict).** In analysis C, the Wald
+  calibration-in-the-large fit diverged (|estimate| > 50 logits, up to ~1e14) in 89 of 660 seed × condition rows,
+  all at strong colour perturbations where the deployed logits saturate (white balance, illuminant change, melanin,
+  exposure). In every one of these rows the calibration-slope 95% CI also excludes 1, so "calibration fails" (§3, an
+  OR rule) and the regime do not depend on the diverged estimate (88 rows R2, 1 R4). The T5 medians of
+  calibration-in-the-large for those conditions are not interpretable and are flagged in the phase report; figure F4
+  therefore plots the calibration slope (presentation only). Also: the README generator and an output-suppression fix
+  (a denominator count < 10 is suppressed, hard constraint 5) were added after the code commit; neither changes an
+  estimate. The analysis C and A runs used an execution-only RAM guard (commit `063cf2c`).

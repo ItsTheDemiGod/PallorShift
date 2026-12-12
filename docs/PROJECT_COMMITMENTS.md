@@ -355,3 +355,15 @@ resolution.
   pre-specified design first executed here.
 - **A7:** no own error found; repaired dose-response numbers supersede the Phase 4 report values (phase report §2).
 - Breaches: none.
+
+### Phase 12 (Claim 1 v2), 2026-12-12
+- Verified: A1 (precision stated before analysis; INDETERMINATE outcomes reported as not evidence either way), A2/B11
+  (limitations adjacent: Girija caveat, region signal, n = 94, EM assumption), A4 (local lists before PubMed; V55),
+  A5 (no R1 anywhere; PARTIALLY SUPPORTED reported as such), A8 (Claim 3 untouched), A9 (D-126 to D-132 first; D-133,
+  D-134 added; closed), B4/B5, B8 (tissue pixels only; no geometry or fill features), C1 (wording unchanged).
+- **A3, declared:** registration §9 E1 (low-memory restart) and E2 (diverged calibration-in-the-large; no regime
+  affected); output-suppression fix and RAM guard after the code commit (no estimate changed); F4 plots the slope;
+  cross-claim exposure D-133.
+- **A7:** Claude Code ran two memory-heavy jobs concurrently despite the D-123 RAM finding; both were stopped before
+  writing output. D-129 records the planning-chat error on the India → Italy pilot.
+- Breaches: none beyond the declared A7.

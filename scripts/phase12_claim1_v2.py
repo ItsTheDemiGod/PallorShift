@@ -551,11 +551,12 @@ def figures(a):
     for j, p in enumerate(perts):
         g = P[P.perturbation == p]
         x = np.arange(len(g))
-        for i, (k, lab) in enumerate((("delta_auroc", "ΔAUROC"), ("citl", "calibration-in-the-large"))):
+        # calibration slope, not calibration-in-the-large: the latter diverges where deployed logits saturate (E2)
+        for i, (k, lab) in enumerate((("delta_auroc", "ΔAUROC"), ("slope", "calibration slope (ideal 1)"))):
             ax = axs[i, j]
             ax.fill_between(x, g[f"{k}_p2_5"], g[f"{k}_p97_5"], color="#b9d3ea", lw=0)
             ax.plot(x, g[f"{k}_median"], color="#0072B2", marker="o", ms=4, lw=1.5)
-            ax.axhline(0, color="#999999", lw=0.8)
+            ax.axhline(0 if k == "delta_auroc" else 1, color="#999999", lw=0.8)
             if k == "delta_auroc":
                 ax.axhspan(-0.05, 0.05, color="#e8eef6", zorder=0)
                 ax.set_title(p, fontsize=8)

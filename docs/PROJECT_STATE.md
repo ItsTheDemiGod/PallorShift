@@ -1,6 +1,6 @@
 # PallorShift: project state (handoff document)
 
-**Last updated: 2026-12-11, Phase 11c (Claim 1 results package `results/claim_1/`, D-125; Claim 3 untouched; earlier the same day Phase 11a: Claim 3 analysis code frozen, dry run PASSED, Phase 11b full run on PI instruction, D-124).** Read this at the start of every session,
+**Last updated: 2026-12-12, Phase 12 (Claim 1 v2: registration frozen, run; verdict PARTIALLY SUPPORTED; D-126 to D-134; next: Claim 3 staged run, D-134). Earlier: 2026-12-11, Phase 11c (Claim 1 results package `results/claim_1/`, D-125; Claim 3 untouched; earlier the same day Phase 11a: Claim 3 analysis code frozen, dry run PASSED, Phase 11b full run on PI instruction, D-124).** Read this at the start of every session,
 after `CLAUDE.md` (STATUS BOARD, PHASE CHECKLIST) and `docs/DECISION_LEDGER.md` (moved out of CLAUDE.md 2026-12-10, D-102), which are the current state of every
 decision (commitment A9). Every phase updates it. Where this file and CLAUDE.md disagree, CLAUDE.md is the record and this file is
 corrected.
@@ -61,6 +61,15 @@ corrupt colour. Structural and morphological features should carry the physiolog
 ## 3. Status of each claim, with the statistics
 
 ### Claim 1 (calibration transfers worse than discrimination)
+- **Phase 12, Claim 1 v2 (2026-12-12; evidence of record; `docs/claim1_registration_v2.md`, tag
+  `claim1-v2-registration`; `results/claim_1/v2/`; D-130, D-132): verdict PARTIALLY SUPPORTED.** Competence gate
+  (home AUROC lower 95% CI ≥ 0.65) passed by Eyes-Defy, Girija eye, Collings LX5 and C; failed by India → Italy
+  (UNINFORMATIVE, cautionary; its benefit-forgone figures withdrawn, D-129). A-primary Eyes-Defy → Girija eye (labels
+  at Hb < 12.5): AUROC 0.889 → 0.507 (Δ −0.383, 90% CI −0.434 to −0.331), calibration fails: R2; EM prior correction
+  ineffective. A-secondary R4 (within-India target AUROC 0.504). Collings R4 (Δ −0.007, −0.072 to +0.057; precision
+  could not reach ±0.05), calibration fails, threshold sensitivity −0.53; label-free alignment recovers 87-97% of ICI.
+  C fold-repeat (20 seeds): no condition R1. Cross-claim exposure for Claim 3: D-133. The bullets below are the
+  earlier record; where they conflict, Phase 12 governs.
 - **Confirmed (theory and synthetic):** AUROC is exactly invariant under strictly increasing score maps. Synthetic: AUROC
   change 0.0 while ECE rose 0.004 → 0.205 and slope fell to 0.51.
 - **Confirmed on real data (prior-shift axis):** India → Italy pilot on Eyes-Defy. Observed intercept displacement
@@ -265,12 +274,21 @@ against Claim 1's strong form (CLAUDE.md D-016).
 | E13 | Locks "one timepoint": venous drawn at enrolment or within 1 week | Recorded Phase 8.2 |
 | E14 | "CP-AnemiC is used after withdrawal": only 2025 use is shown; the withdrawal date is unknown | Recorded Phase 8.2; date it before claiming |
 | E15 | "WHO cutoffs slightly modified in 2001" (CLAUDE.md) | Not yet checked against Garcia-Casal |
+| E16 | India → Italy pilot presented as Claim 1 "confirmed on real data" (planning chat); home AUROC 0.505 | A7 D-129 (Phase 12): UNINFORMATIVE; benefit forgone withdrawn |
+| E17 | Phase 12: two memory-heavy jobs run concurrently against the D-123 RAM finding (Claude Code) | Both stopped before output; sequential restart (registration §9 E1) |
 
 ---
 
 ## 8. Agreed sequence of remaining work
 
-The PHASE CHECKLIST in CLAUDE.md is the current version of this list. **Since 2026-12-10 (D-069) the order is:** Claim 3
+The PHASE CHECKLIST in CLAUDE.md is the current version of this list. **Since 2026-12-12 (D-126) the order is:**
+Claim 1 v2 (Phase 12, DONE) → Claim 3 staged run (§4.1 mask-scale sensitivity first; PI overlay check; 4 / 6 / 12
+workers) → Claim 3 frozen analysis → Claim 2 (definition axis with Yakimov and the Girija 12.5 case; Spisak; Locks
+simulation) → Claim 1b negative write-up (D-127) → synthesis and manuscript → derived screening pipeline.
+Reproductions DROPPED (D-128). Unplaced: Phase 8 C3-C5 (D-057), ECE evidential bounds (D-040). The D-069 paragraph
+below is superseded.
+
+**Superseded (D-069, 2026-12-10):** Claim 3
 v2 registration → Claim 3 build and run → Claim 1 finish (repaired CIs/ICI/benefit-forgone, fold-repeat dose-response,
 ECE bounds) → Claim 2 → Claim 1b decision → reproductions → synthesis (one paper, D-070) → derived screening pipeline.
 Phase 9 completed the registration; Phase 10 built the instrument but its §11 validation FAILED (D-105); next is the PI decision D-106. Phase 11c (2026-12-11) compiled the Claim 1 results package and did the repaired CIs/ICI/benefit-forgone part of the Claim 1 finish; the fold-repeat and Phase 8 C3-C5 remain. The text below is the superseded Phase 8.2

@@ -14,13 +14,15 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 ## The claims (current wording; full text `docs/project_record/the_three_claims_under_test.md`)
 
 - **Claim 1: calibration transfers worse than discrimination**, and the field's AUROC-centred metrics are blind to it;
-  never measured in surface-image anaemia screening (0 of 26 full-text studies). Status: prior-shift axis confirmed;
-  the pre-registered strong-chromatic-shift prediction FAILED (D-010); Claim 1 not reformulated (D-001); evidence
-  compiled in `results/claim_1/` (Phase 11c, D-125).
+  never measured in surface-image anaemia screening (0 of 26 full-text studies). Status: evidence rebuilt as **Claim 1
+  v2** (`docs/claim1_registration_v2.md`, FROZEN at `3f458fa`, tag `claim1-v2-registration`; D-130): **PARTIALLY
+  SUPPORTED** (A-primary Eyes-Defy → Girija eye R2: AUROC and calibration both fail); India → Italy pilot
+  UNINFORMATIVE, its benefit-forgone withdrawn (D-129); strong-chromatic-shift prediction FAILED (D-010); results in
+  `results/claim_1/v2/` (D-132).
 - **Claim 1b: a paired per-image score-displacement decomposition** (Δ = α + β·s + ε; γ_eff = γ̂/(1+β)²) predicts in
   advance whether a shift is calibration-only or ranking-degrading, and predicts ΔAUROC and (a, b). Data-derived,
   untested; paired images only (stress test, never a monitor). Status: generalised method FAILED its synthetic
-  validation (D-011); v3 decision deferred (D-012).
+  validation (D-011); PI decision: documented NEGATIVE write-up during synthesis, no v3 (D-127).
 - **Claim 2: the label instrument is part of the domain**: covariate, label (instrument) and concept/definition shift
   are distinct. Status: definition axis partly shown (Phase 3 Exp. 3; Girija stated 12 vs implemented 12.5, D-077);
   covariate axis (Spisak test, D-004) and instrument axis (Locks 2024 labelled simulation, D-005) not run.
@@ -32,30 +34,30 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 
 ## STATUS BOARD (update every phase)
 
-- **Current phase:** 11c (Claim 1 results package, `results/claim_1/`, D-125): ✅ (2026-12-11). Pilot reproduced
-  exactly; India → Italy: no home discrimination (AUROC 0.505 → 0.204), prior shift explains the intercept, prior
-  correction removes 72% of ICI, 113/213 net TP per 1,000 forgone at 0.2/0.3; Italy → India (first run): AUROC
-  0.873 → 0.757 (INCONCLUSIVE) while calibration fails (ICI 0.545); Collings AUROC held, calibration broke; repaired
-  CIs/ICI/benefit forgone done (D-057 part). Claim 3 untouched.
-- **Previous phase:** 11a (Claim 3 analysis code + dry run): ✅ (2026-12-11). Analysis code (§6-§10, §14 AC1-AC23)
-  committed and pushed BEFORE any real-image feature (`9997ebc`, D-117); 18 synthetic known-answer tests pass. Dry
-  run on 9 images (no label, no outcome): all loader checks PASS (171/171 units, 0 failed, 0 non-finite, floor exact).
-  FINDING: prescribed workers (8/12) exhaust RAM (7 GB free); real images 3-6× slower than Phase 10: recommended
-  Eyes-Defy 4, Girija palm 6, eye 12 workers, ≈ 52 h (D-123). No ICC, Δ, AUROC or verdict exists yet.
-- **Last commit:** "phase 11c: Claim 1 results package (results/claim_1)". Before it: `98d7c45` (Phase 11a dry
-  run), `9997ebc` (analysis code, committed before any real feature).
-- **Next action:** Phase 11b ON PI INSTRUCTION (D-124): full run with the commands in
-  `docs/phase_reports/phase11a_analysis_code_and_dry_run.md` §6, then `scripts/phase11_analyse.py` unchanged. PI to
-  decide first: worker counts; AC21 (§4.1 mask-scale chromatic sensitivity not built).- **Open PI decisions:** D-124 (Phase 11b start: worker counts, AC21); D-012 (Claim 1b, deferred until after Claim 3
-  and the Claim 1 finish); D-053 (precision-aware reproduction check, Phase 8.1).
-- **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (outstanding
-  repairs, now in "Claim 1 finish"); D-063 ("Dataset_zip" contents unknown); D-083 (ImageHB and Hong data requests,
-  awaiting reply); D-109 (WB emulator check, exploratory, after the primary run); D-110 (within-subject CV,
-  descriptive); D-111 (Godau workflow as pipeline start).
+- **Current phase:** 12 (Claim 1 v2, D-130, D-132): ✅ (2026-12-12). Registration frozen first (`3f458fa`), code
+  before data (`025a256`). Verdict by §7: **PARTIALLY SUPPORTED**. Gates pass for Eyes-Defy (0.889), Girija eye
+  (0.754), Collings LX5 (0.811), C (20/20 seeds); India → Italy fails (0.505, cautionary only). A-primary Eyes-Defy →
+  Girija eye: AUROC 0.889 → 0.507 (Δ −0.383, 90% CI −0.434 to −0.331), calibration fails: R2; EM prevalence
+  correction ineffective. A-secondary R4 (within-India target AUROC 0.504: region signal). Collings R4 as §6
+  predicted (Δ −0.007, CI −0.072 to +0.057), calibration fails, out-of-sample threshold sensitivity −0.53; label-free
+  alignment recovers 87-97% of ICI. C (fold-repeat, 20 seeds): no condition R1; colour perturbations R2; JPEG /
+  rotation / translation R3. D-057 fold-repeat part closed.
+- **Previous phase:** 11c (Claim 1 results package v1, D-125): ✅ (2026-12-11).
+- **Last commit:** "phase 12: Claim 1 v2 results". Before it: `063cf2c` (RAM guard), `3a7c777` (checkpoint, B
+  results), `025a256` (code), `3f458fa` (registration, tag `claim1-v2-registration`).
+- **Next action:** Claim 3 staged run ON PI INSTRUCTION (D-134, D-124): build and commit the §4.1 mask-scale
+  chromatic sensitivity (AC21) first, PI overlay check, then 4 / 6 / 12 workers, then `scripts/phase11_analyse.py`
+  unchanged. The Claim 3 report must cite D-133 (cross-claim exposure).
+- **Open PI decisions:** D-124 / D-134 (Claim 3 staged run: overlay check); D-053 (precision-aware reproduction check,
+  Phase 8.1); placement of the remaining Claim 1 items (Phase 8 C3-C5, ECE evidential bounds), not in the D-126 order.
+- **Open follow-ups (not PI decisions):** D-005 (Locks simulation); D-046 (Liao supplement unread); D-057 (Phase 8
+  C3-C5 remain); D-063 ("Dataset_zip" contents unknown); D-083 (ImageHB and Hong data requests, awaiting reply); D-109
+  (WB emulator check, exploratory, after the primary run); D-110 (within-subject CV, descriptive); D-111 (Godau
+  workflow as pipeline start).
 - **Blocked items:** none.
 - **Dataset candidates awaiting action:** ImageHB and Hong et al. 2025 (requested 2026-12-10, D-083). Yakimov 2024
   audited: INCLUDED WITH RESTRICTIONS, not a Claim 3 site (D-087).
-- **Last updated:** 2026-12-11, Phase 11c.
+- **Last updated:** 2026-12-12, Phase 12.
 
 ## LEDGER PROTOCOL (short form; full text in `docs/DECISION_LEDGER.md`; commitment A9)
 
@@ -70,11 +72,10 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 ## OPEN and BLOCKED decisions (detail in `docs/DECISION_LEDGER.md`)
 
 - D-005 ⏳ Locks 2024 capillary/venous shift as a labelled simulation (Claim 2 instrument axis).
-- D-012 ⏳ Claim 1b: one-shot v3 registration or negative write-up (PI; deferred until after Claim 3 and Claim 1 finish).
 - D-046 ⏳ Read Liao 2026 Supplementary Material 1 (settles D-065).
 - D-053 ⏳ PI review of the precision-aware Phase 8.1 reproduction check.
-- D-057 ⏳ Outstanding repairs on censoring-repaired Phase 4 numbers (CIs, ICI, benefit-forgone DONE in 11c; C3-C5 and
-  the dose-response fold-repeat remain).
+- D-057 ⏳ Outstanding repairs on censoring-repaired Phase 4 numbers (CIs, ICI, benefit-forgone DONE in 11c;
+  fold-repeat DONE in 12; Phase 8 C3-C5 remain).
 - D-063 ⏳ Girija "Dataset_zip" folder contents unknown (archive part answered: no predictions).
 - D-083 ⏳ ImageHB and Hong et al. 2025 data requests, awaiting reply.
 - D-109 ⏳ LIMITATION: registered WB acts on the finished sRGB image; optional exploratory emulator check after Phase 11.
@@ -82,6 +83,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - D-111 ⏳ Godau prevalence-aware workflow as the screening-pipeline starting point.
 - D-116 ⏳ Claim 3 real-data run (Phase 11; 11a done, 11b pending).
 - D-124 ⏳ Phase 11b: full extraction run and frozen analysis, on PI instruction (worker counts; AC21).
+- D-134 ⏳ Next: Claim 3 staged run (AC21 built first; PI overlay check; 4 / 6 / 12 workers; cite D-133).
 - BLOCKED: none.
 
 ## PHASE CHECKLIST
@@ -123,17 +125,19 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
   calibrated (WB, gamma anchored; exposure fallback); prior-art update; resumable runner (D-106 to D-116)
 - [x] ✅ Phase 11a — Claim 3 analysis code committed before any real feature (`9997ebc`, D-117, §14 AC1-AC23);
   dry run of the real loaders on 9 images PASSED, no outcome computed; RAM / timing finding (D-117 to D-123)
-- [ ] ⏳ Claim 3 run (Phase 11b, D-116, D-124) — 2×2 feature family × shift family with the crossover prediction; informativeness; real shifts
 - [x] ✅ Phase 11c — Claim 1 results package `results/claim_1/` (T1-T6, F1-F8, README); repaired CIs/ICI/benefit
   forgone (D-125, D-057 part)
-- [ ] ⏳ Claim 1 finish — fold-repeat Phase 4 dose-response; re-run Phase 8 C3–C5 on uncensored rows (D-057); ECE
-  evidential bounds
-- [ ] ⏳ Claim 2 — definition axis (incl. Girija stated-vs-implemented label); Spisak partial confounder test
-  (mlconfound); CP-AnemiC audit write-up; Locks 2024 instrument simulation (labelled simulation)
-- [ ] ⏳ Claim 1b decision — v3 registration or negative write-up (PI decision D-012)
-- [ ] ⏳ Reproductions of published pipelines on Eyes-Defy (scope not yet decided; all attempts reported)
+- [x] ✅ Phase 12 — Claim 1 v2: registration frozen (`3f458fa`, tag `claim1-v2-registration`), code before data
+  (`025a256`); verdict PARTIALLY SUPPORTED (A-primary R2); fold-repeat dose-response done (D-126 to D-134)
+- [ ] ⏳ Claim 3 staged run (D-134, D-124, D-116) — §4.1 mask-scale sensitivity first; PI overlay check; 4/6/12 workers
+- [ ] ⏳ Claim 3 frozen analysis (`scripts/phase11_analyse.py` unchanged; cite D-133)
+- [ ] ⏳ Claim 2 — definition axis (Yakimov; Girija 12 vs 12.5 case); Spisak partial confounder test (mlconfound);
+  CP-AnemiC audit write-up; Locks 2024 instrument simulation (labelled simulation)
+- [ ] ⏳ Claim 1b — documented NEGATIVE write-up (D-127; during synthesis)
 - [ ] ⏳ Synthesis, figures, manuscript (one paper, D-070)
 - [ ] ⏳ Screening pipeline DERIVED from the research results
+- [ ] ⏳ Unplaced by D-126 (PI to place): Phase 8 C3-C5 on uncensored rows (D-057); ECE evidential bounds (D-040)
+- [x] 🚫 Reproductions of published pipelines on Eyes-Defy — DROPPED (D-128)
 
 ## Working protocol and standing rules (full text `docs/project_record/working_protocol.md`)
 
@@ -227,6 +231,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - `docs/PROJECT_STATE.md` — self-contained handoff, updated every phase.
 - `docs/PROJECT_COMMITMENTS.md` — commitments A1-A9, B1-B12, C1-C3 + adherence log.
 - `docs/claim3_registration_v2.md` — Claim 3 v2 registration, FROZEN (tag `claim3-v2-registration`; §14 deviations log).
+- `docs/claim1_registration_v2.md` — Claim 1 v2 registration, FROZEN (tag `claim1-v2-registration`; §9 deviations log).
 - `docs/claim1b_registration_v2.md` — Claim 1b generalised registration (Phase 8.1; failed validation).
 - `docs/analysis_plan_v1.md` (SEWA-only, superseded), `docs/analysis_plan_v2.md` (plan of record),
   `docs/analysis_plan_v2.1_amendment.md` (chromatic freeze, Italy rule).
@@ -234,7 +239,7 @@ full record lives in `docs/` (index below). The full pre-split file is at tag `c
 - `docs/repair_log.md` — every repair decision.
 - `docs/prior_art_v1.md`, `docs/prior_art_v2_decomposition.md`, `docs/source_verification_v1.md` — prior art,
   verified citations, Jung Thm 4.1 verdict, persistent-homology proof (three tiers).
-- `docs/phase_reports/` — one report per phase (latest `phase11c_claim1_results.md`); `docs/evidence/` — local-only screenshots.
+- `docs/phase_reports/` — one report per phase (latest `phase12_claim1_v2.md`); `docs/evidence/` — local-only screenshots.
 - `docs/project_record/` (moved verbatim from CLAUDE.md at the split):
   - `project.md`, `research_thesis.md` — project framing and thesis;
   - `the_three_claims_under_test.md` — full claim wording, Claim 1b registration text, invariance tiers;

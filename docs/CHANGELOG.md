@@ -519,3 +519,21 @@
   dose-response CIs, ICI and benefit forgone (D-057 part); D-010 verdict unchanged; fold-repeat not run.
 - `tests/test_phase11c_claim1.py` (5 known-answer tests). Report: `docs/phase_reports/phase11c_claim1_results.md`.
 
+
+### 2026-12-12: Phase 12 (Claim 1 v2: registration frozen before analysis, then run)
+
+- Ledger first: D-126 (order of work, supersedes D-069), D-127 (Claim 1b negative write-up; D-012 decided), D-128 🚫
+  (reproductions dropped), D-129 (A7: India → Italy pilot uninformative; benefit forgone withdrawn), D-130 (design),
+  D-131 (prior art), D-132 (run); later D-133 (cross-claim exposure) and D-134 ⏳ (next: Claim 3 staged run).
+- Precision check on counts only (`scripts/phase12_precision.py`): equivalence within ±0.05 not attainable for A or B,
+  attainable for C. Registration `docs/claim1_registration_v2.md` frozen at `3f458fa`, tag `claim1-v2-registration`.
+- Code before data (`025a256`): `evaluation/claim1_v2.py` (gate, ΔAUROC bootstraps, equivalence, regimes, EM prior,
+  cross-fitted alignment, out-of-sample Youden, oracle check, §7 rule), `scripts/phase12_claim1_v2.py`; 17 tests.
+- First STEP 5 attempt stopped for low memory (two jobs concurrently; A7); PI checkpoint `3a7c777`; RAM guard
+  `063cf2c`; sequential restart with 2 workers.
+- Results (`results/claim_1/v2/`, README v2 section): verdict **PARTIALLY SUPPORTED**. A-primary Eyes-Defy → Girija eye
+  R2 (AUROC 0.889 → 0.507; calibration fails; EM ineffective); A-secondary R4 (within-India target AUROC 0.504);
+  Collings R4 as predicted (Δ −0.007, CI −0.072 to +0.057; calibration fails; alignment recovers 87-97% of ICI);
+  C fold-repeat (20 seeds): no R1; colour perturbations R2, JPEG/rotation/translation R3 (D-057 fold-repeat closed).
+- Prior art: Roschewitz 2023 already listed (no gap); V55 Young et al. 2021 added. Report:
+  `docs/phase_reports/phase12_claim1_v2.md`.

@@ -683,6 +683,8 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - 2026-12-11 (Phase 11c, D-125): bootstrap CIs, ICI and benefit forgone recomputed on the uncensored logit for both
   datasets (results/claim_1/tables/T6_dose_response.csv): DONE. Still ⏳: fold-repeat of the dose-response; Phase 8
   C3-C5 on uncensored rows
+- 2026-12-12 (Phase 12, D-130 analysis C): fold-repeat of the dose-response DONE (20 fold seeds, Eyes-Defy;
+  results/claim_1/v2/tables/T5_dose_response_fold_repeat.csv). Still ⏳: Phase 8 C3-C5 on uncensored rows
 
 ### D-058 ✅ DONE — Split by participant first; augment only within the training fold
 - Decided: 2026-12-05 · By: PI · Phase: 1 + 1b
@@ -1741,7 +1743,7 @@ prompt and verified against the repository; D-022 onward were backfilled from th
   re-run, not in the verdict)
 - Status history: 2026-12-12 ✅ Phase 12
 
-### D-130 🔄 IN PROGRESS — Claim 1 v2 design adopted (registration `docs/claim1_registration_v2.md`)
+### D-130 ✅ DONE — Claim 1 v2 design adopted (registration `docs/claim1_registration_v2.md`)
 - Decided: 2026-12-12 · By: PI (design); Claude Code (document) · Phase: 12
 - Earlier: Claim 1 evidence as compiled in Phase 11c (D-125), partly withdrawn (D-129)
 - Now: competence gate (home AUROC lower 95% CI ≥ 0.65, nested CV); AUROC equivalence margin δ = 0.05 (90% CI);
@@ -1752,10 +1754,12 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Why: rebuild Claim 1's evidence with a competence gate and equivalence testing, registered before analysis
 - Supersedes: — · Superseded by: —
 - Evidence: PI decision in planning chat, 2026-12-12
-- Outcome: pending (registration frozen, then code, then run)
-- Status history: 2026-12-12 🔄 Phase 12
+- Outcome: registration frozen at `3f458fa`, tag `claim1-v2-registration` (pushed before any A-C computation); code
+  `025a256` (pushed before the real-data run); results in D-132. §9 holds execution notes E1 (low-memory restart) and E2
+  (diverged calibration-in-the-large in C; no regime affected)
+- Status history: 2026-12-12 🔄 Phase 12; 2026-12-12 ✅ Phase 12
 
-### D-131 ⏳ OPEN — Prior-art additions to verify in Phase 12 STEP 6
+### D-131 ✅ DONE — Prior-art additions to verify in Phase 12 STEP 6
 - Decided: 2026-12-12 · By: PI · Phase: 12
 - Earlier: —
 - Now: verify and record (ADJACENT unless stated): Roschewitz et al. 2023 (Nat Commun, doi 10.1038/s41467-023-42396-y;
@@ -1765,10 +1769,14 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Why: A4
 - Supersedes: — · Superseded by: —
 - Evidence: PI decision in planning chat, 2026-12-12
-- Outcome: pending
-- Status history: 2026-12-12 ⏳ Phase 12
+- Outcome: Roschewitz 2023 already verified (v2-decomposition V16; source_verification S2.3): NO A7 gap. Van Calster
+  2019 = V14, Saerens 2002 = V4, Mannino 2018 = V41 (already present). New: V55 Young MF et al. 2021, PLoS One
+  16(7):e0254629, doi 10.1371/journal.pone.0254629 (PubMed PMID 34270591): same smartphone Hb app, Apple bias −1.6 vs
+  Android −0.7 g/dL, different operating points; ADJACENT. Claim 1 novelty position unchanged
+  (docs/prior_art_v1.md "Phase 12 additions")
+- Status history: 2026-12-12 ⏳ Phase 12; 2026-12-12 ✅ Phase 12
 
-### D-132 🔄 IN PROGRESS — Phase 12: Claim 1 v2 run and results (results/claim_1/v2/)
+### D-132 ✅ DONE — Phase 12: Claim 1 v2 run and results (results/claim_1/v2/)
 - Decided: 2026-12-12 · By: PI · Phase: 12
 - Earlier: D-125
 - Now: precision check (synthetic / analytic only) → registration frozen and tagged → code and synthetic tests
@@ -1776,8 +1784,34 @@ prompt and verified against the repository; D-022 onward were backfilled from th
 - Why: D-130
 - Supersedes: — · Superseded by: —
 - Evidence: PI decision in planning chat, 2026-12-12
+- Outcome: **Overall Claim 1 verdict (registration §7): PARTIALLY SUPPORTED** (A-primary R2). Gates: all four
+  registered source models pass (Eyes-Defy 0.889 [0.843, 0.928]; Girija eye 0.754 [0.718, 0.788]; Collings LX5 0.811
+  [0.712, 0.896]; C 20/20 seeds, median 0.788); D fails (0.505). A-primary Eyes-Defy → Girija eye: AUROC 0.889 →
+  0.507, Δ −0.383 (90% CI −0.434 to −0.331) DEGRADED; calibration fails (calibration-in-the-large −4.06, slope −0.002,
+  ICI 0.374); R2; transported threshold sensitivity −0.358 and specificity −0.262 (both CIs < 0); EM estimated target
+  prevalence 0.414 vs observed 0.156 (correction ineffective, ICI 0.372); oracle rejected (slope −0.002). A-secondary
+  Girija eye → Eyes-Defy: 0.754 → 0.786, Δ +0.032 (−0.030 to +0.091) INDETERMINATE; calibration fails (slope 0.092);
+  R4; within India alone the target AUROC was 0.504 (pooled AUROC carries region signal); EM over-corrected (0.871 vs
+  0.422). B Collings: Δ −0.007 (−0.072 to +0.057) INDETERMINATE, calibration fails (calibration-in-the-large 3.91,
+  slope 0.42, ICI 0.32 vs 0.07); R4 as predicted by §6; out-of-sample threshold sensitivity −0.53 (−0.68 to −0.37);
+  label-free alignment recovered ICI to 0.087 (mean-ratio) / 0.067 (quantile), median recovery 0.87 / 0.97 over 20
+  splits. C (20 seeds): no condition shows R1; modal R2 in 16 of 32 conditions (colour perturbations), R3 in 14
+  (gamma mild, JPEG, rotation, translation), R4 in 2. A7 (Claude Code): the first STEP 5 attempt ran two jobs
+  concurrently against the Phase 11a RAM finding and both were stopped for low memory (§9 E1). Report:
+  docs/phase_reports/phase12_claim1_v2.md; package: results/claim_1/v2/, README v2 section
+- Status history: 2026-12-12 🔄 Phase 12; 2026-12-12 ✅ Phase 12
+
+### D-134 ⏳ OPEN — Next: Claim 3 staged run (needs the PI's overlay check)
+- Decided: 2026-12-12 · By: PI · Phase: 12 (recorded; nothing run)
+- Earlier: D-124 (Phase 11b: worker counts, AC21)
+- Now: per D-126: build and commit the §4.1 mask-scale chromatic sensitivity first (AC21), PI overlay check, then the
+  staged run with 4 / 6 / 12 workers (Eyes-Defy / Girija palm / Girija eye), then the frozen analysis unchanged. The
+  Claim 3 report must cite D-133 (cross-claim exposure)
+- Why: D-126 order of work
+- Supersedes: — · Superseded by: —
+- Evidence: PI decision in planning chat, 2026-12-12
 - Outcome: pending
-- Status history: 2026-12-12 🔄 Phase 12
+- Status history: 2026-12-12 ⏳ Phase 12
 
 ### D-133 ✅ DONE — Cross-claim exposure declared: Claim 1 v2 computes a labelled chromatic AUROC on the Eyes-Defy combined mask before the Claim 3 run
 - Decided: 2026-12-12 · By: PI (on Claude Code declaration) · Phase: 12
